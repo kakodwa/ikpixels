@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181B"/>
+      <stop offset="100%" stop-color="#F26606"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="560" fill="url(#bg)"/>
+  <rect x="24" y="24" width="752" height="512" rx="14" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-dasharray="10 8"/>
+  <circle cx="400" cy="238" r="34" fill="rgba(255,255,255,0.14)"/>
+  <path d="M384 250 L396 234 L406 245 L412 238 L420 250 Z" fill="#FFFFFF"/>
+  <circle cx="391" cy="228" r="4" fill="#FFFFFF"/>
+  <text x="50%" y="298" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="24" font-weight="bold" letter-spacing="1.5">ABOUT US / TEAM PHOTO</text>
+  <text x="50%" y="332" dominant-baseline="middle" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="Arial, sans-serif" font-size="15">Replace static/img/about-team.svg (800x560px)</text>
+</svg>

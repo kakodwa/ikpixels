@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_title %}Contact Us{% endblock %}
+
+{% block meta_desc %}Contact IKPixels Investment via WhatsApp (0882 935 706), email, or our online project enquiry form.{% endblock %}
+
+{% block active_page %}contact{% endblock %}
+
+{% block content %}
+    <section class="page-header" style="
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+        url('{% static 'img/header.png' %}');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    padding: 100px 0;
+    color: #fff;
+">
+      <div class="container">
+        <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> <span>/</span> <span>Contact Us</span></div>
+        <h1>Contact &amp; Project Enquiries</h1>
+        <p>Get in touch with IKPixels Investment to discuss custom software development, website redesigns, mobile applications, or institutional partnerships.</p>
+      </div>
+    </section>
+
+    <section class="section" style="
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+        url('{% static 'img/hero-showcase.png' %}');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    padding: 100px 0;
+    color: #fff;
+">
+      <div class="container">
+        <div class="grid-2" style="gap: 3rem; align-items: start;">
+          <!-- Contact Information -->
+          <div>
+            <span class="badge">Direct Communication</span>
+            <h2 style="font-size: 1.9rem; margin: 0.75rem 0 1rem;color:white;">Let's Discuss Your Technology Requirements</h2>
+            <p style="color:white; margin-bottom: 2rem;">Whether you are scoping a new Management Information System, planning a corporate web platform, or inviting proposals for an institutional tender, our team responds promptly.</p>
+
+            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+              <div class="card" style="padding: 1.35rem;">
+                <h4 style="margin-bottom: 0.25rem;">Email Enquiries</h4>
+                <p style="margin: 0;"><a href="mailto:ikpixels.py@gmail.com" style="color: var(--green); font-weight: 600;">ikpixels.py@gmail.com</a></p>
+              </div>
+
+              <div class="card" style="padding: 1.35rem;">
+                <h4 style="margin-bottom: 0.25rem;">Direct Phone Call</h4>
+                <p style="margin: 0;"><a href="tel:+265993344416" style="color: var(--navy); font-weight: 600;">0993 344 416</a> (+265 993 344 416)</p>
+              </div>
+
+              <div class="card" style="padding: 1.35rem;">
+                <h4 style="margin-bottom: 0.25rem;">WhatsApp Business</h4>
+                <p style="margin: 0;">0882 935 706 (+265 882 935 706) &bull; <a href="https://wa.me/265882935706" target="_blank" rel="noopener" style="color: var(--green); font-weight: 600;">Chat on WhatsApp &rarr;</a></p>
+              </div>
+
+              <div class="card" style="padding: 1.35rem;">
+                <h4 style="margin-bottom: 0.25rem;">Office Location</h4>
+                <p style="margin: 0;">Mangochi, Malawi (Available for on-site institutional meetings and remote consultations nationwide)</p>
+              </div>
+
+              <div class="card" style="padding: 1.35rem;">
+                <h4 style="margin-bottom: 0.45rem;">Official Channels</h4>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.92rem; font-weight: 600;">
+                  <a href="#" style="color: var(--navy);">LinkedIn</a>
+                  <span>&bull;</span>
+                  <a href="#" style="color: var(--navy);">Facebook</a>
+                  <span>&bull;</span>
+                  <a href="#" style="color: var(--navy);">GitHub</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Enquiry Form -->
+          <div class="card" style="padding: 2.25rem; border-top: 4px solid var(--green);">
+            <h3 style="font-size: 1.45rem; margin-bottom: 0.4rem;">Project Enquiry Form</h3>
+            <p style="margin-bottom: 1.5rem;">Complete the details below and our technical team will review your project scope.</p>
+
+            <form id="enquiryForm">
+              {% csrf_token %}
+              <div class="form-group">
+                <label class="form-label" for="fullName">Full Name *</label>
+                <input type="text" id="fullName" class="form-control" placeholder="e.g. Chimwemwe Banda" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="organization">Organisation / Company</label>
+                <input type="text" id="organization" class="form-control" placeholder="e.g. Acme Malawi / NGO / Institution" />
+              </div>
+
+              <div class="grid-2" style="gap: 1rem;">
+                <div class="form-group">
+                  <label class="form-label" for="email">Email Address *</label>
+                  <input type="email" id="email" class="form-control" placeholder="name@organisation.com" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="phone">Phone / WhatsApp *</label>
+                  <input type="tel" id="phone" class="form-control" placeholder="+265 ..." required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="serviceType">Service Required *</label>
+                <select id="serviceType" class="form-control" required>
+                  <option value="Custom Software Development (MIS / Automation)">Custom Software Development (MIS / Automation)</option>
+                  <option value="Web Development / E-Commerce">Web Development / E-Commerce</option>
+                  <option value="Mobile Application Development">Mobile Application Development</option>
+                  <option value="Database & Data Solutions">Database &amp; Data Solutions</option>
+                  <option value="Payment & System Integration">Payment &amp; System Integration</option>
+                  <option value="Digital Design & Branding">Digital Design &amp; Branding</option>
+                  <option value="Tender / Institutional Partnership">Tender / Institutional Partnership</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="projectDetails">Project Summary &amp; Timeline *</label>
+                <textarea id="projectDetails" class="form-control" placeholder="Briefly describe your project objectives, key features needed, and expected timeline..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Project Enquiry</button>
+
+              <div id="formAlert" class="alert-success" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+{% endblock %}

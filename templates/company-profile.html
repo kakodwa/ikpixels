@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_title %}Company Profile{% endblock %}
+
+{% block meta_desc %}Official corporate profile of IKPixels Investment — registration info, services, technical stack, portfolio, and key personnel.{% endblock %}
+
+{% block active_page %}profile{% endblock %}
+
+{% block content %}
+    <section class="page-header" style="
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+        url('{% static 'img/header.png' %}');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    padding: 100px 0;
+    color: #fff;
+">
+      <div class="container">
+        <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> <span>/</span> <span>Company Profile</span></div>
+        <h1>Corporate Profile &amp; Institutional Credentials</h1>
+        <p>Official corporate overview, registration details, technical competencies, and portfolio summary for prospective clients, partners, and procurement teams.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Action Bar -->
+        <div class="card no-print" style="background: var(--light-grey); border: 1px solid var(--border-color); flex-direction: row; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem;">
+          <div>
+            <h3 style="margin-bottom: 0.2rem;">Download or Print Corporate Profile</h3>
+            <p style="margin: 0; font-size: 0.9rem;">Suitable for vendor registration, tender submissions, and institutional due diligence.</p>
+          </div>
+          <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
+            <a href="{% static 'docs/IKPixels-Investment-Company-Profile.html' %}" download="IKPixels-Investment-Company-Profile.html" class="btn btn-primary">Download Company Profile</a>
+            <button onclick="window.print()" class="btn btn-outline-navy">Print / Save as PDF</button>
+          </div>
+        </div>
+
+        <!-- 1. Business Registration Information -->
+        <div style="margin-bottom: 3rem;">
+          <h2 style="font-size: 1.55rem; margin-bottom: 1rem;">1. Business Registration &amp; Corporate Details</h2>
+          <div class="table-wrap">
+            <table class="corporate-table">
+              <tr>
+                <th>Registered Business Name</th>
+                <td>IKPixels Investment</td>
+              </tr>
+              <tr>
+                <th>Year Established</th>
+                <td>2024</td>
+              </tr>
+              <tr>
+                <th>Jurisdiction</th>
+                <td>Mangochi, Republic of Malawi</td>
+              </tr>
+              <tr>
+                <th>Core Positioning</th>
+                <td>Software Development and Technology Solutions Company</td>
+              </tr>
+              <tr>
+                <th>Client Segments Served</th>
+                <td>Corporate Enterprises, NGOs, Government Institutions, SMEs &amp; Faith-Based Organisations</td>
+              </tr>
+              <tr>
+                <th>Official Contact Email</th>
+                <td>ikpixels.py@gmail.com</td>
+              </tr>
+              <tr>
+                <th>Website</th>
+                <td>www.ikpixels.mw</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. Company Overview -->
+        <div style="margin-bottom: 3rem;">
+          <h2 style="font-size: 1.55rem; margin-bottom: 1rem;">2. Company Overview</h2>
+          <div class="card">
+            <p><strong>IKPixels Investment</strong> is a registered Malawian software development and technology solutions provider established in 2024 in Mangochi, Malawi. We specialize in designing, developing, integrating, and maintaining custom software systems, education management hubs, web applications, mobile apps, and database architectures.</p>
+            <p style="margin-bottom: 0;">Our mandate is to equip businesses, private schools, NGOs, and government institutions with dependable, scalable, and user-friendly digital solutions that streamline operations, improve reporting accuracy, and support institutional growth.</p>
+          </div>
+        </div>
+
+        <!-- 3. Services & Technical Capabilities -->
+        <div style="margin-bottom: 3rem;">
+          <h2 style="font-size: 1.55rem; margin-bottom: 1rem;">3. Services &amp; Technical Capabilities</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Core Service Lines</h3>
+              <ul class="card-list" style="border-top: none; padding-top: 0;">
+                <li>Custom Software Development (MIS, workflow automation, enterprise tools)</li>
+                <li>Web Development (corporate platforms, e-commerce, web applications)</li>
+                <li>Mobile Application Development (Android &amp; cross-platform Flutter apps)</li>
+                <li>Database &amp; Data Solutions (PostgreSQL, MySQL, reporting systems)</li>
+                <li>Payment &amp; System Integration (payment gateways, REST APIs)</li>
+                <li>Digital Design &amp; Branding (UI/UX design, brand identity)</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Verified Technical Stack</h3>
+              <ul class="card-list" style="border-top: none; padding-top: 0;">
+                <li><strong>Backend &amp; Systems:</strong> Python, Django, REST API Architecture</li>
+                <li><strong>Frontend Web:</strong> HTML5, CSS3, JavaScript</li>
+                <li><strong>Mobile Engineering:</strong> Flutter, Dart</li>
+                <li><strong>Databases:</strong> PostgreSQL, MySQL</li>
+                <li><strong>Integrations:</strong> Payment Gateways, Third-Party APIs</li>
+                <li><strong>Design &amp; Media:</strong> Adobe Photoshop, Canva</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Project Portfolio Summary -->
+        <div style="margin-bottom: 3rem;">
+          <h2 style="font-size: 1.55rem; margin-bottom: 1rem;">4. Selected Project Experience</h2>
+          <div class="table-wrap">
+            <table class="corporate-table">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">Project Name</th>
+                  <th style="width: 22%;">Domain</th>
+                  <th style="width: 36%;">Scope &amp; Capabilities</th>
+                  <th style="width: 18%;">Technologies</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>aret&eacute;EDU</strong></td>
+                  <td>Education Management Hub</td>
+                  <td>Centralized Private School Admissions, Examinations, Payment &amp; Gradebook Hub developed for the Malawian private education ecosystem.</td>
+                  <td>Python/Django, PostgreSQL, JS</td>
+                </tr>
+                <tr>
+                  <td><strong>MalaTrade</strong></td>
+                  <td>E-Commerce &amp; Marketplace</td>
+                  <td>Digital marketplace platform supporting vendor product listings, buyer discovery, and payment workflow integration.</td>
+                  <td>Python/Django, PostgreSQL, JS</td>
+                </tr>
+                <tr>
+                  <td><strong>MalaTrade SMS Gateway App</strong></td>
+                  <td>Messaging &amp; Mobile Utility</td>
+                  <td>Android SMS gateway and automated notification app enabling real-time order alerts, OTP verification, and bulk SMS dispatch.</td>
+                  <td>Flutter/Dart, Android SMS, REST API</td>
+                </tr>
+                <tr>
+                  <td><strong>Nyimbo Za Kuunika</strong></td>
+                  <td>Mobile Application</td>
+                  <td>Offline-first church hymnal mobile app with rapid search, favourites, and clean mobile typography.</td>
+                  <td>Flutter, Dart</td>
+                </tr>
+                <tr>
+                  <td><strong>IKPixels Digital Platform</strong></td>
+                  <td>Corporate Web Platform</td>
+                  <td>Institutional web platform presenting capabilities, portfolio case studies, and client onboarding workflows.</td>
+                  <td>HTML/CSS/JS, Django, REST API</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5. Key Personnel & Contact -->
+        <div>
+          <h2 style="font-size: 1.55rem; margin-bottom: 1rem;">5. Key Personnel &amp; Engagement Desk</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Leadership &amp; Delivery Team</h3>
+              <p>IKPixels Investment is operated by a multidisciplinary technical team covering:</p>
+              <ul class="card-list" style="border-top: none; padding-top: 0;">
+                <li><strong>Managing Director / Lead Systems Architect:</strong> Project governance, institutional partnerships, and system architecture.</li>
+                <li><strong>Full-Stack &amp; Backend Engineers:</strong> Python/Django development, database design, and API integrations.</li>
+                <li><strong>Mobile &amp; Frontend Engineers:</strong> Flutter mobile apps, responsive web interfaces, and UI/UX implementation.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Procurement &amp; Partnership Contact</h3>
+              <p>For tender invitations, Terms of Reference (ToR), vendor registration, or software development enquiries:</p>
+              <ul class="card-list" style="border-top: none; padding-top: 0;">
+                <li><strong>Organisation:</strong> IKPixels Investment</li>
+                <li><strong>Location:</strong> Mangochi, Malawi</li>
+                <li><strong>Phone:</strong> 0993 344 416</li>
+                <li><strong>WhatsApp:</strong> 0882 935 706</li>
+                <li><strong>Email:</strong> ikpixels.py@gmail.com</li>
+                <li><strong>Direct Enquiry:</strong> <a href="{% url 'contact' %}" style="color: var(--green); font-weight: 600;">Online Project Enquiry Form &rarr;</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+{% endblock %}

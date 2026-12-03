@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10243A"/>
+      <stop offset="100%" stop-color="#19A879"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect x="24" y="24" width="592" height="312" rx="14" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-dasharray="10 8"/>
+  <circle cx="320" cy="138" r="34" fill="rgba(255,255,255,0.14)"/>
+  <path d="M304 150 L316 134 L326 145 L332 138 L340 150 Z" fill="#FFFFFF"/>
+  <circle cx="311" cy="128" r="4" fill="#FFFFFF"/>
+  <text x="50%" y="198" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="24" font-weight="bold" letter-spacing="1.5">PARTNER SHOWCASE</text>
+  <text x="50%" y="232" dominant-baseline="middle" text-anchor="middle" fill="rgba(255,255,255,0.82)" font-family="Arial, sans-serif" font-size="15">Replace static/img/partner-netstech.svg (640x360px)</text>
+</svg>

@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_title %}Services{% endblock %}
+
+{% block meta_desc %}Custom Software, Enterprise ERP/SaaS/AI, CloudPOS, Web Development, Mobile Apps, Database Solutions, and Payment Integrations.{% endblock %}
+
+{% block active_page %}services{% endblock %}
+
+{% block content %}
+    <section class="page-header" style="
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+        url('{% static 'img/header.png' %}');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    padding: 100px 0;
+    color: #fff;
+">
+      <div class="container">
+        <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> <span>/</span> <span>Services</span></div>
+        <h1>Software &amp; Digital Services</h1>
+        <p>End-to-end technology solutions tailored for businesses, NGOs, government institutions, and growing enterprises.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2" style="gap: 2.25rem;">
+          <!-- Service 1 -->
+          <div class="card" id="custom-software">
+            <div class="card-icon">01</div>
+            <h3>Custom Software Development</h3>
+            <p>We design and engineer custom software tailored to your organisation's exact operational workflows, eliminating manual bottlenecks and fragmented spreadsheets.</p>
+            <ul class="card-list">
+              <li>Management Information Systems (MIS) &amp; school management hubs</li>
+              <li>Enterprise resource &amp; operations management tools</li>
+              <li>Workflow automation &amp; role-based approval systems</li>
+              <li>Custom reporting dashboards &amp; audit trails</li>
+            </ul>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="card" id="web-dev">
+            <div class="card-icon">02</div>
+            <h3>Web Development</h3>
+            <p>Modern, responsive, and search-engine friendly web platforms built for performance, accessibility, and institutional credibility.</p>
+            <ul class="card-list">
+              <li>Corporate &amp; institutional websites with CMS capabilities</li>
+              <li>Multi-vendor e-commerce &amp; digital marketplace platforms</li>
+              <li>Cloud-hosted web applications &amp; client portals</li>
+              <li>Website redesign, speed optimization &amp; security hardening</li>
+            </ul>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="card" id="mobile-dev">
+            <div class="card-icon">03</div>
+            <h3>Mobile Application Development</h3>
+            <p>Cross-platform and native Android mobile applications built with Flutter and Dart to reach users reliably across smartphones and tablets.</p>
+            <ul class="card-list">
+              <li>Android &amp; cross-platform mobile apps (Flutter &amp; Dart)</li>
+              <li>Offline-first data sync for low-connectivity environments</li>
+              <li>Digital publication, directory &amp; community apps</li>
+              <li>Backend API integration &amp; push notifications</li>
+            </ul>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="card" id="database">
+            <div class="card-icon">04</div>
+            <h3>Database and Data Solutions</h3>
+            <p>Reliable data architecture that protects institutional records, enforces data integrity, and powers timely executive decision-making.</p>
+            <ul class="card-list">
+              <li>Relational database design &amp; optimization (PostgreSQL, MySQL)</li>
+              <li>Legacy data migration, cleansing &amp; structuring</li>
+              <li>Automated analytics, exports &amp; management reporting</li>
+              <li>Backup strategies &amp; role-based access control</li>
+            </ul>
+          </div>
+
+          <!-- Service 5 -->
+          <div class="card" id="integrations">
+            <div class="card-icon">05</div>
+            <h3>Payment and System Integration</h3>
+            <p>We connect isolated software platforms so data and financial transactions flow securely and automatically across your ecosystem.</p>
+            <ul class="card-list">
+              <li>Mobile money &amp; card payment gateway integrations</li>
+              <li>Custom RESTful API design, documentation &amp; deployment</li>
+              <li>Third-party SMS, email &amp; ERP system connectors</li>
+              <li>Secure webhook handling &amp; transaction reconciliation</li>
+            </ul>
+          </div>
+
+          <!-- Service 6 -->
+          <div class="card" id="design">
+            <div class="card-icon">06</div>
+            <h3>Digital Design and Branding</h3>
+            <p>Thoughtful user interface engineering and visual identity design that ensure software is intuitive to use and visually authoritative.</p>
+            <ul class="card-list">
+              <li>UI/UX wireframing, user flows &amp; interactive prototypes</li>
+              <li>Corporate brand identity, logos &amp; style guidelines</li>
+              <li>Company profiles, pitch decks &amp; digital marketing collateral</li>
+              <li>Accessible, mobile-first interface design systems</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engagement Process -->
+    <section class="section section-grey" style="
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+        url('{% static 'img/hero-showcase.png' %}');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    padding: 100px 0;
+    color: #fff;
+">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">How We Work</span>
+          <h2>Structured Delivery Process</h2>
+          <p>Every engagement follows a transparent, milestone-driven lifecycle from discovery to post-launch support.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <span class="badge" style="align-self:flex-start; margin-bottom:0.75rem;">Phase 01</span>
+            <h3>Discovery &amp; Scoping</h3>
+            <p>Requirement workshops, workflow mapping, and technical architecture specification.</p>
+          </div>
+          <div class="card">
+            <span class="badge" style="align-self:flex-start; margin-bottom:0.75rem;">Phase 02</span>
+            <h3>UI/UX &amp; Prototyping</h3>
+            <p>Interface wireframes, database schema design, and client design sign-off.</p>
+          </div>
+          <div class="card">
+            <span class="badge" style="align-self:flex-start; margin-bottom:0.75rem;">Phase 03</span>
+            <h3>Agile Engineering &amp; QA</h3>
+            <p>Iterative coding, API/payment integration, security checks, and user acceptance testing.</p>
+          </div>
+          <div class="card">
+            <span class="badge" style="align-self:flex-start; margin-bottom:0.75rem;">Phase 04</span>
+            <h3>Deployment &amp; Support</h3>
+            <p>Production launch, staff training, documentation handover, and ongoing maintenance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Need a Custom Software Solution or Technical Proposal?</h2>
+            <p>Share your project requirements or Terms of Reference (ToR) with our team for a structured consultation.</p>
+          </div>
+          <a href="{% url 'contact' %}" class="btn btn-primary">Request a Consultation &rarr;</a>
+        </div>
+      </div>
+    </section>
+{% endblock %}

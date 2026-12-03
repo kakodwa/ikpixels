@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_title %}About Us{% endblock %}
+
+{% block meta_desc %}Learn about IKPixels Investment, our vision, mission, core values, and strategic technology partnerships in Malawi.{% endblock %}
+
+{% block active_page %}about{% endblock %}
+
+{% block content %}
+    <section class="page-header" style="
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+        url('{% static 'img/header.png' %}');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    padding: 100px 0;
+    color: #fff;
+">
+      <div class="container">
+        <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> <span>/</span> <span>About Us</span></div>
+        <h1>About IKpixels Investment</h1>
+        <p>A registered Malawian software development and technology solutions company dedicated to building dependable digital infrastructure for organisations.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2" style="align-items: center; gap: 3rem;">
+          <div>
+            <span class="badge">Company Overview &amp; Background</span>
+            <h2 style="font-size: 2rem; margin: 0.75rem 0 1rem;">Delivering Practical Software Engineering in Malawi</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">Established in 2024, <strong>IKPixels Investment</strong> is a registered Malawian technology enterprise operating in the software development and digital solutions sector. We exist to bridge the gap between organisational challenges and reliable, modern software systems.</p>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">We work with private enterprises, non-governmental organisations (NGOs), faith-based institutions, and public-sector bodies to design, develop, and integrate digital tools that improve service delivery, operational efficiency, and data visibility.</p>
+            <p style="color: var(--text-muted);">From custom Management Information Systems (MIS) and e-commerce marketplaces to cross-platform mobile applications, our approach emphasises clean architecture, security, and long-term maintainability.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div class="media-frame" style="height: 250px;">
+              <img src="{% static 'img/hero-showcase2.png' %}" alt="IKPixels Investment Team and Office in Mangochi, Malawi" />
+            </div>
+            <div class="card" style="background: var(--light-grey); border: none;">
+              <h3 style="margin-bottom: 1rem;">Corporate Snapshot</h3>
+            <table class="corporate-table">
+              <tr>
+                <th>Entity Name</th>
+                <td>IKPixels Investment</td>
+              </tr>
+              <tr>
+                <th>Location &amp; Jurisdiction</th>
+                <td>Mangochi, Republic of Malawi</td>
+              </tr>
+              <tr>
+                <th>Year Established</th>
+                <td>2024</td>
+              </tr>
+              <tr>
+                <th>Primary Sector</th>
+                <td>Software Development &amp; Technology Solutions</td>
+              </tr>
+              <tr>
+                <th>Target Clients</th>
+                <td>Businesses, NGOs, Government &amp; Institutions</td>
+              </tr>
+            </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vision & Mission -->
+    <section class="section section-grey" style="
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+        url('{% static 'img/hero-showcase.png' %}');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    padding: 100px 0;
+    color: #fff;
+">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card" style="border-top: 4px solid var(--navy);">
+            <span class="badge">Our Vision</span>
+            <h3 style="font-size: 1.5rem; margin: 0.85rem 0;">To Be a Trusted Catalyst for Digital Transformation</h3>
+            <p>To be a leading Malawian software development and technology solutions provider recognized for engineering excellence, reliability, and impactful digital innovation across Africa.</p>
+          </div>
+
+          <div class="card" style="border-top: 4px solid var(--green);">
+            <span class="badge">Our Mission</span>
+            <h3 style="font-size: 1.5rem; margin: 0.85rem 0;">Building Scalable, Accessible &amp; Secure Software</h3>
+            <p>To empower businesses, NGOs, and institutions with tailored software applications, seamless system integrations, and modern digital platforms that solve real operational problems.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Core Values</span>
+          <h2>Principles That Guide Every Engagement</h2>
+          <p>Our engineering culture and client relationships are anchored in four foundational values.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <div class="card-icon">01</div>
+            <h3>Engineering Integrity</h3>
+            <p>We write clean, documented, and maintainable code while providing honest technical guidance at every stage.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">02</div>
+            <h3>Client-Centric Delivery</h3>
+            <p>Every system is designed around the actual workflows, users, and operational realities of the client organisation.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">03</div>
+            <h3>Reliability &amp; Security</h3>
+            <p>We prioritize data protection, uptime, and thorough quality assurance before any solution goes live.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">04</div>
+            <h3>Continuous Innovation</h3>
+            <p>We adopt proven modern frameworks and integration standards to keep our clients competitive and future-ready.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder & Leadership + Technical Capabilities -->
+    <section class="section section-grey" style="
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+        url('{% static 'img/hero-showcase.png' %}');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    padding: 100px 0;
+    color: #fff;
+">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card">
+            <img src="{% static 'img/leadership-founder.png' %}" alt="IKPixels Investment Founder and Leadership" class="leader-avatar" />
+            <span class="badge">Leadership &amp; Governance</span>
+            <h3 style="font-size: 1.45rem; margin: 0.85rem 0;">Founder &amp; Technical Leadership</h3>
+            <p>IKPixels Investment is led by a dedicated founding and engineering team combining software architecture, full-stack web and mobile development, database administration, and UI/UX design expertise.</p>
+            <p>Our leadership maintains direct oversight over project scoping, technical architecture, quality assurance, and institutional client relations—ensuring every deliverable meets agreed specifications and timelines.</p>
+            <div style="margin-top: auto; padding-top: 1rem;">
+              <a href="{% url 'company_profile' %}" class="btn btn-outline-navy">View Key Personnel &amp; Profile &rarr;</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="badge">Technical Capabilities</span>
+            <h3 style="font-size: 1.45rem; margin: 0.85rem 0;">End-to-End Software Delivery Lifecycle</h3>
+            <ul class="card-list" style="border-top: none; padding-top: 0;">
+              <li><strong>Requirements Analysis &amp; System Design:</strong> Translating institutional terms of reference (ToRs) into clear technical specifications.</li>
+              <li><strong>Full-Stack Application Engineering:</strong> Building robust backends in Python/Django and responsive web/mobile frontends.</li>
+              <li><strong>Database &amp; Reporting Systems:</strong> Designing normalized PostgreSQL and MySQL schemas with automated reporting.</li>
+              <li><strong>API &amp; Payment Integrations:</strong> Connecting enterprise software with mobile money, banking APIs, and third-party services.</li>
+              <li><strong>Deployment, Training &amp; Support:</strong> Cloud/server deployment, user training, and ongoing maintenance.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+{% endblock %}

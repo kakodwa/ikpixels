@@ -1,0 +1,315 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_title %}Home — Software Development & Technology Solutions{% endblock %}
+
+{% block meta_desc %}IKPixels Investment is a registered Malawian software development and technology solutions company delivering proprietary digital products, education management systems, web platforms, and custom software.{% endblock %}
+
+{% block active_page %}home{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="badge badge-dark">Software Development &amp; Technology Solutions</span>
+            <h1>Engineering Reliable <span>Digital Systems</span> for Modern Organisations</h1>
+            <p>IKPixels Investment is a registered Malawian technology company building proprietary digital platforms, education management systems, mobile utilities, and custom software solutions for businesses, schools, NGOs, and institutions.</p>
+            <div class="hero-actions">
+              <a href="{% url 'contact' %}" class="btn btn-primary">Discuss Your Project &rarr;</a>
+              <a href="{% url 'projects' %}" class="btn btn-outline-light">Explore Our Portfolio</a>
+            </div>
+            <div class="hero-metrics">
+              <div class="metric-item">
+                <strong>Est. 2024</strong>
+                <span>Registered in Malawi</span>
+              </div>
+              <div class="metric-item">
+                <strong>6 Core</strong>
+                <span>Engineering &amp; Digital Domains</span>
+              </div>
+              <div class="metric-item">
+                <strong>End-to-End</strong>
+                <span>Design, Build &amp; Integration</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-media-wrap">
+              <img src="{% static 'img/hero-showcase.png' %}" alt="IKPixels Investment Software Development Showcase" />
+            </div>
+            <div class="code-header">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+              <span class="code-title">ikpixels_capabilities.system</span>
+            </div>
+            <ul class="hero-feature-list">
+              <li>
+                <div class="check-icon">&#10003;</div>
+                <div>
+                  <h4>Enterprise &amp; Institutional Systems</h4>
+                  <p>Tailored MIS, workflow automation, and secure database architectures.</p>
+                </div>
+              </li>
+              <li>
+                <div class="check-icon">&#10003;</div>
+                <div>
+                  <h4>Full-Stack Web &amp; Mobile Engineering</h4>
+                  <p>Scalable Python/Django backends paired with modern web &amp; Flutter apps.</p>
+                </div>
+              </li>
+              <li>
+                <div class="check-icon">&#10003;</div>
+                <div>
+                  <h4>Payment &amp; Third-Party API Integrations</h4>
+                  <p>Seamless local and international payment gateways and system interoperability.</p>
+                </div>
+              </li>
+              <li>
+                <div class="check-icon">&#10003;</div>
+                <div>
+                  <h4>Education &amp; Institutional Platforms</h4>
+                  <p>Centralized school management hubs, SMS gateways &amp; custom enterprise portals.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Services Overview -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">What We Do</span>
+          <h2>Comprehensive Software &amp; Digital Capabilities</h2>
+          <p>From concept and system architecture to deployment and support, we deliver practical technology solutions tailored to operational realities.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">01</div>
+            <h3>Custom Software Development</h3>
+            <p>Bespoke Management Information Systems (MIS), enterprise applications, and automated workflows built around your institutional processes.</p>
+            <ul class="card-list">
+              <li>Management Information Systems</li>
+              <li>Business Process Automation</li>
+              <li>Internal Portals &amp; Dashboards</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">02</div>
+            <h3>Web Development</h3>
+            <p>High-performance corporate websites, multi-vendor e-commerce platforms, and cloud-hosted web applications designed for reliability.</p>
+            <ul class="card-list">
+              <li>Corporate &amp; Institutional Websites</li>
+              <li>E-Commerce &amp; Marketplaces</li>
+              <li>Custom Web Applications</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">03</div>
+            <h3>Mobile Application Development</h3>
+            <p>Intuitive Android and cross-platform mobile applications engineered for offline resilience, speed, and accessibility.</p>
+            <ul class="card-list">
+              <li>Android &amp; Cross-Platform (Flutter)</li>
+              <li>Content &amp; Utility Mobile Apps</li>
+              <li>API-Connected Mobile Clients</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">04</div>
+            <h3>Database &amp; Data Solutions</h3>
+            <p>Structured relational database architecture, data migration, reporting pipelines, and secure records management.</p>
+            <ul class="card-list">
+              <li>PostgreSQL &amp; MySQL Architecture</li>
+              <li>Automated Reporting &amp; Analytics</li>
+              <li>Data Integrity &amp; Security</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">05</div>
+            <h3>Payment &amp; System Integration</h3>
+            <p>Connecting software platforms with mobile money, card payment gateways, SMS services, and external enterprise APIs.</p>
+            <ul class="card-list">
+              <li>Payment Gateway Integration</li>
+              <li>RESTful API Development</li>
+              <li>Third-Party System Connectors</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">06</div>
+            <h3>Digital Design &amp; Branding</h3>
+            <p>Clean user interface design, user experience prototyping, and cohesive corporate brand identities that inspire confidence.</p>
+            <ul class="card-list">
+              <li>UI/UX Wireframing &amp; Prototyping</li>
+              <li>Corporate Brand Identity</li>
+              <li>Marketing &amp; Digital Assets</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2.75rem;">
+          <a href="{% url 'services' %}" class="btn btn-navy">View Detailed Service Specifications &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="section section-grey" style="
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+        url('{% static 'img/hero-showcase2.png' %}');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      padding: 100px 0;
+      color: #fff;
+    ">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Our Track Record</span>
+          <h2 style="color:white;">Featured Software &amp; Digital Platforms</h2>
+          <p style="color:white;">Real-world applications designed, engineered, and maintained by the IKPixels Investment development team.</p>
+        </div>
+
+        <div class="grid-2">
+          {% for project in featured_projects %}
+          <article class="project-card">
+            <img src="{{ project.get_image_url }}" alt="{{ project.title }}" class="project-thumb" />
+            <div class="project-banner {{ project.banner_class }}" style="height: auto; padding: 1.25rem 1.5rem;">
+              <span class="project-status">{{ project.status }}</span>
+              <div>
+                <small style="opacity:0.8;">{{ project.subtitle }}</small>
+                <h3 style="color:#fff; margin:0;">{{ project.title }}</h3>
+              </div>
+            </div>
+            <div class="project-body">
+              <p>{{ project.description }}</p>
+              <div class="tech-tags">
+                {% for tag in project.tech_list %}
+                <span class="tech-tag">{{ tag }}</span>
+                {% endfor %}
+              </div>
+
+              {% if project.live_url %}
+              <div style="margin-top: 1.15rem;">
+                <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-navy" style="padding: 0.5rem 1rem; font-size: 0.84rem;">
+                  Open Live Site &nearr;
+                </a>
+              </div>
+              {% endif %}
+            </div>
+          </article>
+          {% empty %}
+          <p style="grid-column: 1 / -1; text-align: center; color: #D4D4D8;">No featured projects configured yet. Mark projects as featured in Django Admin.</p>
+          {% endfor %}
+        </div>
+
+        <div style="text-align:center; margin-top: 2.75rem;">
+          <a style="color:#F26606; border-color:#F26606;" href="{% url 'projects' %}" class="btn btn-outline-navy">Inspect Full Project Case Studies &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technologies Strip -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Technology Stack</span>
+          <h2>Proven Tools &amp; Modern Engineering Standards</h2>
+          <p>We build on battle-tested, maintainable technologies trusted across enterprise and institutional environments.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="tech-box">
+            <div class="tool-logo-wrap">
+              <img src="{% static 'img/tool-python-django.png' %}" alt="Python and Django Logo" />
+            </div>
+            <h4>Python &amp; Django</h4>
+            <span>Secure Backend &amp; MIS</span>
+          </div>
+          <div class="tech-box">
+            <div class="tool-logo-wrap">
+              <img src="{% static 'img/tool-html-css-js.png' %}" alt="HTML5, CSS3 and JavaScript Logo" />
+            </div>
+            <h4>HTML, CSS &amp; JavaScript</h4>
+            <span>Responsive Web Interfaces</span>
+          </div>
+          <div class="tech-box">
+            <div class="tool-logo-wrap">
+              <img src="{% static 'img/tool-flutter-dart.png' %}" alt="Flutter and Dart Logo" />
+            </div>
+            <h4>Flutter &amp; Dart</h4>
+            <span>Cross-Platform Mobile Apps</span>
+          </div>
+          <div class="tech-box">
+            <div class="tool-logo-wrap">
+              <img src="{% static 'img/tool-postgres-mysql.png' %}" alt="PostgreSQL and MySQL Logo" />
+            </div>
+            <h4>PostgreSQL &amp; MySQL</h4>
+            <span>Enterprise Relational Data</span>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+          <a href="{% url 'technologies' %}" style="color: var(--green); font-weight: 600;">Explore our full stack including REST APIs, Payment Gateways &amp; Design Tools &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Work With IKPixels -->
+    <section class="section section-grey">
+      <div class="container">
+        <div class="grid-2" style="align-items: center;">
+          <div>
+            <span class="badge">Why Choose IKPixels</span>
+            <h2 style="font-size: 2.15rem; margin: 0.75rem 0 1rem;">Built for Accountability, Security, and Institutional Growth</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Organisations choose IKPixels Investment because we combine strong software engineering discipline with a deep understanding of Malawi's commercial and institutional landscape.</p>
+            <ul class="card-list" style="border-top: none; padding-top: 0;">
+              <li style="padding: 0.5rem 0; font-size: 0.98rem;"><strong>Local Registration &amp; Accountability:</strong> Registered Malawian software company based in Mangochi, committed to long-term client support.</li>
+              <li style="padding: 0.5rem 0; font-size: 0.98rem;"><strong>In-House Product Engineering:</strong> Proven proprietary systems including aret&eacute;EDU, MalaTrade, the MalaTrade SMS Gateway App, and Nyimbo Za Kuunika.</li>
+              <li style="padding: 0.5rem 0; font-size: 0.98rem;"><strong>Integration &amp; Messaging Expertise:</strong> Practical experience connecting enterprise systems to payment gateways, SMS gateways, and REST APIs.</li>
+              <li style="padding: 0.5rem 0; font-size: 0.98rem;"><strong>Institutional &amp; Tender Readiness:</strong> Structured phased delivery with clear documentation for businesses, schools, NGOs, and government institutions.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="background: var(--navy); color: var(--white); border: none; padding: 2.5rem;">
+            <span class="badge badge-dark" style="align-self: flex-start;">Corporate Credentials</span>
+            <h3 style="color: var(--white); font-size: 1.6rem; margin: 1rem 0;">Evaluating Vendors for a Software Project or Tender?</h3>
+            <p style="color: #D4D4D8;">Access our structured Company Profile containing business registration details, core technical competencies, project portfolio summaries, and leadership overview.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem;">
+              <a href="{% url 'company_profile' %}" class="btn btn-primary">View Company Profile</a>
+              <a href="{% url 'contact' %}" class="btn btn-outline-light">Schedule a Consultation</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Ready to Modernise Your Digital Operations?</h2>
+            <p>Partner with IKPixels Investment for custom software development, corporate web platforms, mobile applications, and seamless system integrations.</p>
+          </div>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="{% url 'contact' %}" class="btn btn-primary">Submit Project Enquiry</a>
+            <a href="{% url 'company_profile' %}" class="btn btn-outline-light">Company Profile</a>
+          </div>
+        </div>
+      </div>
+    </section>
+{% endblock %}

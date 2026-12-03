@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070402"/>
+      <stop offset="100%" stop-color="#27272A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect x="24" y="24" width="752" height="452" rx="14" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-dasharray="10 8"/>
+  <circle cx="400" cy="208" r="34" fill="rgba(255,255,255,0.14)"/>
+  <path d="M384 220 L396 204 L406 215 L412 208 L420 220 Z" fill="#FFFFFF"/>
+  <circle cx="391" cy="198" r="4" fill="#FFFFFF"/>
+  <text x="50%" y="268" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="24" font-weight="bold" letter-spacing="1.5">IKPIXELS PLATFORM</text>
+  <text x="50%" y="302" dominant-baseline="middle" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="Arial, sans-serif" font-size="15">Replace static/img/project-platform.svg (800x500px)</text>
+</svg>

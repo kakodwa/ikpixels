@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_title %}Technologies & Stack{% endblock %}
+
+{% block meta_desc %}Technologies used by IKPixels Investment: Python, Django, Flask, HTML, CSS, JavaScript, Flutter, Dart, PostgreSQL, MySQL, REST APIs, Payment Gateways, Adobe Photoshop, and Canva.{% endblock %}
+
+{% block active_page %}technologies{% endblock %}
+
+{% block content %}
+    <section class="page-header" style="
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+        url('{% static 'img/header.png' %}');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    padding: 100px 0;
+    color: #fff;
+">
+      <div class="container">
+        <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> <span>/</span> <span>Technologies</span></div>
+        <h1>Technologies &amp; Development Stack</h1>
+        <p>We build secure, maintainable, and scalable applications using industry-proven programming languages, frameworks, databases, and design tools.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Core Engineering Stack</span>
+          <h2>Tools Powering IKPixels Solutions</h2>
+          <p>Our technology selections prioritize long-term support, strong security standards, and high performance across web and mobile environments.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="tool-logo-wrap"><img src="{% static 'img/tool-python-django.png' %}" alt="Python and Django" /></div>
+            <h3>Python &amp; Django</h3>
+            <p>Our primary backend stack for building secure Management Information Systems (MIS), enterprise web platforms, admin portals, and data-driven business logic.</p>
+            <ul class="card-list">
+              <li>Rapid, structured enterprise development</li>
+              <li>Built-in authentication &amp; security protections</li>
+              <li>Clean ORM &amp; scalable modular architecture</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="tool-logo-wrap"><img src="{% static 'img/tool-html-css-js.png' %}" alt="HTML, CSS and JavaScript" /></div>
+            <h3>HTML, CSS &amp; JavaScript</h3>
+            <p>Semantic HTML5, modern responsive CSS3, and interactive JavaScript to craft fast, accessible, and cross-browser web interfaces.</p>
+            <ul class="card-list">
+              <li>Mobile-first responsive layouts</li>
+              <li>Interactive dashboards &amp; dynamic forms</li>
+              <li>SEO-friendly semantic markup</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="tool-logo-wrap"><img src="{% static 'img/tool-flutter-dart.png' %}" alt="Flutter and Dart" /></div>
+            <h3>Flutter &amp; Dart</h3>
+            <p>Cross-platform mobile engineering enabling high-performance Android and iOS applications from a unified, maintainable codebase.</p>
+            <ul class="card-list">
+              <li>Smooth native-grade mobile performance</li>
+              <li>Offline-first data synchronization</li>
+              <li>Consistent UI across device screen sizes</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="tool-logo-wrap"><img src="{% static 'img/tool-postgres-mysql.png' %}" alt="PostgreSQL and MySQL" /></div>
+            <h3>PostgreSQL &amp; MySQL</h3>
+            <p>Enterprise relational database management systems engineered for transactional integrity, complex queries, and reliable reporting.</p>
+            <ul class="card-list">
+              <li>ACID-compliant data reliability</li>
+              <li>Indexed high-speed query performance</li>
+              <li>Structured backups &amp; schema migrations</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="tool-logo-wrap"><img src="{% static 'img/tool-rest-payments.png' %}" alt="REST API and Payment Gateways" /></div>
+            <h3>REST API &amp; Payment Gateways</h3>
+            <p>Standards-based RESTful API development and secure third-party integrations connecting web, mobile, and financial systems.</p>
+            <ul class="card-list">
+              <li>Mobile money &amp; card payment integration</li>
+              <li>JSON REST APIs with token authentication</li>
+              <li>SMS gateways &amp; external service webhooks</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="tool-logo-wrap"><img src="{% static 'img/tool-design-canva.png' %}" alt="Adobe Photoshop and Canva" /></div>
+            <h3>Adobe Photoshop &amp; Canva</h3>
+            <p>Professional visual design and brand asset creation ensuring cohesive corporate identities, UI mockups, and presentation materials.</p>
+            <ul class="card-list">
+              <li>UI/UX visual mockups &amp; graphics</li>
+              <li>Brand identity &amp; marketing collateral</li>
+              <li>Corporate profile &amp; presentation design</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-grey" style="
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+        url('{% static 'img/hero-showcase2.png' %}');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    padding: 100px 0;
+    color: #fff;
+">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Architecture Standards</span>
+          <h2>How We Ensure Quality &amp; Security</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Security-First Design</h3>
+            <p>Role-based access control (RBAC), encrypted connections (HTTPS/TLS), input validation, and protection against common web vulnerabilities.</p>
+          </div>
+          <div class="card">
+            <h3>Responsive &amp; Low-Bandwidth Ready</h3>
+            <p>Optimized asset delivery and clean codebases that load quickly across desktop computers, tablets, and mobile networks.</p>
+          </div>
+          <div class="card">
+            <h3>Maintainable Documentation</h3>
+            <p>Structured repositories, API documentation, and administrator guides so client teams remain empowered post-handover.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+{% endblock %}
