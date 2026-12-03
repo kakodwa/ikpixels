@@ -22,12 +22,14 @@ class Service(models.Model):
 
 
 class Project(models.Model):
+  
     CATEGORY_CHOICES = [
-        ("ecommerce", "E-Commerce & Web"),
-        ("education", "Education & MIS"),
-        ("mobile", "Mobile Applications"),
-        ("corporate", "Digital Platforms"),
-    ]
+    ("ecommerce", "E-Commerce & Web"),
+    ("education", "Education & MIS"),
+    ("mobile", "Mobile Applications"),
+    ("corporate", "Digital Platforms"),
+    ("design", "Graphic Design"),
+]
 
     BANNER_CHOICES = [
         ("banner-malatrade", "Navy Teal Gradient"),

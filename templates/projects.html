@@ -30,12 +30,13 @@
       <div class="container">
         <!-- Filter Controls -->
         <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-bottom: 3rem;">
-          <button class="btn btn-navy" data-filter="all">All Projects ({{ projects|length }})</button>
-          <button class="btn btn-outline-navy" data-filter="ecommerce">E-Commerce &amp; Web</button>
-          <button class="btn btn-outline-navy" data-filter="education">Education &amp; MIS</button>
-          <button class="btn btn-outline-navy" data-filter="mobile">Mobile Applications</button>
-          <button class="btn btn-outline-navy" data-filter="corporate">Digital Platforms</button>
-        </div>
+  <button class="btn btn-navy" data-filter="all">All Projects ({{ projects|length }})</button>
+  <button class="btn btn-outline-navy" data-filter="ecommerce">E-Commerce &amp; Web</button>
+  <button class="btn btn-outline-navy" data-filter="education">Education &amp; MIS</button>
+  <button class="btn btn-outline-navy" data-filter="mobile">Mobile Applications</button>
+  <button class="btn btn-outline-navy" data-filter="corporate">Digital Platforms</button>
+  <button class="btn btn-outline-navy" data-filter="design">Graphic Design</button>
+</div>
 
         <div style="display: flex; flex-direction: column; gap: 2.5rem;">
           {% for project in projects %}
