@@ -12,4 +12,6 @@ urlpatterns = [
     # REST API endpoints
     path("api/enquiries/", views.api_create_enquiry, name="api_create_enquiry"),
     path("api/projects/", views.api_list_projects, name="api_list_projects"),
+
+    path("pricing/", views.pricing, name="pricing"),
 ]

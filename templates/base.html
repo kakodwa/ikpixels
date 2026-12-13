@@ -44,6 +44,7 @@
         <a href="{% url 'index' %}" class="nav-link {% if request.resolver_match.url_name == 'index' %}active{% endif %}">Home</a>
         <a href="{% url 'about' %}" class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">About Us</a>
         <a href="{% url 'services' %}" class="nav-link {% if request.resolver_match.url_name == 'services' %}active{% endif %}">Services</a>
+        <li><a href="{% url 'pricing' %}" class="nav-link {% if active_page == 'pricing' %}active{% endif %}">Pricing</a></li>
         <a href="{% url 'projects' %}" class="nav-link {% if request.resolver_match.url_name == 'projects' %}active{% endif %}">Projects</a>
         <a href="{% url 'technologies' %}" class="nav-link {% if request.resolver_match.url_name == 'technologies' %}active{% endif %}">Technologies</a>
         <a href="{% url 'company_profile' %}" class="nav-link {% if request.resolver_match.url_name == 'company_profile' %}active{% endif %}">Company Profile</a>

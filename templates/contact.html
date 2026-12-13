@@ -9,18 +9,16 @@
 
 {% block content %}
     <section class="page-header" style="
-    background:
+      background:
         linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
         url('{% static 'img/header.png' %}');
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-
-    padding: 100px 0;
-    color: #fff;
-">
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      padding: 100px 0;
+      color: #fff;
+    ">
       <div class="container">
         <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> <span>/</span> <span>Contact Us</span></div>
         <h1>Contact &amp; Project Enquiries</h1>
@@ -29,25 +27,23 @@
     </section>
 
     <section class="section" style="
-    background:
+      background:
         linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
         url('{% static 'img/hero-showcase.png' %}');
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-
-    padding: 100px 0;
-    color: #fff;
-">
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      padding: 100px 0;
+      color: #fff;
+    ">
       <div class="container">
         <div class="grid-2" style="gap: 3rem; align-items: start;">
           <!-- Contact Information -->
           <div>
             <span class="badge">Direct Communication</span>
-            <h2 style="font-size: 1.9rem; margin: 0.75rem 0 1rem;color:white;">Let's Discuss Your Technology Requirements</h2>
-            <p style="color:white; margin-bottom: 2rem;">Whether you are scoping a new Management Information System, planning a corporate web platform, or inviting proposals for an institutional tender, our team responds promptly.</p>
+            <h2 style="font-size: 1.9rem; margin: 0.75rem 0 1rem; color: white;">Let's Discuss Your Technology Requirements</h2>
+            <p style="color: white; margin-bottom: 2rem;">Whether you are scoping a new Management Information System, planning a corporate web platform, or inviting proposals for an institutional tender, our team responds promptly.</p>
 
             <div style="display: flex; flex-direction: column; gap: 1.25rem;">
               <div class="card" style="padding: 1.35rem;">
@@ -88,33 +84,46 @@
             <h3 style="font-size: 1.45rem; margin-bottom: 0.4rem;">Project Enquiry Form</h3>
             <p style="margin-bottom: 1.5rem;">Complete the details below and our technical team will review your project scope.</p>
 
-            <form id="enquiryForm">
+            <form id="enquiryForm" method="post">
               {% csrf_token %}
               <div class="form-group">
                 <label class="form-label" for="fullName">Full Name *</label>
-                <input type="text" id="fullName" class="form-control" placeholder="e.g. Chimwemwe Banda" required />
+                <input type="text" id="fullName" name="full_name" class="form-control" placeholder="e.g. Chimwemwe Banda" required />
               </div>
 
               <div class="form-group">
                 <label class="form-label" for="organization">Organisation / Company</label>
-                <input type="text" id="organization" class="form-control" placeholder="e.g. Acme Malawi / NGO / Institution" />
+                <input type="text" id="organization" name="organization" class="form-control" placeholder="e.g. Acme Malawi / NGO / Institution" />
               </div>
 
               <div class="grid-2" style="gap: 1rem;">
                 <div class="form-group">
                   <label class="form-label" for="email">Email Address *</label>
-                  <input type="email" id="email" class="form-control" placeholder="name@organisation.com" required />
+                  <input type="email" id="email" name="email" class="form-control" placeholder="name@organisation.com" required />
                 </div>
 
                 <div class="form-group">
                   <label class="form-label" for="phone">Phone / WhatsApp *</label>
-                  <input type="tel" id="phone" class="form-control" placeholder="+265 ..." required />
+                  <input type="tel" id="phone" name="phone" class="form-control" placeholder="+265 ..." required />
                 </div>
               </div>
 
               <div class="form-group">
+                <label class="form-label" for="id_subject">Project / Enquiry Subject *</label>
+                <input
+                  type="text"
+                  id="id_subject"
+                  name="subject"
+                  class="form-control"
+                  value="{{ initial_subject }}"
+                  placeholder="e.g. Custom Software System, Website Development, or Mobile App"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
                 <label class="form-label" for="serviceType">Service Required *</label>
-                <select id="serviceType" class="form-control" required>
+                <select id="serviceType" name="service_type" class="form-control" required>
                   <option value="Custom Software Development (MIS / Automation)">Custom Software Development (MIS / Automation)</option>
                   <option value="Web Development / E-Commerce">Web Development / E-Commerce</option>
                   <option value="Mobile Application Development">Mobile Application Development</option>
@@ -127,7 +136,7 @@
 
               <div class="form-group">
                 <label class="form-label" for="projectDetails">Project Summary &amp; Timeline *</label>
-                <textarea id="projectDetails" class="form-control" placeholder="Briefly describe your project objectives, key features needed, and expected timeline..." required></textarea>
+                <textarea id="projectDetails" name="project_details" class="form-control" placeholder="Briefly describe your project objectives, key features needed, and expected timeline..." required></textarea>
               </div>
 
               <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Project Enquiry</button>
@@ -138,4 +147,21 @@
         </div>
       </div>
     </section>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const subjectInput = document.getElementById("id_subject");
+        const serviceSelect = document.getElementById("serviceType");
+        if (!subjectInput || !serviceSelect) return;
+
+        const subj = subjectInput.value.toLowerCase();
+        if (subj.includes("mobile")) {
+          serviceSelect.value = "Mobile Application Development";
+        } else if (subj.includes("starter website") || subj.includes("business website")) {
+          serviceSelect.value = "Web Development / E-Commerce";
+        } else if (subj.includes("management system") || subj.includes("mis")) {
+          serviceSelect.value = "Custom Software Development (MIS / Automation)";
+        }
+      });
+    </script>
 {% endblock %}

@@ -155,8 +155,50 @@ def company_profile(request):
     return render(request, "company-profile.html", {"projects": all_projects})
 
 
+from django.shortcuts import render, redirect
+from django.contrib import messages
+from .models import Project  # plus your enquiry model if you save enquiries to DB
+
+
+def pricing(request):
+    return render(request, "pricing.html")
+
+
 def contact(request):
-    return render(request, "contact.html")
+    initial_subject = request.GET.get("subject", "").strip()
+
+    if request.method == "POST":
+        full_name = request.POST.get("full_name", "").strip()
+        organization = request.POST.get("organization", "").strip()
+        email = request.POST.get("email", "").strip()
+        phone = request.POST.get("phone", "").strip()
+        subject = request.POST.get("subject", "").strip()
+        service_type = request.POST.get("service_type", "").strip()
+        project_details = request.POST.get("project_details", "").strip()
+
+        if subject:
+            project_details = f"Subject: {subject}\n\n{project_details}"
+
+        ProjectEnquiry.objects.create(
+            full_name=full_name,
+            organization=organization,
+            email=email,
+            phone=phone,
+            service_type=service_type,
+            project_details=project_details,
+        )
+
+        messages.success(
+            request,
+            "Thank you! Your project enquiry has been received. Our team will respond shortly."
+        )
+        return redirect("contact")
+
+    return render(
+        request,
+        "contact.html",
+        {"initial_subject": initial_subject},
+    )
 
 
 @require_POST
@@ -204,3 +246,5 @@ def api_list_projects(request):
         for p in Project.objects.all()
     ]
     return JsonResponse({"projects": data})
+
+

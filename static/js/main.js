@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Portfolio Category Filter (projects)
+  // Portfolio Category Filter (supports single or space-separated categories)
   const filterBtns = document.querySelectorAll('[data-filter]');
   const projectCards = document.querySelectorAll('[data-category]');
 
@@ -41,7 +41,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const filter = btn.getAttribute('data-filter');
         projectCards.forEach(card => {
-          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+          const categories = (card.getAttribute('data-category') || '').split(/\s+/);
+          if (filter === 'all' || categories.includes(filter)) {
             card.style.display = 'flex';
           } else {
             card.style.display = 'none';
@@ -63,13 +64,20 @@ document.addEventListener('DOMContentLoaded', () => {
       submitBtn.disabled = true;
       submitBtn.textContent = 'Submitting...';
 
+      const subjectInput = document.getElementById('id_subject');
+      const subjectVal = subjectInput ? subjectInput.value.trim() : '';
+      const rawDetails = document.getElementById('projectDetails').value.trim();
+      const combinedDetails = subjectVal
+        ? `Subject: ${subjectVal}\n\n${rawDetails}`
+        : rawDetails;
+
       const payload = {
         full_name: document.getElementById('fullName').value.trim(),
         organization: document.getElementById('organization').value.trim(),
         email: document.getElementById('email').value.trim(),
         phone: document.getElementById('phone').value.trim(),
         service_type: document.getElementById('serviceType').value,
-        project_details: document.getElementById('projectDetails').value.trim()
+        project_details: combinedDetails
       };
 
       try {
@@ -85,9 +93,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = await res.json();
 
         if (res.ok && data.success) {
-          formAlert.style.backgroundColor = '#E8F8F2';
-          formAlert.style.borderColor = '#19A879';
-          formAlert.style.color = '#0F5E43';
+          formAlert.style.backgroundColor = '#FFF4ED';
+          formAlert.style.borderColor = '#F26606';
+          formAlert.style.color = '#9A3412';
           formAlert.innerHTML = `<strong>Enquiry Saved (Ref #${data.enquiry_id}):</strong> ${data.message}`;
           formAlert.style.display = 'block';
           enquiryForm.reset();

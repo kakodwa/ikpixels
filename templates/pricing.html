@@ -1,0 +1,343 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_title %}Pricing &amp; Quotation Estimator{% endblock %}
+
+{% block meta_desc %}Transparent software development packages, monthly managed hosting, milestone payment schedules, and an interactive quotation estimator from IKPixels Investment in Malawi.{% endblock %}
+
+{% block active_page %}pricing{% endblock %}
+
+{% block content %}
+    <section class="page-header" style="
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.68), rgba(0, 0, 0, 0.68)),
+        url('{% static 'img/header.png' %}');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      padding: 100px 0;
+      color: #fff;
+    ">
+      <div class="container">
+        <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> <span>/</span> <span>Pricing</span></div>
+        <h1>Transparent Development &amp; Hosting Pricing</h1>
+        <p>Clear starting packages in Malawi Kwacha (MWK), separate monthly managed hosting, milestone-based billing, and an instant project quotation estimator.</p>
+      </div>
+    </section>
+
+    <!-- 1. Development Packages -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">One-Time Engineering Fee</span>
+          <h2>Proposed Software &amp; Web Development Packages</h2>
+          <p>Starting investment ranges in Malawi Kwacha (MWK). Final pricing is tailored to project complexity, integrations, and delivery timeline.</p>
+        </div>
+
+        <div class="grid-2" style="gap: 2rem;">
+          <!-- Package 1 -->
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <span class="badge">Package 01</span>
+              <span style="font-size: 0.82rem; font-weight: 600; color: var(--text-muted);">Small Businesses &amp; Startups</span>
+            </div>
+            <h3>Starter Website</h3>
+            <div style="font-size: 1.65rem; font-weight: 800; color: var(--green); margin: 0.4rem 0 0.75rem;">
+              MWK 150,000 &ndash; 250,000
+            </div>
+            <p>Ideal for small businesses, consultants, and startups establishing a credible online presence.</p>
+            <ul class="card-list">
+              <li>Professional responsive business website</li>
+              <li>Home, About, Services &amp; Contact pages</li>
+              <li>Direct WhatsApp chat integration</li>
+              <li>Functional enquiry contact form</li>
+              <li>Mobile-friendly layout &amp; basic SEO setup</li>
+              <li>Production deployment and initial configuration</li>
+            </ul>
+            <div style="margin-top: 1.5rem;">
+              <a href="{% url 'contact' %}?subject=Starter+Website+Package" class="btn btn-outline-navy" style="width: 100%;">Enquire About Starter &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Package 2 -->
+          <div class="card" style="border: 2px solid var(--green);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <span class="badge">Package 02 &bull; Popular</span>
+              <span style="font-size: 0.82rem; font-weight: 600; color: var(--text-muted);">Schools, Lodges &amp; SMEs</span>
+            </div>
+            <h3>Business Website</h3>
+            <div style="font-size: 1.65rem; font-weight: 800; color: var(--green); margin: 0.4rem 0 0.75rem;">
+              MWK 300,000 &ndash; 600,000
+            </div>
+            <p>Built for established companies, schools, lodges, and organisations needing dynamic content control.</p>
+            <ul class="card-list">
+              <li>Everything included in Starter Website</li>
+              <li>Dynamic content management &amp; admin dashboard</li>
+              <li>Relational database integration</li>
+              <li>Staff / user authentication where required</li>
+              <li>Online booking &amp; service enquiry workflows</li>
+              <li>Image, media &amp; downloadable document management</li>
+            </ul>
+            <div style="margin-top: 1.5rem;">
+              <a href="{% url 'contact' %}?subject=Business+Website+Package" class="btn btn-primary" style="width: 100%;">Enquire About Business &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Package 3 -->
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <span class="badge">Package 03</span>
+              <span style="font-size: 0.82rem; font-weight: 600; color: var(--text-muted);">Enterprise &amp; Institutions</span>
+            </div>
+            <h3>Web Application / Management System</h3>
+            <div style="font-size: 1.65rem; font-weight: 800; color: var(--green); margin: 0.4rem 0 0.75rem;">
+              MWK 700,000 &ndash; 2,000,000+
+            </div>
+            <p>Custom Management Information Systems (MIS), portals, and workflow platforms engineered around your operations.</p>
+            <ul class="card-list">
+              <li>Custom Python / Django backend architecture</li>
+              <li>Structured PostgreSQL database design</li>
+              <li>Granular user roles &amp; access permissions</li>
+              <li>Executive management dashboard &amp; analytics</li>
+              <li>Automated reporting &amp; operational workflows</li>
+              <li>Payment gateway, SMS &amp; REST API integrations</li>
+            </ul>
+            <div style="margin-top: 1.5rem;">
+              <a href="{% url 'contact' %}?subject=Web+Application+%2F+MIS+Quote" class="btn btn-outline-navy" style="width: 100%;">Request System Proposal &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Package 4 -->
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <span class="badge">Package 04</span>
+              <span style="font-size: 0.82rem; font-weight: 600; color: var(--text-muted);">Android &amp; Cross-Platform</span>
+            </div>
+            <h3>Mobile Application Development</h3>
+            <div style="font-size: 1.65rem; font-weight: 800; color: var(--green); margin: 0.4rem 0 0.75rem;">
+              MWK 1,500,000 &ndash; 5,000,000+
+            </div>
+            <p>Dedicated Android and cross-platform Flutter applications connected to a secure cloud backend.</p>
+            <ul class="card-list">
+              <li>Cross-platform Flutter mobile application</li>
+              <li>Python / Django REST API backend &amp; database</li>
+              <li>Secure user authentication &amp; role management</li>
+              <li>Web-based administrative control dashboard</li>
+              <li>Payment &amp; third-party service integrations</li>
+              <li>End-to-end QA testing &amp; Google Play Store preparation</li>
+            </ul>
+            <div style="margin-top: 1.5rem;">
+              <a href="{% url 'contact' %}?subject=Mobile+Application+Quote" class="btn btn-outline-navy" style="width: 100%;">Request Mobile App Quote &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Quotation Estimator -->
+    <section class="section section-grey" id="estimator">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Interactive Tool</span>
+          <h2>IKPixels Quotation Estimator</h2>
+          <p>Select your solution type, complexity, and hosting preference to generate an instant indicative budget.</p>
+        </div>
+
+        <div class="grid-2" style="align-items: start;">
+          <!-- Controls -->
+          <div class="card">
+            <h3 style="margin-bottom: 1.25rem;">Configure Your Project</h3>
+
+            <div class="form-group">
+              <label class="form-label" for="est-type">1. Project Type</label>
+              <select id="est-type" class="form-control">
+                <option value="starter">Starter Website (MWK 150,000 &ndash; 250,000)</option>
+                <option value="business" selected>Business Website (MWK 300,000 &ndash; 600,000)</option>
+                <option value="system">Web Management System / MIS (MWK 700,000 &ndash; 2,000,000+)</option>
+                <option value="mobile">Mobile Application (MWK 1,500,000 &ndash; 5,000,000+)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="est-complexity">2. Project Complexity</label>
+              <select id="est-complexity" class="form-control">
+                <option value="basic">Basic (Essential features &amp; standard workflows)</option>
+                <option value="standard" selected>Standard (Custom dashboard, roles &amp; integrations)</option>
+                <option value="advanced">Advanced (Multi-role, payments, reporting &amp; custom logic)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="est-hosting">3. Monthly Managed Hosting &amp; Maintenance</label>
+              <select id="est-hosting" class="form-control">
+                <option value="starter" selected>Starter Managed Hosting &mdash; K10,000 / month</option>
+                <option value="professional">Professional Hosting &mdash; K30,000 / month (Illustrative)</option>
+                <option value="custom">Custom Paid Infrastructure &mdash; Quoted Separately</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label style="display: flex; align-items: center; gap: 0.65rem; cursor: pointer; font-weight: 600; color: var(--navy); font-size: 0.93rem;">
+                <input type="checkbox" id="est-domain" checked style="width: 18px; height: 18px; accent-color: var(--green);" />
+                Include custom domain registration in quotation (separate annual charge)
+              </label>
+            </div>
+          </div>
+
+          <!-- Output Summary -->
+          <div class="card" style="background: var(--navy); color: var(--white); border: none;">
+            <span class="badge badge-dark" style="align-self: flex-start;">Indicative Estimate</span>
+            <h3 style="color: var(--white); font-size: 1.5rem; margin: 0.85rem 0 1.25rem;">Estimated Project Investment</h3>
+
+            <div style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius-sm); padding: 1.25rem; margin-bottom: 1rem;">
+              <span style="display: block; font-size: 0.82rem; color: #A1A1AA; text-transform: uppercase; letter-spacing: 0.05em;">Estimated One-Time Development Fee</span>
+              <strong id="out-dev" style="font-size: 2rem; color: var(--green); display: block; margin-top: 0.25rem;">450,000 MWK</strong>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
+              <div style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius-sm); padding: 1rem;">
+                <span style="display: block; font-size: 0.78rem; color: #A1A1AA;">Monthly Hosting &amp; Support</span>
+                <strong id="out-hosting" style="font-size: 1.15rem; color: var(--white); display: block; margin-top: 0.2rem;">K10,000 / mo</strong>
+              </div>
+              <div style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius-sm); padding: 1rem;">
+                <span style="display: block; font-size: 0.78rem; color: #A1A1AA;">Domain Registration</span>
+                <strong id="out-domain" style="font-size: 1.02rem; color: var(--white); display: block; margin-top: 0.2rem;">Included (Annual Fee)</strong>
+              </div>
+            </div>
+
+            <p style="color: #D4D4D8; font-size: 0.85rem; margin-bottom: 1.5rem;">
+              * Illustrative estimates only, not a binding quotation. Actual project scope, third-party APIs, and custom workflows determine the final proposal.
+            </p>
+
+            <a id="out-cta" href="{% url 'contact' %}" class="btn btn-primary" style="width: 100%;">
+              Request Formal Proposal With These Specs &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Hosting, Maintenance & Milestone Billing -->
+    <section class="section">
+      <div class="container">
+        <div class="grid-2">
+          <!-- Hosting & Ongoing Services -->
+          <div>
+            <span class="badge">Recurring Infrastructure</span>
+            <h2 style="font-size: 1.85rem; margin: 0.65rem 0 1rem;">Monthly Hosting &amp; Ongoing Support</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Application development and monthly managed hosting are billed separately so your system stays monitored, backed up, and online after launch.</p>
+
+            <div class="table-wrap">
+              <table class="corporate-table">
+                <thead>
+                  <tr>
+                    <th style="width: 55%;">Service</th>
+                    <th style="width: 45%;">Proposed Rate</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Starter Managed Hosting &amp; Maintenance</strong></td>
+                    <td><strong>K10,000 / month</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Professional / High-Traffic Hosting</strong></td>
+                    <td>Custom quotation (from K30,000/mo)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Domain Name Registration (.mw / .com)</strong></td>
+                    <td>Separate annual charge</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Major New Features &amp; Module Upgrades</strong></td>
+                    <td>Separate project quotation</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Milestone Payment Schedule -->
+          <div>
+            <span class="badge">Engagement Terms</span>
+            <h2 style="font-size: 1.85rem; margin: 0.65rem 0 1rem;">Milestone-Based Payment Schedule</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Software projects are delivered in structured, transparent stages with clear demonstrations at every milestone.</p>
+
+            <div class="table-wrap">
+              <table class="corporate-table">
+                <thead>
+                  <tr>
+                    <th style="width: 65%;">Development Milestone</th>
+                    <th style="width: 35%;">Share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Project Commencement &amp; System Architecture</strong></td>
+                    <td><strong>40%</strong> of dev fee</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Working Prototype &amp; Progress Demonstration</strong></td>
+                    <td><strong>30%</strong> of dev fee</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. QA Testing, Deployment &amp; Final Handover</strong></td>
+                    <td><strong>30%</strong> of dev fee</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const typeEl = document.getElementById("est-type");
+        const compEl = document.getElementById("est-complexity");
+        const hostEl = document.getElementById("est-hosting");
+        const domEl = document.getElementById("est-domain");
+
+        const outDev = document.getElementById("out-dev");
+        const outHost = document.getElementById("out-hosting");
+        const outDom = document.getElementById("out-domain");
+        const outCta = document.getElementById("out-cta");
+
+        const matrix = {
+          starter:  { basic: 150000,  standard: 200000,  advanced: 250000 },
+          business: { basic: 300000,  standard: 450000,  advanced: 600000 },
+          system:   { basic: 700000,  standard: 1200000, advanced: 2000000 },
+          mobile:   { basic: 1500000, standard: 2800000, advanced: 5000000 }
+        };
+
+        const hostingLabels = {
+          starter: "K10,000 / month",
+          professional: "K30,000 / month (est.)",
+          custom: "Custom quotation"
+        };
+
+        function updateEstimate() {
+          const t = typeEl.value;
+          const c = compEl.value;
+          const h = hostEl.value;
+          const devAmount = matrix[t][c];
+          const suffix = (c === "advanced" && (t === "system" || t === "mobile")) ? "+ MWK" : " MWK";
+
+          outDev.textContent = devAmount.toLocaleString("en-US") + suffix;
+          outHost.textContent = hostingLabels[h];
+          outDom.textContent = domEl.checked ? "Separately priced (Annual)" : "Client owns domain";
+
+          const typeText = typeEl.options[typeEl.selectedIndex].text.split("(")[0].trim();
+          const summary = encodeURIComponent(
+            `Quotation Request: ${typeText} (${c.toUpperCase()}) — Est. Dev: ${devAmount.toLocaleString("en-US")} MWK | Hosting: ${hostingLabels[h]}`
+          );
+          outCta.href = `{% url 'contact' %}?subject=${summary}`;
+        }
+
+        [typeEl, compEl, hostEl, domEl].forEach(el => el.addEventListener("change", updateEstimate));
+        updateEstimate();
+      });
+    </script>
+{% endblock %}
