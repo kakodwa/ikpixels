@@ -120,6 +120,102 @@ def _ensure_initial_projects():
             banner_class="banner-platform",
             order=5,
         ),
+        Project(
+            title="Lasudo",
+            category="corporate",
+            subtitle="Web Platform & Digital Presence",
+            status="Active • Hosted on IKPixels",
+            tagline="Custom web platform hosted and managed on IKPixels infrastructure.",
+            description=(
+                "Lasudo (lasudo.org) is a web platform built, hosted, and managed through the IKPixels Investment "
+                "ecosystem, featuring custom domain management, reliable hosting infrastructure, and ongoing technical support."
+            ),
+            features=(
+                "Custom domain integration and DNS management (lasudo.org) | "
+                "Responsive, fast-loading web architecture | "
+                "Managed hosting with automated renewal alerts | "
+                "Ongoing platform maintenance and support"
+            ),
+            technologies="Python, Django, HTML5 & CSS3, JavaScript, PostgreSQL",
+            live_url="https://lasudo.org",
+            default_placeholder="img/project-platform.svg",
+            banner_class="banner-malatrade",
+            order=6,
+        ),
+        Project(
+            title="Akunosags",
+            category="corporate",
+            subtitle="Solar Energy Company Web Platform",
+            status="In Progress • Pending Hosting & Domain Linking",
+            tagline="Empowering Communities Through Clean Energy.",
+            description=(
+                "Akunosags is a fully registered solar energy company in South Africa, committed to delivering "
+                "innovative, reliable, and cost-effective solar solutions. Their mission is to empower homes, "
+                "businesses, and communities by providing clean, sustainable energy that reduces electricity costs "
+                "and minimizes environmental impact. With a team of skilled professionals and a focus on quality "
+                "and customer satisfaction, they design, install, and maintain solar systems tailored to each client."
+            ),
+            features=(
+                "Clean energy company showcase and solar service offerings | "
+                "Custom solar system design, installation & maintenance overview | "
+                "Mobile-responsive web architecture built for client enquiries | "
+                "Final phase: production hosting and custom domain linking"
+            ),
+            technologies="Python, Django, HTML5 & CSS3, JavaScript, PostgreSQL",
+            live_url="https://akunosags.onrender.com/",
+            default_placeholder="img/project-platform.svg",
+            banner_class="banner-platform",
+            order=7,
+        ),
+        Project(
+            title="Mcomat",
+            category="education",
+            subtitle="TEVET-Harmonised Vocational & Technical Institute",
+            status="In Progress • Pending Hosting & Domain Linking",
+            tagline="Innovative, technical, managerial, and entrepreneurial skills across Malawi.",
+            description=(
+                "Mcomat is a Malawi government accredited institute providing innovative, technical, managerial, "
+                "and entrepreneurial skills to students across the country, harmonised by TEVET. Their goal is to "
+                "impart vocational and entrepreneurship skills in students in order to raise personal income and "
+                "improve living standards."
+            ),
+            features=(
+                "Accredited institutional web presence harmonised with TEVET | "
+                "Programmes overview covering technical, managerial & entrepreneurial skills | "
+                "Responsive, accessible layout for prospective students across Malawi | "
+                "Final phase: production hosting and custom domain linking"
+            ),
+            technologies="Python, Django, HTML5 & CSS3, JavaScript, PostgreSQL",
+            live_url="https://mcomat.onrender.com/",
+            default_placeholder="img/project-areteedu.svg",
+            banner_class="banner-malatrade",
+            order=8,
+        ),
+        Project(
+            title="Al-Bayaan Foundation",
+            category="education",
+            subtitle="Islamic Education & Charitable Foundation Platform",
+            status="In Progress • Pending Hosting & Domain Linking",
+            tagline="Comprehensive Islamic education and community charity serving families since 2015.",
+            description=(
+                "Established in 2015, Al-Bayaan Foundation provides comprehensive Islamic education while nurturing "
+                "compassionate individuals who contribute positively to society. Growing from a weekend school of "
+                "25 students into a full-fledged institution serving over 350 students across boys and girls schools, "
+                "it includes a dedicated Hifz program that has produced 45 Huffaz, alongside mosque construction, "
+                "Qurban distribution, and family support services reaching thousands of families annually."
+            ),
+            features=(
+                "School & Hifz programme showcase serving 350+ students | "
+                "Charitable initiatives: mosque construction, Qurban & family support | "
+                "Responsive institutional web platform for community engagement | "
+                "Final phase: production hosting and custom domain linking"
+            ),
+            technologies="Python, Django, HTML5 & CSS3, JavaScript, PostgreSQL",
+            live_url="https://albayaan.onrender.com/",
+            default_placeholder="img/project-nyimbo.svg",
+            banner_class="banner-nyimbo",
+            order=9,
+        ),
     ]
     Project.objects.bulk_create(defaults)
 

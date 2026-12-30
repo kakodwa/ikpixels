@@ -29,15 +29,7 @@
       <form
         action="{% url 'hosting:domain_search' %}"
         method="get"
-        style="
-          display: flex;
-          gap: 0.5rem;
-          max-width: 600px;
-          margin: 1.5rem auto 0;
-          background: #fff;
-          padding: 0.45rem;
-          border-radius: 10px;
-        "
+        class="domain-search-form"
       >
         <input
           type="text"
@@ -45,14 +37,14 @@
           value="{{ query }}"
           placeholder="Search a domain (e.g. ikpixels.com)"
           required
-          style="flex: 1; min-width: 0; border: none; outline: none; padding: 0.75rem 1rem; font-size: 1rem; color: #111827;"
+          class="domain-search-input"
         />
-        <button type="submit" class="btn btn-primary">Search</button>
+        <button type="submit" class="btn btn-primary domain-search-btn">Search</button>
       </form>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="domain-results">
     <div class="container" style="max-width: 780px;">
       {% if error %}
         <div class="card" style="padding: 1.25rem; border-left: 4px solid #EF4444; margin-bottom: 1.5rem;">
@@ -125,4 +117,61 @@
       {% endif %}
     </div>
   </section>
+
+  <style>
+    .domain-search-form {
+      display: flex;
+      gap: 0.5rem;
+      max-width: 600px;
+      margin: 1.5rem auto 0;
+      background: #fff;
+      padding: 0.45rem;
+      border-radius: 10px;
+    }
+
+    .domain-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      color: #111827;
+      border-radius: 6px;
+    }
+
+    .domain-search-btn {
+      white-space: nowrap;
+      padding: 0.75rem 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .domain-search-form {
+        flex-direction: column;
+        padding: 0.6rem;
+        gap: 0.6rem;
+      }
+
+      .domain-search-input {
+        width: 100%;
+        text-align: center;
+      }
+
+      .domain-search-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+
+  {% if results or error or query %}
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const resultsEl = document.getElementById("domain-results");
+        if (resultsEl) {
+          resultsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    </script>
+  {% endif %}
 {% endblock %}
