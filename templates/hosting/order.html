@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_title %}Order {{ package.name }}{% endblock %}
+{% block meta_desc %}Configure your {{ package.name }} web hosting order with IKPixels Investment.{% endblock %}
+{% block active_page %}hosting{% endblock %}
+
+{% block content %}
+  <section class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="{% url 'index' %}">Home</a> <span>/</span>
+        <a href="{% url 'hosting:packages' %}">Hosting</a> <span>/</span>
+        <span>Order {{ package.name }}</span>
+      </div>
+      <h1>Configure Your Hosting Order</h1>
+      <p>Select your billing cycle and enter your domain name to generate an instant MWK invoice.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="card" style="padding: 1rem 1.25rem; margin-bottom: 1.5rem; border-left: 4px solid {% if message.tags == 'error' %}#EF4444{% else %}var(--green){% endif %};">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <div class="grid-2" style="gap: 2.5rem; align-items: start;">
+        <!-- Order Form -->
+        <div class="card" style="padding: 2rem;">
+          <h2 style="font-size: 1.45rem; margin-bottom: 1.25rem;">Domain &amp; Billing Options</h2>
+
+          <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+              <label class="form-label" for="billing_cycle">Billing Cycle *</label>
+              <select id="billing_cycle" name="billing_cycle" class="form-control" required>
+                <option value="monthly">
+                  Monthly &mdash; MK {{ package.monthly_price_mwk|floatformat:0 }} / month
+                </option>
+                <option value="annual">
+                  Annual &mdash; MK {{ package.annual_price_mwk|floatformat:0 }} / year
+                </option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="domain_option">Domain Option *</label>
+              <select id="domain_option" name="domain_option" class="form-control" required>
+                <option value="existing">I already own a domain</option>
+                <option value="register">Register a new domain for me (separate annual fee)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="domain_name">Domain Name *</label>
+              <input
+                type="text"
+                id="domain_name"
+                name="domain_name"
+                class="form-control"
+                placeholder="e.g. mybusiness.mw or mybusiness.com"
+                required
+              />
+              <small style="color: var(--text-muted); display: block; margin-top: 0.35rem;">
+                Enter without <code>http://</code> or <code>www.</code>
+              </small>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+              Confirm Order &amp; Generate Invoice &rarr;
+            </button>
+          </form>
+        </div>
+
+        <!-- Package Summary -->
+        <div class="card" style="background: var(--navy); color: var(--white); border: none; padding: 2rem;">
+          <span class="badge badge-dark" style="align-self: flex-start;">Selected Plan</span>
+          <h3 style="color: var(--white); font-size: 1.5rem; margin: 0.75rem 0 0.35rem;">{{ package.name }}</h3>
+          <p style="color: #D4D4D8; font-size: 0.92rem; margin-bottom: 1.25rem;">{{ package.description }}</p>
+
+          <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-sm); padding: 1rem 1.25rem; margin-bottom: 1.25rem;">
+            <span style="display: block; font-size: 0.8rem; color: #A1A1AA; text-transform: uppercase;">Estimated Total</span>
+            <strong id="orderTotal" style="font-size: 1.85rem; color: var(--green); display: block; margin-top: 0.2rem;">
+              MK {{ package.monthly_price_mwk|floatformat:0 }}
+            </strong>
+          </div>
+
+          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.92rem; color: #E4E4E7;">
+            <li>&bull; {{ package.storage_allowance }} Storage</li>
+            <li>&bull; {{ package.website_allowance }}</li>
+            <li>&bull; {{ package.email_allowance }}</li>
+            <li>&bull; {{ package.database_allowance }}</li>
+            <li>&bull; {{ package.bandwidth_policy }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const cycleEl = document.getElementById("billing_cycle");
+      const totalEl = document.getElementById("orderTotal");
+      const prices = {
+        monthly: "MK {{ package.monthly_price_mwk|floatformat:0 }}",
+        annual: "MK {{ package.annual_price_mwk|floatformat:0 }}"
+      };
+      cycleEl.addEventListener("change", () => {
+        totalEl.textContent = prices[cycleEl.value];
+      });
+    });
+  </script>
+{% endblock %}

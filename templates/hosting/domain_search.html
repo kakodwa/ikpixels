@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_title %}Domain Search{% endblock %}
+{% block active_page %}hosting{% endblock %}
+
+{% block content %}
+  <section class="page-header" style="
+    text-align: center;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+        url('{% static 'img/header.png' %}');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding: 100px 0;
+    color: #fff;">
+    <div class="container">
+      <div class="breadcrumb" style="justify-content: center;">
+        <a href="{% url 'index' %}">Home</a> <span>/</span>
+        <span>Domain Search</span>
+      </div>
+      <h1>Domain Name Search</h1>
+      <p style="margin: 0 auto; max-width: 600px;">
+        Check real-time domain availability and see instant pricing in Malawian Kwacha (MWK).
+      </p>
+
+      <form
+        action="{% url 'hosting:domain_search' %}"
+        method="get"
+        style="
+          display: flex;
+          gap: 0.5rem;
+          max-width: 600px;
+          margin: 1.5rem auto 0;
+          background: #fff;
+          padding: 0.45rem;
+          border-radius: 10px;
+        "
+      >
+        <input
+          type="text"
+          name="q"
+          value="{{ query }}"
+          placeholder="Search a domain (e.g. ikpixels.com)"
+          required
+          style="flex: 1; min-width: 0; border: none; outline: none; padding: 0.75rem 1rem; font-size: 1rem; color: #111827;"
+        />
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width: 780px;">
+      {% if error %}
+        <div class="card" style="padding: 1.25rem; border-left: 4px solid #EF4444; margin-bottom: 1.5rem;">
+          <strong>Domain lookup error:</strong> {{ error }}
+        </div>
+      {% endif %}
+
+      {% if results %}
+        <div class="card" style="padding: 1.5rem;">
+          <h3 style="margin-top: 0; margin-bottom: 1rem;">Results for &ldquo;{{ query }}&rdquo;</h3>
+          {% for item in results %}
+            <div style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              flex-wrap: wrap;
+              gap: 1rem;
+              padding: 1rem 0;
+              border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            ">
+              <div>
+                <strong style="font-size: 1.05rem;">{{ item.domain }}</strong>
+                {% if item.premium %}
+                  <span style="margin-left: 0.5rem; font-size: 0.72rem; padding: 0.15rem 0.5rem; border-radius: 999px; background: #FEF3C7; color: #92400E; font-weight: 700;">PREMIUM</span>
+                {% endif %}
+              </div>
+              <div style="display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap;">
+                {% if item.available %}
+                  {% if item.price_mwk %}
+                    <div style="text-align: right;">
+                      <div style="font-weight: 800; font-size: 1.05rem; color: #111827;">
+                        MK {{ item.price_mwk|floatformat:0 }}<span style="font-weight: 400; font-size: 0.8rem; color: var(--text-muted);">/yr</span>
+                      </div>
+                    </div>
+                  {% endif %}
+                  <span style="color: #0F5E43; font-weight: 700; font-size: 0.9rem;">Available</span>
+                  <a href="{% url 'hosting:domain_order' %}?domain={{ item.domain|urlencode }}" class="btn btn-primary" style="padding: 0.45rem 1rem; font-size: 0.88rem;">
+                    Buy Domain
+                  </a>
+                {% else %}
+                  <span style="color: #991B1B; font-weight: 600; font-size: 0.9rem;">Taken</span>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% elif query and not error %}
+        <p style="color: var(--text-muted); text-align: center;">No domain results returned. Please try another name.</p>
+      {% else %}
+        <!-- Default state before searching -->
+        <div class="card" style="padding: 2.5rem 2rem; text-align: center;">
+          <span class="badge" style="margin-bottom: 0.75rem;">Instant Domain Search</span>
+          <h2 style="margin: 0.5rem 0 0.75rem;">Get Your Favourite Domain Today</h2>
+          <p style="color: var(--text-muted); max-width: 540px; margin: 0 auto 1.5rem;">
+            Type your business, organisation, or project name in the search box above to check real-time availability and transparent pricing in MWK.
+          </p>
+          <div style="display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+            <span style="padding: 0.35rem 0.85rem; border-radius: 999px; background: rgba(0,0,0,0.05); font-weight: 700; font-size: 0.88rem;">.com</span>
+            <span style="padding: 0.35rem 0.85rem; border-radius: 999px; background: rgba(0,0,0,0.05); font-weight: 700; font-size: 0.88rem;">.net</span>
+            <span style="padding: 0.35rem 0.85rem; border-radius: 999px; background: rgba(0,0,0,0.05); font-weight: 700; font-size: 0.88rem;">.org</span>
+            <span style="padding: 0.35rem 0.85rem; border-radius: 999px; background: rgba(0,0,0,0.05); font-weight: 700; font-size: 0.88rem;">.co</span>
+            <span style="padding: 0.35rem 0.85rem; border-radius: 999px; background: rgba(0,0,0,0.05); font-weight: 700; font-size: 0.88rem;">.xyz</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">
+            Already own a domain? <a href="{% url 'hosting:dashboard' %}#transfer" style="color: var(--green); font-weight: 600;">Transfer it to IKPixels &rarr;</a>
+            &nbsp;|&nbsp;
+            <a href="{% url 'hosting:dashboard' %}#ssl" style="color: var(--green); font-weight: 600;">Add an SSL Certificate &rarr;</a>
+          </p>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

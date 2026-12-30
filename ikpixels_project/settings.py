@@ -16,9 +16,61 @@ SECRET_KEY = os.environ.get(
     "django-insecure-ikpixels-malawi-2026-change-in-production",
 )
 
+
 DEBUG = os.environ.get("DJANGO_DEBUG", "True").lower() in ("true", "1", "yes")
 
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "*").split(",")
+
+
+PAYCHANGU_SECRET_KEY = os.environ.get("PAYCHANGU_SECRET_KEY", "")
+PAYCHANGU_WEBHOOK_SECRET = os.environ.get("PAYCHANGU_WEBHOOK_SECRET", "")
+PAYCHANGU_BASE_URL = "https://api.paychangu.com"
+
+PAYCHANGU_MOCK = os.environ.get("PAYCHANGU_MOCK", "false").lower() == "true"
+
+# Switch to "whm" when upgrading to Namecheap Reseller Hosting
+HOSTING_PROVIDER = os.environ.get("HOSTING_PROVIDER", "manual")
+# Set True to simulate cPanel/WHM provisioning without calling a live server
+HOSTING_SANDBOX_MODE = os.environ.get("HOSTING_SANDBOX_MODE", "true").lower() in ("true", "1", "yes")
+
+# Live WHM API credentials (only used when HOSTING_SANDBOX_MODE=False and HOSTING_PROVIDER="whm")
+WHM_API_URL = os.environ.get("WHM_API_URL", "").strip()
+WHM_USERNAME = os.environ.get("WHM_USERNAME", "").strip()
+WHM_API_TOKEN = os.environ.get("WHM_API_TOKEN", "").strip()
+
+NAMECHEAP_API_USER = os.environ.get("NAMECHEAP_API_USER", "").strip()
+NAMECHEAP_API_KEY = os.environ.get("NAMECHEAP_API_KEY", "").strip()
+NAMECHEAP_USERNAME = os.environ.get("NAMECHEAP_USERNAME", "").strip()
+NAMECHEAP_CLIENT_IP = os.environ.get("NAMECHEAP_CLIENT_IP", "").strip()
+NAMECHEAP_SANDBOX = os.environ.get("NAMECHEAP_SANDBOX", "false").lower() in ("true", "1", "yes")
+
+NAMECHEAP_API_URL = (
+    "https://api.sandbox.namecheap.com/xml.response"
+    if NAMECHEAP_SANDBOX
+    else "https://api.namecheap.com/xml.response"
+)
+
+
+# Currency conversion & domain pricing margin
+USD_TO_MWK_RATE = float(os.environ.get("USD_TO_MWK_RATE", "5000.00"))
+DOMAIN_PROFIT_MARGIN_MWK = float(os.environ.get("DOMAIN_PROFIT_MARGIN_MWK", "15000.00"))
+DOMAIN_MARKUP_PERCENT = float(os.environ.get("DOMAIN_MARKUP_PERCENT", "20"))
+
+
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+
+EMAIL_HOST = "malatrade.com"
+EMAIL_PORT = 465
+EMAIL_USE_SSL = True
+EMAIL_USE_TLS = False
+
+EMAIL_HOST_USER = "support@malatrade.com"
+EMAIL_HOST_PASSWORD = os.getenv("MAIL_PASSWORD", "")
+
+DEFAULT_FROM_EMAIL = "MalaTrade Support <support@malatrade.com>"
+EMAIL_TIMEOUT = 10
+
+
 
 # Required for CSRF verification on Render HTTPS domains
 CSRF_TRUSTED_ORIGINS = [
@@ -34,7 +86,15 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.humanize",
+
     "core",
+    "accounts",
+    "hosting",
+    "billing",
+    "payments",
+    "support",
+
     "cloudinary",
     "cloudinary_storage",
 ]
@@ -93,6 +153,11 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
+
+LOGIN_URL = "accounts:login"
+LOGIN_REDIRECT_URL = "hosting:dashboard"
+LOGOUT_REDIRECT_URL = "hosting:packages"
+
 
 LANGUAGE_CODE = "en-us"
 TIME_ZONE = "Africa/Blantyre"

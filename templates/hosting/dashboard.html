@@ -1,0 +1,627 @@
+{% extends "base.html" %}
+{% load static humanize %}
+
+{% block page_title %}Customer Dashboard{% endblock %}
+{% block meta_desc %}Manage your IKPixels Investment web hosting accounts, domains, orders, invoices, and profile.{% endblock %}
+{% block active_page %}hosting{% endblock %}
+
+{% block content %}
+  <section class="page-header" style="
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+        url('{% static 'img/header.png' %}');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding: 100px 0;
+    color: #fff;
+">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="{% url 'index' %}">Home</a> <span>/</span>
+        <span>Dashboard</span>
+      </div>
+      <h1>Welcome, {{ request.user.first_name|default:request.user.username }}</h1>
+      <p>Manage your web hosting accounts, domains, orders, invoices, and account details in one place.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="card" style="padding: 1rem 1.25rem; margin-bottom: 1.5rem; border-left: 4px solid {% if message.tags == 'error' %}#EF4444{% elif message.tags == 'warning' %}#F59E0B{% else %}var(--green){% endif %};">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <!-- Top Row: Profile Summary + Quick Stats -->
+      <div class="grid-3" style="gap: 1.5rem; margin-bottom: 2rem;">
+        <div class="card" style="padding: 1.5rem; border-top: 4px solid var(--green); grid-column: span 2;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <span style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Account Profile</span>
+              <h2 style="font-size: 1.35rem; margin: 0.25rem 0 0.2rem;">
+                {{ request.user.get_full_name|default:request.user.username }}
+              </h2>
+              <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">
+                {{ request.user.email }} &bull; @{{ request.user.username }}
+              </p>
+              <p style="margin: 0.35rem 0 0; font-size: 0.85rem; color: var(--text-muted);">
+                Member since {{ request.user.date_joined|date:"d M Y" }}
+              </p>
+            </div>
+            <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+              <a href="{% url 'hosting:domain_search' %}" class="btn btn-outline-navy">+ Register Domain</a>
+              <a href="{% url 'hosting:packages' %}" class="btn btn-primary">+ Order Hosting</a>
+              <form method="post" action="{% url 'accounts:logout' %}" style="margin: 0;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-navy">Log Out</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 1.5rem; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem;">
+          <button type="button" class="stat-tab-trigger" data-tab="domains">
+            <span>Domains</span>
+            <strong>{{ domain_orders.count }}</strong>
+          </button>
+          <button type="button" class="stat-tab-trigger" data-tab="hosting">
+            <span>Hosting Accounts</span>
+            <strong>{{ accounts.count }}</strong>
+          </button>
+          <button type="button" class="stat-tab-trigger" data-tab="invoices">
+            <span>Invoices</span>
+            <strong>{{ invoices.count }}</strong>
+          </button>
+          <button type="button" class="stat-tab-trigger" data-tab="orders">
+            <span>Orders</span>
+            <strong>{{ orders.count }}</strong>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabbed Navigation -->
+      <div class="dashboard-tabs" role="tablist" aria-label="Dashboard sections">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="domains">
+          My Domains <span class="tab-count">{{ domain_orders.count }}</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="hosting">
+          Hosting Accounts <span class="tab-count">{{ accounts.count }}</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="invoices">
+          Invoices <span class="tab-count">{{ invoices.count }}</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="orders">
+          Orders <span class="tab-count">{{ orders.count }}</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="transfer">
+          Transfer Domain
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ssl">
+          SSL Certificates <span class="tab-count">{{ ssl_orders.count }}</span>
+        </button>
+      </div>
+
+      <!-- Tab 1: My Domains -->
+      <div id="tab-domains" class="tab-panel active card" style="padding: 1.75rem; border-top-left-radius: 0;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+          <h3 style="margin: 0;">My Domains</h3>
+          <a href="{% url 'hosting:domain_search' %}" class="btn btn-primary" style="padding: 0.45rem 1rem; font-size: 0.85rem;">
+            + Register Domain
+          </a>
+        </div>
+        {% if domain_orders %}
+          <div class="table-wrap">
+            <table class="corporate-table">
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th>Years</th>
+                  <th>Status</th>
+                  <th>Expires</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for d in domain_orders %}
+                  <tr>
+                    <td><strong>{{ d.domain_name }}</strong></td>
+                    <td>{{ d.years }} Year{{ d.years|pluralize }}</td>
+                    <td>
+                      <span style="display: inline-block; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; white-space: nowrap;
+                        {% if d.status == 'active' %}
+                          background: #E8F8F2; color: #0F5E43;
+                        {% elif d.status == 'registering' or d.status == 'failed' %}
+                          background: #EFF6FF; color: #1D4ED8;
+                        {% else %}
+                          background: #FFF4ED; color: #9A3412;
+                        {% endif %}">
+                        {% if d.status == 'failed' %}
+                          Finalizing
+                        {% else %}
+                          {{ d.get_status_display }}
+                        {% endif %}
+                      </span>
+                    </td>
+                    <td style="white-space: nowrap;">{{ d.expires_at|date:"d M Y"|default:"—" }}</td>
+                    <td>
+                      <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: nowrap; white-space: nowrap;">
+                        {% if d.status == 'active' %}
+                          <a href="{% url 'hosting:manage_dns' d.pk %}" class="btn btn-primary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem; white-space: nowrap;">
+                            Manage DNS
+                          </a>
+                          <a href="{% url 'hosting:manage_email_forwarding' d.pk %}" class="btn btn-outline-navy" style="padding: 0.35rem 0.75rem; font-size: 0.82rem; white-space: nowrap;">
+                            Email Forwarding
+                          </a>
+                          <a href="{% url 'hosting:renew_domain' d.pk %}" class="btn btn-outline-navy" style="padding: 0.35rem 0.75rem; font-size: 0.82rem; white-space: nowrap;">
+                            Renew{% if d.renew_mwk %} (MK {{ d.renew_mwk|floatformat:0|intcomma }}){% endif %}
+                          </a>
+                        {% endif %}
+
+                        {% if d.status == 'pending_payment' %}
+                          <a href="{% url 'billing:invoice_detail' d.invoice.invoice_number %}" style="color: var(--green); font-weight: 700; white-space: nowrap;">
+                            Pay / View &rarr;
+                          </a>
+                        {% else %}
+                          <a href="{% url 'billing:invoice_detail' d.invoice.invoice_number %}" style="color: var(--green); font-weight: 700; white-space: nowrap;">
+                            View Invoice &rarr;
+                          </a>
+                        {% endif %}
+                      </div>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p style="color: var(--text-muted); margin: 0;">You don't have any domains yet. <a href="{% url 'hosting:domain_search' %}" style="color: var(--green); font-weight: 600;">Search domains &rarr;</a></p>
+        {% endif %}
+      </div>
+
+      <!-- Tab 2: Hosting Accounts -->
+      <div id="tab-hosting" class="tab-panel card" style="padding: 1.75rem; border-top-left-radius: 0;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+          <h3 style="margin: 0;">My Hosting Accounts</h3>
+          <a href="{% url 'hosting:packages' %}" class="btn btn-primary" style="padding: 0.45rem 1rem; font-size: 0.85rem;">
+            + Order Hosting
+          </a>
+        </div>
+        {% if accounts %}
+          <div class="table-wrap">
+            <table class="corporate-table">
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th>Package</th>
+                  <th>Status</th>
+                  <th>cPanel / Access</th>
+                  <th>Expires</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for acc in accounts %}
+                  <tr>
+                    <td><strong>{{ acc.domain_name }}</strong></td>
+                    <td>{{ acc.package.name }}</td>
+                    <td>
+                      <span style="display: inline-block; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; white-space: nowrap;
+                        {% if acc.status == 'active' %}
+                          background: #E8F8F2; color: #0F5E43;
+                        {% else %}
+                          background: #FFF4ED; color: #9A3412;
+                        {% endif %}">
+                        {{ acc.get_status_display }}
+                      </span>
+                    </td>
+                    <td>
+                      {% if acc.status == 'active' %}
+                        {% if acc.cpanel_username %}
+                          <div style="margin-bottom: 0.35rem;">User: <strong>{{ acc.cpanel_username }}</strong></div>
+                        {% endif %}
+                        {% if acc.access_instructions %}
+                          <details style="font-size: 0.85rem; color: var(--text-muted);">
+                            <summary style="cursor: pointer; font-weight: 600; color: var(--text);">View login details</summary>
+                            <div style="white-space: pre-line; margin-top: 0.35rem;">{{ acc.access_instructions }}</div>
+                          </details>
+                        {% endif %}
+                      {% else %}
+                        <span style="color: var(--text-muted); font-size: 0.88rem;">Pending activation</span>
+                      {% endif %}
+                    </td>
+                    <td style="white-space: nowrap;">{{ acc.expires_at|date:"d M Y"|default:"—" }}</td>
+                    <td>
+                      <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: nowrap; white-space: nowrap;">
+                        {% if acc.status == 'active' %}
+                          {% if acc.provider == 'whm' or acc.provider == 'whm_sandbox' %}
+                            <a
+                              href="https://{{ acc.domain_name }}:2083"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="btn btn-primary"
+                              style="padding: 0.35rem 0.75rem; font-size: 0.82rem; white-space: nowrap;"
+                            >
+                              Open cPanel
+                            </a>
+                          {% endif %}
+                          <a
+                            href="{% url 'hosting:renew_hosting' acc.pk %}?cycle=annual"
+                            class="btn btn-outline-navy"
+                            style="padding: 0.35rem 0.75rem; font-size: 0.82rem; white-space: nowrap;"
+                          >
+                            Renew (MK {{ acc.package.annual_price_mwk|floatformat:0|intcomma }}/yr)
+                          </a>
+                        {% else %}
+                          <span style="color: var(--text-muted); font-size: 0.82rem;">Awaiting setup</span>
+                        {% endif %}
+                      </div>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p style="color: var(--text-muted); margin: 0;">You don't have any hosting accounts yet. <a href="{% url 'hosting:packages' %}" style="color: var(--green); font-weight: 600;">Browse packages &rarr;</a></p>
+        {% endif %}
+      </div>
+
+      <!-- Tab 3: Invoices -->
+      <div id="tab-invoices" class="tab-panel card" style="padding: 1.75rem; border-top-left-radius: 0;">
+        <h3 style="margin-top: 0; margin-bottom: 1rem;">My Invoices</h3>
+        {% if invoices %}
+          <div class="table-wrap">
+            <table class="corporate-table">
+              <thead>
+                <tr>
+                  <th>Invoice #</th>
+                  <th>Description</th>
+                  <th>Amount (MWK)</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for inv in invoices %}
+                  <tr>
+                    <td><strong>{{ inv.invoice_number }}</strong></td>
+                    <td>{{ inv.description }}</td>
+                    <td style="white-space: nowrap;"><strong>MK {{ inv.amount_mwk|floatformat:0|intcomma }}</strong></td>
+                    <td>
+                      <span style="display: inline-block; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; white-space: nowrap;
+                        {% if inv.status == 'paid' %}
+                          background: #E8F8F2; color: #0F5E43;
+                        {% else %}
+                          background: #FFF4ED; color: #9A3412;
+                        {% endif %}">
+                        {{ inv.get_status_display }}
+                      </span>
+                    </td>
+                    <td>
+                      <a href="{% url 'billing:invoice_detail' inv.invoice_number %}" style="color: var(--green); font-weight: 700; white-space: nowrap;">
+                        {% if inv.status == 'paid' %}View{% else %}Pay / View{% endif %} &rarr;
+                      </a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p style="color: var(--text-muted); margin: 0;">No invoices generated yet.</p>
+        {% endif %}
+      </div>
+
+      <!-- Tab 4: Orders -->
+      <div id="tab-orders" class="tab-panel card" style="padding: 1.75rem; border-top-left-radius: 0;">
+        <h3 style="margin-top: 0; margin-bottom: 1rem;">My Orders</h3>
+        {% if orders %}
+          <div class="table-wrap">
+            <table class="corporate-table">
+              <thead>
+                <tr>
+                  <th>Order #</th>
+                  <th>Package</th>
+                  <th>Domain</th>
+                  <th>Cycle</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for order in orders %}
+                  <tr>
+                    <td><strong>{{ order.order_number }}</strong></td>
+                    <td>{{ order.package.name }}</td>
+                    <td>{{ order.domain_name }}</td>
+                    <td>{{ order.get_billing_cycle_display }}</td>
+                    <td>{{ order.get_status_display }}</td>
+                    <td style="white-space: nowrap;">{{ order.created_at|date:"d M Y" }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p style="color: var(--text-muted); margin: 0;">No orders placed yet.</p>
+        {% endif %}
+      </div>
+
+      <!-- Tab 5: Transfer Domain -->
+      <div id="tab-transfer" class="tab-panel card" style="padding: 1.75rem; border-top-left-radius: 0;">
+        <h3 style="margin-top: 0; margin-bottom: 0.5rem;">Transfer a Domain to IKPixels</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1rem;">
+          Unlock your domain at your current registrar, copy your EPP / Authorization code, and submit it below. Transfers add 1 year to your registration and usually take 5–7 days.
+        </p>
+
+        {% if com_transfer_mwk %}
+          <div style="display: inline-block; padding: 0.45rem 0.9rem; background: #E8F8F2; color: #0F5E43; border-radius: 6px; font-weight: 700; font-size: 0.9rem; margin-bottom: 1.25rem;">
+            .com Transfer: MK {{ com_transfer_mwk|floatformat:0|intcomma }} / year (includes +1 year renewal)
+          </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'hosting:transfer_domain' %}" style="max-width: 520px; display: flex; flex-direction: column; gap: 1rem;">
+          {% csrf_token %}
+          <div>
+            <label for="transfer_domain_name" style="display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.9rem;">Domain Name</label>
+            <input
+              type="text"
+              id="transfer_domain_name"
+              name="domain_name"
+              placeholder="example.com"
+              required
+              style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid rgba(0,0,0,0.15); border-radius: 6px; font-size: 0.95rem;"
+            >
+          </div>
+
+          <div>
+            <label for="transfer_epp_code" style="display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.9rem;">EPP / Authorization Code</label>
+            <input
+              type="text"
+              id="transfer_epp_code"
+              name="epp_code"
+              placeholder="Enter the EPP code from your current registrar"
+              required
+              style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid rgba(0,0,0,0.15); border-radius: 6px; font-size: 0.95rem;"
+            >
+          </div>
+
+          <div>
+            <button type="submit" class="btn btn-primary">Start Domain Transfer</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tab 6: SSL Certificates -->
+      <div id="tab-ssl" class="tab-panel card" style="padding: 1.75rem; border-top-left-radius: 0;">
+        <h3 style="margin-top: 0; margin-bottom: 0.5rem;">SSL Security Certificates</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.5rem;">
+          Secure your website with HTTPS encryption and build customer trust.
+        </p>
+
+        <!-- Order SSL Form -->
+        <form method="post" action="{% url 'hosting:order_ssl' %}" style="max-width: 560px; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+          {% csrf_token %}
+          <div style="grid-column: span 2;">
+            <label for="ssl_domain_name" style="display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.9rem;">Domain Name</label>
+            <input
+              type="text"
+              id="ssl_domain_name"
+              name="domain_name"
+              placeholder="yourdomain.com"
+              required
+              style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid rgba(0,0,0,0.15); border-radius: 6px; font-size: 0.95rem;"
+            >
+          </div>
+
+          <div>
+            <label for="ssl_type" style="display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.9rem;">Certificate Type</label>
+            <select
+              id="ssl_type"
+              name="ssl_type"
+              style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid rgba(0,0,0,0.15); border-radius: 6px; font-size: 0.95rem;"
+            >
+              {% for item in ssl_pricing %}
+                <option value="{{ item.code }}">
+                  {{ item.label }}{% if item.mwk %} — MK {{ item.mwk|floatformat:0|intcomma }}/yr{% endif %}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div>
+            <label for="ssl_years" style="display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.9rem;">Duration</label>
+            <select
+              id="ssl_years"
+              name="years"
+              style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid rgba(0,0,0,0.15); border-radius: 6px; font-size: 0.95rem;"
+            >
+              <option value="1">1 Year</option>
+              <option value="2">2 Years</option>
+            </select>
+          </div>
+
+          <div style="grid-column: span 2;">
+            <button type="submit" class="btn btn-primary">Order SSL Certificate</button>
+          </div>
+        </form>
+
+        <!-- Existing SSL Orders Table -->
+        {% if ssl_orders %}
+          <div class="table-wrap">
+            <table class="corporate-table">
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th>Type</th>
+                  <th>Years</th>
+                  <th>Status</th>
+                  <th>Expires</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for ssl in ssl_orders %}
+                  <tr>
+                    <td><strong>{{ ssl.domain_name }}</strong></td>
+                    <td>{{ ssl.get_ssl_type_display }}</td>
+                    <td>{{ ssl.years }} Year{{ ssl.years|pluralize }}</td>
+                    <td>
+                      <span style="display: inline-block; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; white-space: nowrap;
+                        {% if ssl.status == 'active' %}
+                          background: #E8F8F2; color: #0F5E43;
+                        {% else %}
+                          background: #EFF6FF; color: #1D4ED8;
+                        {% endif %}">
+                        {{ ssl.get_status_display }}
+                      </span>
+                    </td>
+                    <td style="white-space: nowrap;">{{ ssl.expires_at|date:"d M Y"|default:"—" }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p style="color: var(--text-muted); margin: 0;">No SSL certificates ordered yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .dashboard-tabs {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      border-bottom: 2px solid rgba(0, 0, 0, 0.06);
+      margin-bottom: 0;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.8rem 1.25rem;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      background: rgba(0, 0, 0, 0.03);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(0, 0, 0, 0.06);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--green);
+      border-color: rgba(0, 0, 0, 0.08);
+      border-top: 3px solid var(--green);
+      margin-bottom: -2px;
+      padding-bottom: calc(0.8rem + 2px);
+    }
+
+    .tab-count {
+      display: inline-block;
+      min-width: 1.4rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.08);
+      color: inherit;
+    }
+
+    .tab-btn.active .tab-count {
+      background: #E8F8F2;
+      color: #0F5E43;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .stat-tab-trigger {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 0.35rem 0.5rem;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .stat-tab-trigger:hover {
+      background: rgba(0, 0, 0, 0.04);
+      color: var(--green);
+    }
+
+    .stat-tab-trigger strong {
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+  </style>
+
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      const statTriggers = document.querySelectorAll(".stat-tab-trigger");
+
+      function activateTab(tabName) {
+        tabButtons.forEach((btn) => {
+          const isMatch = btn.dataset.tab === tabName;
+          btn.classList.toggle("active", isMatch);
+          btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+        });
+
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle("active", panel.id === "tab-" + tabName);
+        });
+
+        if (history.replaceState) {
+          history.replaceState(null, "", "#" + tabName);
+        }
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => activateTab(btn.dataset.tab));
+      });
+
+      statTriggers.forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          activateTab(trigger.dataset.tab);
+          const tabs = document.querySelector(".dashboard-tabs");
+          if (tabs) tabs.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      // Restore tab from URL hash (e.g., /dashboard/#ssl)
+      const initialHash = window.location.hash.replace("#", "");
+      if (["domains", "hosting", "invoices", "orders", "transfer", "ssl"].includes(initialHash)) {
+        activateTab(initialHash);
+      }
+    })();
+  </script>
+{% endblock %}
