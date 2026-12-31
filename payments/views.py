@@ -260,6 +260,32 @@ def fulfill_hosting_if_any(invoice):
     }
 
 
+def fulfill_credit_purchase_if_any(invoice):
+    """Credits the user's AI video wallet once their PayChangu invoice is paid."""
+    credit_purchase = getattr(invoice, "credit_purchase", None)
+    if not credit_purchase:
+        return None
+
+    if credit_purchase.status != "paid":
+        from wallet.services import add_credits
+
+        add_credits(
+            user=credit_purchase.user,
+            amount=credit_purchase.credits_to_add,
+            reference=invoice.invoice_number,
+            description=f"Purchased {credit_purchase.package.name} ({credit_purchase.credits_to_add} credits)",
+            tx_type="purchase",
+        )
+        credit_purchase.status = "paid"
+        credit_purchase.paid_at = timezone.now()
+        credit_purchase.save(update_fields=["status", "paid_at"])
+
+    return {
+        "package_name": credit_purchase.package.name,
+        "credits": credit_purchase.credits_to_add,
+    }
+
+
 def _process_paid_invoice(invoice):
     """Unified fulfillment dispatcher called by both payment_return and webhook."""
     # 1. New Domain Registration
@@ -300,6 +326,12 @@ def _process_paid_invoice(invoice):
         )
         return ("hosting", hosting_res["domain_name"], hosting_res["active"], False)
 
+    # 3b. AI Video Credit Purchase
+    credit_res = fulfill_credit_purchase_if_any(invoice)
+    if credit_res:
+        send_payment_received_email(invoice)
+        return ("credits", f"{credit_res['credits']} credits", True, False)
+
     # 4. Fallback
     send_payment_received_email(invoice)
     return ("other", None, False, False)
@@ -334,9 +366,14 @@ def initiate_payment(request, invoice_number):
         return redirect(return_url)
 
     is_domain_order = hasattr(invoice, "domain_order") or (invoice.description or "").startswith("Domain Renewal")
-    checkout_title = (
-        "IKPixels Domain Service" if is_domain_order else "IKPixels Web Hosting"
-    )
+    is_credit_order = hasattr(invoice, "credit_purchase")
+
+    if is_credit_order:
+        checkout_title = "IKPixels AI Video Credits"
+    elif is_domain_order:
+        checkout_title = "IKPixels Domain Service"
+    else:
+        checkout_title = "IKPixels Web Hosting"
 
     payload = {
         "amount": str(invoice.amount_mwk),
@@ -420,6 +457,12 @@ def payment_return(request, tx_ref):
                         request,
                         f"Payment received for {domain_name}! Our team is finalizing your hosting activation.",
                     )
+            elif kind == "credits":
+                messages.success(
+                    request,
+                    f"Payment verified! {domain_name} have been added to your AI Video wallet.",
+                )
+                return redirect("wallet:credits")
             else:
                 messages.success(
                     request,

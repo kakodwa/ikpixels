@@ -20,6 +20,8 @@ urlpatterns = [
     path("billing/", include("billing.urls")),
     path("payments/", include("payments.urls")),
     path("support/", include("support.urls")),
+    path("portal/", include("wallet.urls")),
+    path("api/", include("ai_video.urls")),
 
 ]
 

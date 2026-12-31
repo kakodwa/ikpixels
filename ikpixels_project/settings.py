@@ -95,6 +95,13 @@ INSTALLED_APPS = [
     "payments",
     "support",
 
+    "wallet",
+    "ai_video",
+
+    "corsheaders",
+    "rest_framework",
+    "rest_framework.authtoken",
+
     "cloudinary",
     "cloudinary_storage",
 ]
@@ -102,6 +109,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
+    "corsheaders.middleware.CorsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -109,6 +117,8 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
+
+CORS_ALLOW_ALL_ORIGINS = True
 
 ROOT_URLCONF = "ikpixels_project.urls"
 
@@ -194,6 +204,25 @@ cloudinary.config(
     api_secret=CLOUDINARY_API_SECRET,
     secure=True,
 )
+
+
+# AI Video Generation (Replicate & Cloudinary)
+REPLICATE_API_TOKEN = os.environ.get("REPLICATE_API_TOKEN", "")
+
+# Video retention defaults (hours/days)
+AI_INPUT_IMAGE_RETENTION_HOURS = int(os.environ.get("AI_INPUT_IMAGE_RETENTION_HOURS", "24"))
+AI_OUTPUT_VIDEO_RETENTION_DAYS = int(os.environ.get("AI_OUTPUT_VIDEO_RETENTION_DAYS", "7"))
+
+# Django REST Framework defaults
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.TokenAuthentication",
+        "rest_framework.authentication.SessionAuthentication",
+    ],
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+    ],
+}
 
 # Django 5.x Storage Backends
 STORAGES = {
