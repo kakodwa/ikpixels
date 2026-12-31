@@ -8,194 +8,222 @@
 {% block active_page %}services{% endblock %}
 
 {% block content %}
-    <section class="page-header" style="
-    background:
-        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
-        url('{% static 'img/header.png' %}');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    padding: 100px 0;
-    color: #fff;
-">
-      <div class="container">
-        <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> <span>/</span> <span>Services</span></div>
-        <h1>Hosting, Domains &amp; Software Services</h1>
-        <p>Reliable web hosting, instant domain registration, SSL certificates, and end-to-end software solutions for businesses, NGOs, and institutions.</p>
+  <!-- ======================================================================
+       PAGE HEADER
+       ====================================================================== -->
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{% url 'index' %}">Home</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <span aria-current="page">Services</span>
+      </nav>
+      <span class="eyebrow">Services</span>
+      <h1 class="page-head__title">Hosting, domains &amp; software services</h1>
+      <p class="page-head__lead">
+        Reliable web hosting, instant domain registration, SSL certificates, and end-to-end software solutions for
+        businesses, NGOs, and institutions.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SERVICE CATALOGUE — eight capabilities
+       ====================================================================== -->
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--2">
+        <!-- 01 · Web hosting & domain registration -->
+        <article class="card" id="hosting-domains">
+          <div class="icon-tile"><svg aria-hidden="true"><use href="#i-globe"></use></svg></div>
+          <h2 class="card__title card__title--lg">Web hosting &amp; domain registration</h2>
+          <p class="card__text">
+            Launch and manage your online presence effortlessly with transparent MWK pricing, real-time domain search,
+            transfers, and automated renewal alerts.
+          </p>
+          <ul class="feature-list mt-md">
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Instant domain registration (.com, .net, .org, .co, .xyz)</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Seamless domain transfers with EPP authorisation</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Self-service DNS record management (A, CNAME, MX, TXT)</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Standard, Wildcard &amp; Multi-Domain SSL certificates</li>
+          </ul>
+          <div class="btn-row mt-lg">
+            <a href="{% url 'hosting:domain_search' %}" class="btn btn--dark btn--sm">Search domains</a>
+            <a href="{% url 'hosting:packages' %}" class="btn btn--outline btn--sm">View hosting plans</a>
+          </div>
+        </article>
+
+        <!-- 02 · Custom software development (anchor used by the footer) -->
+        <article class="card" id="custom-software">
+          <div class="icon-tile"><svg aria-hidden="true"><use href="#i-code"></use></svg></div>
+          <h2 class="card__title card__title--lg">Custom software development</h2>
+          <p class="card__text">
+            We design and engineer custom software tailored to your organisation&rsquo;s exact operational workflows,
+            eliminating manual bottlenecks and fragmented spreadsheets.
+          </p>
+          <ul class="feature-list mt-md">
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Management Information Systems (MIS) &amp; school management hubs</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Enterprise resource &amp; operations management tools</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Workflow automation &amp; role-based approval systems</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Custom reporting dashboards &amp; audit trails</li>
+          </ul>
+        </article>
+
+        <!-- 03 · Hospitality management systems -->
+        <article class="card" id="hospitality">
+          <div class="icon-tile"><svg aria-hidden="true"><use href="#i-bed"></use></svg></div>
+          <h2 class="card__title card__title--lg">Hospitality management systems</h2>
+          <p class="card__text">
+            IKPixels develops integrated digital management solutions for hotels, lodges, resorts and hospitality
+            businesses to streamline daily operations and improve accountability.
+          </p>
+          <ul class="feature-list mt-md">
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Hotel &amp; lodge management systems</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Restaurant &amp; bar POS systems</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Reservation &amp; booking management</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Inventory &amp; accounting integration</li>
+          </ul>
+        </article>
+
+        <!-- 04 · Web development -->
+        <article class="card" id="web-development">
+          <div class="icon-tile"><svg aria-hidden="true"><use href="#i-monitor"></use></svg></div>
+          <h2 class="card__title card__title--lg">Web development</h2>
+          <p class="card__text">
+            Modern, responsive, and search-engine friendly web platforms built for performance, accessibility, and
+            institutional credibility.
+          </p>
+          <ul class="feature-list mt-md">
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Corporate &amp; institutional websites with CMS capabilities</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Multi-vendor e-commerce &amp; digital marketplace platforms</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Cloud-hosted web applications &amp; client portals</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Website redesign, speed optimisation &amp; security hardening</li>
+          </ul>
+        </article>
+
+        <!-- 05 · Mobile application development -->
+        <article class="card" id="mobile-apps">
+          <div class="icon-tile"><svg aria-hidden="true"><use href="#i-mobile"></use></svg></div>
+          <h2 class="card__title card__title--lg">Mobile application development</h2>
+          <p class="card__text">
+            Cross-platform and native Android mobile applications built with Flutter and Dart to reach users reliably
+            across smartphones and tablets.
+          </p>
+          <ul class="feature-list mt-md">
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Android &amp; cross-platform mobile apps (Flutter &amp; Dart)</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Offline-first data sync for low-connectivity environments</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Digital publication, directory &amp; community apps</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Backend API integration &amp; push notifications</li>
+          </ul>
+        </article>
+
+        <!-- 06 · Database & data solutions -->
+        <article class="card" id="data-solutions">
+          <div class="icon-tile"><svg aria-hidden="true"><use href="#i-database"></use></svg></div>
+          <h2 class="card__title card__title--lg">Database and data solutions</h2>
+          <p class="card__text">
+            Reliable data architecture that protects institutional records, enforces data integrity, and powers timely
+            executive decision-making.
+          </p>
+          <ul class="feature-list mt-md">
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Relational database design &amp; optimisation (PostgreSQL, MySQL)</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Legacy data migration, cleansing &amp; structuring</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Automated analytics, exports &amp; management reporting</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Backup strategies &amp; role-based access control</li>
+          </ul>
+        </article>
+
+        <!-- 07 · Payment & system integration (anchor used by the footer) -->
+        <article class="card" id="integrations">
+          <div class="icon-tile"><svg aria-hidden="true"><use href="#i-card"></use></svg></div>
+          <h2 class="card__title card__title--lg">Payment and system integration</h2>
+          <p class="card__text">
+            We connect isolated software platforms so data and financial transactions flow securely and automatically
+            across your ecosystem.
+          </p>
+          <ul class="feature-list mt-md">
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Mobile money &amp; card payment gateway integrations</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Custom RESTful API design, documentation &amp; deployment</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Third-party SMS, email &amp; ERP system connectors</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Secure webhook handling &amp; transaction reconciliation</li>
+          </ul>
+        </article>
+
+        <!-- 08 · Digital design & branding -->
+        <article class="card" id="design">
+          <div class="icon-tile"><svg aria-hidden="true"><use href="#i-palette"></use></svg></div>
+          <h2 class="card__title card__title--lg">Digital design and branding</h2>
+          <p class="card__text">
+            Thoughtful user interface engineering and visual identity design that ensure software is intuitive to use
+            and visually authoritative.
+          </p>
+          <ul class="feature-list mt-md">
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> UI/UX wireframing, user flows &amp; interactive prototypes</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Corporate brand identity, logos &amp; style guidelines</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Company profiles, pitch decks &amp; digital marketing collateral</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Accessible, mobile-first interface design systems</li>
+          </ul>
+        </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="grid-2" style="gap: 2.25rem;">
-          <!-- Service 1 -->
-          <div class="card" id="hosting-domains">
-            <div class="card-icon">01</div>
-            <h3>Web Hosting &amp; Domain Registration</h3>
-            <p>Launch and manage your online presence effortlessly with transparent MWK pricing, real-time domain search, transfers, and automated renewal alerts.</p>
-            <ul class="card-list">
-              <li>Instant domain registration (.com, .net, .org, .co, .xyz)</li>
-              <li>Seamless domain transfers with EPP authorization</li>
-              <li>Self-service DNS record management (A, CNAME, MX, TXT)</li>
-              <li>Standard, Wildcard &amp; Multi-Domain SSL security certificates</li>
-            </ul>
-            <div style="margin-top: 1.25rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
-              <a href="{% url 'hosting:domain_search' %}" class="btn btn-primary" style="padding: 0.45rem 1rem; font-size: 0.85rem;">Search Domains</a>
-              <a href="{% url 'hosting:packages' %}" class="btn btn-outline-navy" style="padding: 0.45rem 1rem; font-size: 0.85rem;">View Hosting Plans</a>
-            </div>
-          </div>
+  <!-- ======================================================================
+       DELIVERY PROCESS
+       ====================================================================== -->
+  <section class="section section--mist">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">How we work</span>
+        <h2 class="section-head__title">Structured delivery process</h2>
+        <p class="section-head__lead">
+          Every engagement follows a transparent, milestone-driven lifecycle from discovery to post-launch support.
+        </p>
+      </div>
 
-          <!-- Service 2 -->
-          <div class="card" id="custom-software">
-            <div class="card-icon">02</div>
-            <h3>Custom Software Development</h3>
-            <p>We design and engineer custom software tailored to your organisation's exact operational workflows, eliminating manual bottlenecks and fragmented spreadsheets.</p>
-            <ul class="card-list">
-              <li>Management Information Systems (MIS) &amp; school management hubs</li>
-              <li>Enterprise resource &amp; operations management tools</li>
-              <li>Workflow automation &amp; role-based approval systems</li>
-              <li>Custom reporting dashboards &amp; audit trails</li>
-            </ul>
-          </div>
+      <div class="grid grid--4">
+        <article class="card card--hover">
+          <span class="eyebrow">Phase 01</span>
+          <h3 class="card__title">Discovery &amp; scoping</h3>
+          <p class="card__text">Requirement workshops, workflow mapping, and technical architecture specification.</p>
+        </article>
+        <article class="card card--hover">
+          <span class="eyebrow">Phase 02</span>
+          <h3 class="card__title">UI/UX &amp; prototyping</h3>
+          <p class="card__text">Interface wireframes, database schema design, and client design sign-off.</p>
+        </article>
+        <article class="card card--hover">
+          <span class="eyebrow">Phase 03</span>
+          <h3 class="card__title">Agile engineering &amp; QA</h3>
+          <p class="card__text">Iterative coding, API/payment integration, security checks, and user acceptance testing.</p>
+        </article>
+        <article class="card card--hover">
+          <span class="eyebrow">Phase 04</span>
+          <h3 class="card__title">Deployment &amp; support</h3>
+          <p class="card__text">Production launch, staff training, documentation handover, and ongoing maintenance.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-          <!-- Service 3 -->
-          <div class="card" id="hospitality">
-            <div class="card-icon">03</div>
-            <h3>Hospitality Management Systems</h3>
-            <p>IKPixels develops integrated digital management solutions for hotels, lodges, resorts and hospitality businesses to streamline daily operations and improve accountability.</p>
-            <ul class="card-list">
-              <li>Hotel &amp; Lodge Management Systems</li>
-              <li>Restaurant &amp; Bar POS Systems</li>
-              <li>Reservation &amp; Booking Management</li>
-              <li>Inventory &amp; Accounting Integration</li>
-            </ul>
-          </div>
-
-          <!-- Service 4 -->
-          <div class="card" id="web-dev">
-            <div class="card-icon">04</div>
-            <h3>Web Development</h3>
-            <p>Modern, responsive, and search-engine friendly web platforms built for performance, accessibility, and institutional credibility.</p>
-            <ul class="card-list">
-              <li>Corporate &amp; institutional websites with CMS capabilities</li>
-              <li>Multi-vendor e-commerce &amp; digital marketplace platforms</li>
-              <li>Cloud-hosted web applications &amp; client portals</li>
-              <li>Website redesign, speed optimization &amp; security hardening</li>
-            </ul>
-          </div>
-
-          <!-- Service 5 -->
-          <div class="card" id="mobile-dev">
-            <div class="card-icon">05</div>
-            <h3>Mobile Application Development</h3>
-            <p>Cross-platform and native Android mobile applications built with Flutter and Dart to reach users reliably across smartphones and tablets.</p>
-            <ul class="card-list">
-              <li>Android &amp; cross-platform mobile apps (Flutter &amp; Dart)</li>
-              <li>Offline-first data sync for low-connectivity environments</li>
-              <li>Digital publication, directory &amp; community apps</li>
-              <li>Backend API integration &amp; push notifications</li>
-            </ul>
-          </div>
-
-          <!-- Service 6 -->
-          <div class="card" id="database">
-            <div class="card-icon">06</div>
-            <h3>Database and Data Solutions</h3>
-            <p>Reliable data architecture that protects institutional records, enforces data integrity, and powers timely executive decision-making.</p>
-            <ul class="card-list">
-              <li>Relational database design &amp; optimization (PostgreSQL, MySQL)</li>
-              <li>Legacy data migration, cleansing &amp; structuring</li>
-              <li>Automated analytics, exports &amp; management reporting</li>
-              <li>Backup strategies &amp; role-based access control</li>
-            </ul>
-          </div>
-
-          <!-- Service 7 -->
-          <div class="card" id="integrations">
-            <div class="card-icon">07</div>
-            <h3>Payment and System Integration</h3>
-            <p>We connect isolated software platforms so data and financial transactions flow securely and automatically across your ecosystem.</p>
-            <ul class="card-list">
-              <li>Mobile money &amp; card payment gateway integrations</li>
-              <li>Custom RESTful API design, documentation &amp; deployment</li>
-              <li>Third-party SMS, email &amp; ERP system connectors</li>
-              <li>Secure webhook handling &amp; transaction reconciliation</li>
-            </ul>
-          </div>
-
-          <!-- Service 8 -->
-          <div class="card" id="design">
-            <div class="card-icon">08</div>
-            <h3>Digital Design and Branding</h3>
-            <p>Thoughtful user interface engineering and visual identity design that ensure software is intuitive to use and visually authoritative.</p>
-            <ul class="card-list">
-              <li>UI/UX wireframing, user flows &amp; interactive prototypes</li>
-              <li>Corporate brand identity, logos &amp; style guidelines</li>
-              <li>Company profiles, pitch decks &amp; digital marketing collateral</li>
-              <li>Accessible, mobile-first interface design systems</li>
-            </ul>
-          </div>
+  <!-- ======================================================================
+       CLOSING CALL TO ACTION
+       ====================================================================== -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2 class="cta-band__title">Need web hosting, a domain, or custom software?</h2>
+          <p class="cta-band__text">
+            Register your domain online in minutes or share your project requirements with our team for a structured
+            consultation.
+          </p>
+        </div>
+        <div class="btn-row">
+          <a href="{% url 'hosting:domain_search' %}" class="btn btn--dark">Search domains</a>
+          <a href="{% url 'contact' %}" class="btn btn--outline">Request a consultation</a>
         </div>
       </div>
-    </section>
-
-    <!-- Engagement Process -->
-    <section class="section section-grey" style="
-    background:
-        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
-        url('{% static 'img/hero-showcase.png' %}');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    padding: 100px 0;
-    color: #fff;
-">
-      <div class="container">
-        <div class="section-header">
-          <span class="badge">How We Work</span>
-          <h2 style="color:white;">Structured Delivery Process</h2>
-          <p style="color:white;">Every engagement follows a transparent, milestone-driven lifecycle from discovery to post-launch support.</p>
-        </div>
-
-        <div class="grid-4">
-          <div class="card">
-            <span class="badge" style="align-self:flex-start; margin-bottom:0.75rem;">Phase 01</span>
-            <h3>Discovery &amp; Scoping</h3>
-            <p>Requirement workshops, workflow mapping, and technical architecture specification.</p>
-          </div>
-          <div class="card">
-            <span class="badge" style="align-self:flex-start; margin-bottom:0.75rem;">Phase 02</span>
-            <h3>UI/UX &amp; Prototyping</h3>
-            <p>Interface wireframes, database schema design, and client design sign-off.</p>
-          </div>
-          <div class="card">
-            <span class="badge" style="align-self:flex-start; margin-bottom:0.75rem;">Phase 03</span>
-            <h3>Agile Engineering &amp; QA</h3>
-            <p>Iterative coding, API/payment integration, security checks, and user acceptance testing.</p>
-          </div>
-          <div class="card">
-            <span class="badge" style="align-self:flex-start; margin-bottom:0.75rem;">Phase 04</span>
-            <h3>Deployment &amp; Support</h3>
-            <p>Production launch, staff training, documentation handover, and ongoing maintenance.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="cta-box">
-          <div>
-            <h2>Need Web Hosting, a Domain, or Custom Software?</h2>
-            <p>Register your domain online in minutes or share your project requirements with our team for a structured consultation.</p>
-          </div>
-          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-            <a href="{% url 'hosting:domain_search' %}" class="btn btn-primary">Search Domains &rarr;</a>
-            <a href="{% url 'contact' %}" class="btn btn-outline-light">Request a Consultation</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    </div>
+  </section>
 {% endblock %}

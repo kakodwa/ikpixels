@@ -2,82 +2,100 @@
 {% load static %}
 
 {% block page_title %}Customer Login{% endblock %}
+
 {% block meta_desc %}Log in to your IKPixels Investment account to order and manage web hosting services.{% endblock %}
+
 {% block active_page %}hosting{% endblock %}
 
 {% block content %}
-  <section class="page-header">
-    <div class="container">
-      <div class="breadcrumb">
-        <a href="{% url 'index' %}">Home</a> <span>/</span>
-        <span>Login</span>
+  <!-- ======================================================================
+       AUTH LAYOUT — brand side panel + sign-in card
+       ====================================================================== -->
+  <div class="auth">
+    <aside class="auth__aside">
+      <div>
+        <span class="pill pill--on-dark">Customer portal</span>
+        <h2 class="auth__aside-title mt-md">Hosting, domains &amp; invoices in one dashboard</h2>
+        <p class="auth__aside-text">
+          Sign in to manage your web hosting packages, domains, invoices, and payments.
+        </p>
       </div>
-      <h1>Customer Portal Login</h1>
-      <p>Sign in to manage your web hosting packages, domains, invoices, and payments.</p>
-    </div>
-  </section>
 
-  <section class="section">
-    <div class="container" style="max-width: 480px;">
-      {% if messages %}
-        {% for message in messages %}
-          <div class="card" style="padding: 1rem 1.25rem; margin-bottom: 1.5rem; border-left: 4px solid {% if message.tags == 'error' %}#EF4444{% else %}var(--green){% endif %};">
-            {{ message }}
-          </div>
-        {% endfor %}
-      {% endif %}
+      <ul class="auth__points">
+        <li><svg aria-hidden="true"><use href="#i-globe"></use></svg> Register and renew domains in Malawian Kwacha</li>
+        <li><svg aria-hidden="true"><use href="#i-server"></use></svg> Manage DNS records and email forwarding</li>
+        <li><svg aria-hidden="true"><use href="#i-shield"></use></svg> Order SSL certificates and track expiry dates</li>
+        <li><svg aria-hidden="true"><use href="#i-card"></use></svg> Pay invoices securely via PayChangu</li>
+      </ul>
+    </aside>
 
-      <div class="card" style="padding: 2.25rem; border-top: 4px solid var(--green);">
-        <h2 style="font-size: 1.45rem; margin-bottom: 0.4rem;">Welcome Back</h2>
-        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Enter your username and password to continue.</p>
+    <div class="auth__main">
+      <div class="auth__card">
+        <span class="eyebrow">Login</span>
+        <h1 class="auth__title">Welcome back</h1>
+        <p class="auth__lead">Enter your username and password to continue.</p>
 
-        {% if form.errors %}
-          <div style="background: #FEF2F2; border: 1px solid #EF4444; color: #991B1B; padding: 0.85rem 1rem; border-radius: var(--radius-sm); margin-bottom: 1.25rem; font-size: 0.9rem;">
-            Invalid username or password. Please try again.
+        {% if messages %}
+          <div class="stack-sm mb-md">
+            {% for message in messages %}
+              <div class="alert {% if message.tags == 'error' %}alert--error{% else %}alert--ok{% endif %}" role="status">
+                <svg aria-hidden="true"><use href="#i-info"></use></svg>
+                <div>{{ message }}</div>
+              </div>
+            {% endfor %}
           </div>
         {% endif %}
 
-        <form method="post" action="{% url 'accounts:login' %}">
+        {% if form.errors %}
+          <div class="alert alert--error mb-md" role="alert">
+            <svg aria-hidden="true"><use href="#i-alert"></use></svg>
+            <div>Invalid username or password. Please try again.</div>
+          </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'accounts:login' %}" class="form">
           {% csrf_token %}
           {% if next %}
             <input type="hidden" name="next" value="{{ next }}" />
           {% endif %}
 
-          <div class="form-group">
-            <label class="form-label" for="id_username">Username *</label>
+          <div class="field">
+            <label class="field__label" for="id_username">Username <span class="req" aria-hidden="true">*</span></label>
             <input
               type="text"
               id="id_username"
               name="username"
-              class="form-control"
-              placeholder="Enter your username"
+              class="input"
               value="{{ form.username.value|default:'' }}"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
               required
               autofocus
             />
           </div>
 
-          <div class="form-group">
-            <label class="form-label" for="id_password">Password *</label>
-            <input
-              type="password"
-              id="id_password"
-              name="password"
-              class="form-control"
-              placeholder="Enter your password"
-              required
-            />
+          <div class="field">
+            <label class="field__label" for="id_password">Password <span class="req" aria-hidden="true">*</span></label>
+            <div class="password-field">
+              <input type="password" id="id_password" name="password" class="input" autocomplete="current-password" required />
+              <button type="button" class="password-toggle" data-password-toggle="#id_password" aria-controls="id_password" aria-label="Show password" aria-pressed="false">
+                <svg class="icon-eye" aria-hidden="true"><use href="#i-eye"></use></svg>
+                <svg class="icon-eye-off" aria-hidden="true"><use href="#i-eye-off"></use></svg>
+              </button>
+            </div>
           </div>
 
-          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
-            Log In &rarr;
+          <button type="submit" class="btn btn--primary btn--block btn--lg">
+            Log in <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
           </button>
-          <p style="text-align: center; margin-top: 1.25rem; font-size: 0.9rem; color: var(--text-muted);">
-  Don't have an account?
-  <a href="{% url 'accounts:register' %}{% if next %}?next={{ next|urlencode }}{% endif %}" style="color: var(--green); font-weight: 700;">Create one here</a>
-</p>
         </form>
+
+        <p class="form-foot">
+          Don&rsquo;t have an account?
+          <a href="{% url 'accounts:register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create one here</a>
+        </p>
       </div>
     </div>
-  </section>
+  </div>
 {% endblock %}

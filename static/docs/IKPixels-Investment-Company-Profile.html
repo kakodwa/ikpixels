@@ -2,67 +2,353 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>IKPixels Investment — Official Company Profile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IKPixels Investment — Corporate Profile</title>
+  <meta name="description" content="Official corporate profile of IKPixels Investment — registration details, services, technical stack, project experience and contacts." />
   <style>
-    body { font-family: 'Segoe UI', Arial, sans-serif; color: #1E293B; margin: 0; padding: 0; line-height: 1.6; }
-    .header { background: #070402; color: #FFFFFF; padding: 40px 48px; border-bottom: 6px solid #F26606; }
-    .header h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: 0.02em; }
-    .header p { margin: 0; color: #F26606; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; }
-    .content { padding: 36px 48px; max-width: 900px; margin: 0 auto; }
-    h2 { color: #070402; border-bottom: 2px solid #F5F5F7; padding-bottom: 6px; margin-top: 28px; font-size: 18px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-    th, td { border: 1px solid #DCE2E8; padding: 10px 14px; text-align: left; font-size: 14px; }
-    th { background: #070402; color: #FFFFFF; width: 32%; }
-    ul { padding-left: 20px; }
-    li { margin-bottom: 6px; font-size: 14px; }
-    .footer { background: #F5F5F7; padding: 20px 48px; text-align: center; font-size: 12px; color: #526071; margin-top: 40px; }
+    :root {
+      --ink: #0b1a2a;
+      --ink-soft: #35485e;
+      --muted: #5b6d82;
+      --line: #d8e0e9;
+      --paper: #ffffff;
+      --mist: #f2f6fa;
+      --brand: #f26606;
+      --brand-deep: #c95203;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--mist);
+      color: var(--ink);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .sheet {
+      max-width: 860px;
+      margin: 32px auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 48px 56px;
+      box-shadow: 0 18px 40px rgba(11, 26, 42, 0.08);
+    }
+    header.doc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand svg { width: 40px; height: 40px; color: var(--ink); flex: none; }
+    .brand-name {
+      display: block;
+      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+    }
+    .brand-meta { display: block; color: var(--muted); font-size: 0.85rem; }
+    .doc-label {
+      display: block;
+      text-align: right;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brand-deep);
+    }
+    .doc-number { text-align: right; font-weight: 700; color: var(--ink-soft); }
+    h1 {
+      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+      font-size: 1.9rem;
+      line-height: 1.2;
+      margin: 32px 0 8px;
+      letter-spacing: -0.01em;
+    }
+    .lede { color: var(--ink-soft); margin: 0 0 8px; font-size: 1.02rem; }
+    section.doc-section { margin-top: 36px; }
+    h2 {
+      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+      font-size: 1.15rem;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    h2 .num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--brand-deep);
+      background: #fff1e6;
+      border-radius: 999px;
+      padding: 3px 10px;
+      flex: none;
+    }
+    h3 {
+      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+      font-size: 1rem;
+      margin: 0 0 10px;
+    }
+    p { margin: 0 0 12px; color: var(--ink-soft); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    dl.facts { margin: 0; border-top: 1px solid var(--line); }
+    dl.facts .row {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    dl.facts dt { color: var(--muted); font-size: 0.85rem; }
+    dl.facts dd { margin: 0; font-weight: 500; }
+    a { color: var(--brand-deep); }
+    ul.checks { list-style: none; padding: 0; margin: 0; }
+    ul.checks li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 8px;
+      color: var(--ink-soft);
+    }
+    ul.checks li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.5em;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    thead th {
+      text-align: left;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--mist);
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--line);
+    }
+    tbody td {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--ink-soft);
+    }
+    tbody td strong { color: var(--ink); }
+    footer.doc-foot {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .print-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 auto 18px;
+      background: var(--ink);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #16283e; }
+    .print-bar { max-width: 860px; margin: 24px auto 0; padding: 0 16px; text-align: center; }
+    @media (max-width: 720px) {
+      .sheet { margin: 0; border-radius: 0; border: 0; padding: 28px 20px; }
+      .grid-2 { grid-template-columns: 1fr; gap: 24px; }
+      dl.facts .row { grid-template-columns: 1fr; gap: 2px; }
+      header.doc-head { flex-direction: column; }
+      .doc-label, .doc-number { text-align: left; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11.5pt; }
+      .print-bar { display: none; }
+      .sheet {
+        max-width: none;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+      }
+      a { color: inherit; text-decoration: none; }
+      section.doc-section, .table-wrap { break-inside: avoid; }
+      thead { display: table-header-group; }
+    }
   </style>
 </head>
 <body>
-  <div class="header" style="display:flex; align-items:center; gap:18px;">
-    <img src="../img/ikpixels-logo.png" alt="IKPixels Logo" style="height:64px; width:auto; background:#FFFFFF; padding:6px 10px; border-radius:10px; object-fit:contain;" />
-    <div>
-      <h1>IKPIXELS INVESTMENT</h1>
-      <p>Software Development and Technology Solutions Company &bull; Republic of Malawi</p>
-    </div>
+  <div class="print-bar">
+    <button type="button" class="print-btn" onclick="window.print()">Print / Save as PDF</button>
   </div>
-  <div class="content">
-    <h2>1. Corporate Identification</h2>
-    <table>
-      <tr><th>Business Name</th><td>IKPixels Investment</td></tr>
-      <tr><th>Country of Registration</th><td>Republic of Malawi (Established 2024)</td></tr>
-      <tr><th>Core Sector</th><td>Software Development &amp; Digital Solutions</td></tr>
-      <tr><th>Target Sectors</th><td>Corporate Businesses, NGOs, Government Institutions &amp; SMEs</td></tr>
-      <tr><th>Contact Email</th><td>ikpixels.py@gmail.com</td></tr>
-    </table>
 
-    <h2>2. Executive Overview</h2>
-    <p>IKPixels Investment is a registered Malawian software development and technology solutions firm based in Mangochi, specializing in custom software engineering, Management Information Systems (MIS), education management hubs, web and e-commerce platforms, mobile applications, database architecture, and payment/SMS gateway integrations.</p>
+  <main class="sheet">
+    <header class="doc-head">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="3" y="3" width="15" height="15" rx="3.5" fill="currentColor"/>
+          <rect x="22" y="3" width="15" height="15" rx="3.5" fill="currentColor" opacity=".35"/>
+          <rect x="3" y="22" width="15" height="15" rx="3.5" fill="currentColor" opacity=".35"/>
+          <rect x="22" y="22" width="15" height="15" rx="3.5" fill="#f26606"/>
+        </svg>
+        <div>
+          <span class="brand-name">IKPixels Investment</span>
+          <span class="brand-meta">Mangochi, Malawi &bull; ikpixels.py@gmail.com</span>
+        </div>
+      </div>
+      <div>
+        <span class="doc-label">Official corporate profile</span>
+        <div class="doc-number">2024 &mdash; Present</div>
+      </div>
+    </header>
 
-    <h2>3. Core Services</h2>
-    <ul>
-      <li><strong>Custom Software Development:</strong> Management Information Systems, enterprise business apps, workflow automation.</li>
-      <li><strong>Web Development:</strong> Corporate websites, e-commerce marketplaces, cloud web applications.</li>
-      <li><strong>Mobile Application Development:</strong> Android and cross-platform mobile applications (Flutter &amp; Dart).</li>
-      <li><strong>Database &amp; Data Solutions:</strong> PostgreSQL &amp; MySQL design, data migration, reporting systems.</li>
-      <li><strong>Payment &amp; System Integration:</strong> Payment gateways, RESTful APIs, third-party system connectors.</li>
-      <li><strong>Digital Design &amp; Branding:</strong> UI/UX design, corporate identity, visual communication assets.</li>
-    </ul>
+    <h1>Corporate profile &amp; institutional credentials</h1>
+    <p class="lede">Official corporate overview, registration details, technical competencies, and portfolio summary for prospective clients, partners, and procurement teams.</p>
 
-    <h2>4. Technology Stack</h2>
-    <p>Python &bull; Django &bull; HTML5, CSS3 &amp; JavaScript &bull; Flutter &amp; Dart &bull; PostgreSQL &amp; MySQL &bull; REST APIs &bull; Payment Gateway Integration &bull; Adobe Photoshop &amp; Canva</p>
+    <section class="doc-section">
+      <h2><span class="num">01</span> Business registration &amp; corporate details</h2>
+      <dl class="facts">
+        <div class="row"><dt>Registered business name</dt><dd>IKPixels Investment</dd></div>
+        <div class="row"><dt>Year established</dt><dd>2024</dd></div>
+        <div class="row"><dt>Jurisdiction</dt><dd>Mangochi, Republic of Malawi</dd></div>
+        <div class="row"><dt>Core positioning</dt><dd>Software development and technology solutions company</dd></div>
+        <div class="row"><dt>Client segments served</dt><dd>Corporate enterprises, NGOs, government institutions, SMEs &amp; faith-based organisations</dd></div>
+        <div class="row"><dt>Official contact email</dt><dd><a href="mailto:ikpixels.py@gmail.com">ikpixels.py@gmail.com</a></dd></div>
+        <div class="row"><dt>Website</dt><dd>www.ikpixels.mw</dd></div>
+      </dl>
+    </section>
 
-    <h2>5. Featured Portfolio</h2>
-    <table>
-      <tr><th>aret&eacute;EDU</th><td>Centralized Private School Admissions, Examinations, Payment &amp; Gradebook Hub developed for the Malawian private education ecosystem.</td></tr>
-      <tr><th>MalaTrade</th><td>E-commerce and digital marketplace platform supporting online product catalogues and digital payment workflows.</td></tr>
-      <tr><th>MalaTrade SMS Gateway App</th><td>Android SMS gateway and automated notification companion app for real-time order alerts, OTP verification, and bulk messaging.</td></tr>
-      <tr><th>Nyimbo Za Kuunika</th><td>Cross-platform church hymnal mobile application with instant search and full offline functionality.</td></tr>
-      <tr><th>IKPixels Digital Platform</th><td>Corporate web platform showcasing technical capabilities, portfolio work, and client onboarding workflows.</td></tr>
-    </table>
-  </div>
-  <div class="footer">
-    &copy; 2024&ndash;2026 IKPixels Investment &bull; Malawi &bull; All Rights Reserved
-  </div>
+    <section class="doc-section">
+      <h2><span class="num">02</span> Company overview</h2>
+      <p>IKPixels Investment is a registered Malawian software development and technology solutions provider established in 2024 in Mangochi, Malawi. We specialise in designing, developing, integrating, and maintaining custom software systems, education management hubs, web applications, mobile apps, and database architectures.</p>
+      <p>Our mandate is to equip businesses, private schools, NGOs, and government institutions with dependable, scalable, and user-friendly digital solutions that streamline operations, improve reporting accuracy, and support institutional growth.</p>
+    </section>
+
+    <section class="doc-section">
+      <h2><span class="num">03</span> Services &amp; technical capabilities</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Core service lines</h3>
+          <ul class="checks">
+            <li>Custom software development (MIS, workflow automation, enterprise tools)</li>
+            <li>Hospitality &amp; tourism management solutions (accommodation reservations, guest management, restaurant and bar operations, conference facilities, event bookings, inventory management)</li>
+            <li>Web development (corporate platforms, e-commerce, web applications)</li>
+            <li>Mobile application development (Android &amp; cross-platform Flutter apps)</li>
+            <li>Database &amp; data solutions (PostgreSQL, MySQL, reporting systems)</li>
+            <li>Payment &amp; system integration (payment gateways, REST APIs)</li>
+            <li>Digital design &amp; branding (UI/UX design, brand identity)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Verified technical stack</h3>
+          <dl class="facts">
+            <div class="row"><dt>Backend &amp; systems</dt><dd>Python, Django, REST API architecture</dd></div>
+            <div class="row"><dt>Frontend web</dt><dd>HTML5, CSS3, JavaScript</dd></div>
+            <div class="row"><dt>Mobile engineering</dt><dd>Flutter, Dart</dd></div>
+            <div class="row"><dt>Databases</dt><dd>PostgreSQL, MySQL</dd></div>
+            <div class="row"><dt>Integrations</dt><dd>Payment gateways, third-party APIs</dd></div>
+            <div class="row"><dt>Design &amp; media</dt><dd>Adobe Photoshop, Canva</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2><span class="num">04</span> Selected project experience</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Project name</th>
+              <th scope="col">Domain</th>
+              <th scope="col">Scope &amp; capabilities</th>
+              <th scope="col">Technologies</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>aret&eacute;EDU</strong></td>
+              <td>Education management hub</td>
+              <td>Centralised private school admissions, examinations, payment &amp; gradebook hub developed for the Malawian private education ecosystem.</td>
+              <td>Python/Django, PostgreSQL, JS</td>
+            </tr>
+            <tr>
+              <td><strong>MalaTrade</strong></td>
+              <td>E-commerce &amp; marketplace</td>
+              <td>Digital marketplace platform supporting vendor product listings, buyer discovery, and payment workflow integration.</td>
+              <td>Python/Django, PostgreSQL, JS</td>
+            </tr>
+            <tr>
+              <td><strong>MalaTrade SMS Gateway App</strong></td>
+              <td>Messaging &amp; mobile utility</td>
+              <td>Android SMS gateway and automated notification app enabling real-time order alerts, OTP verification, and bulk SMS dispatch.</td>
+              <td>Flutter/Dart, Android SMS, REST API</td>
+            </tr>
+            <tr>
+              <td><strong>Nyimbo Za Kuunika</strong></td>
+              <td>Mobile application</td>
+              <td>Offline-first church hymnal mobile app with rapid search, favourites, and clean mobile typography.</td>
+              <td>Flutter, Dart</td>
+            </tr>
+            <tr>
+              <td><strong>IKPixels Digital Platform</strong></td>
+              <td>Corporate web platform</td>
+              <td>Institutional web platform presenting capabilities, portfolio case studies, and client onboarding workflows.</td>
+              <td>HTML/CSS/JS, Django, REST API</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2><span class="num">05</span> Key personnel &amp; engagement desk</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Leadership &amp; delivery team</h3>
+          <p>IKPixels Investment is operated by a multidisciplinary technical team covering:</p>
+          <ul class="checks">
+            <li><strong>Managing Director / Lead Systems Architect:</strong> project governance, institutional partnerships, and system architecture.</li>
+            <li><strong>Full-stack &amp; backend engineers:</strong> Python/Django development, database design, and API integrations.</li>
+            <li><strong>Mobile &amp; frontend engineers:</strong> Flutter mobile apps, responsive web interfaces, and UI/UX implementation.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Procurement &amp; partnership contact</h3>
+          <p>For tender invitations, Terms of Reference (ToR), vendor registration, or software development enquiries:</p>
+          <dl class="facts">
+            <div class="row"><dt>Organisation</dt><dd>IKPixels Investment</dd></div>
+            <div class="row"><dt>Location</dt><dd>Mangochi, Malawi</dd></div>
+            <div class="row"><dt>Phone</dt><dd><a href="tel:+265993344416">0993 344 416</a></dd></div>
+            <div class="row"><dt>WhatsApp</dt><dd><a href="https://wa.me/265882935706">0882 935 706</a></dd></div>
+            <div class="row"><dt>Email</dt><dd><a href="mailto:ikpixels.py@gmail.com">ikpixels.py@gmail.com</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <footer class="doc-foot">
+      <span>IKPixels Investment &mdash; Mangochi, Republic of Malawi</span>
+      <span>ikpixels.py@gmail.com &bull; +265 993 344 416</span>
+    </footer>
+  </main>
 </body>
 </html>

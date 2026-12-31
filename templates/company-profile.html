@@ -8,192 +8,260 @@
 {% block active_page %}profile{% endblock %}
 
 {% block content %}
-    <section class="page-header" style="
-    background:
-        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
-        url('{% static 'img/header.png' %}');
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-
-    padding: 100px 0;
-    color: #fff;
-">
-      <div class="container">
-        <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> <span>/</span> <span>Company Profile</span></div>
-        <h1>Corporate Profile &amp; Institutional Credentials</h1>
-        <p>Official corporate overview, registration details, technical competencies, and portfolio summary for prospective clients, partners, and procurement teams.</p>
+  <!-- ======================================================================
+       PAGE HEADER with download / print actions
+       ====================================================================== -->
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{% url 'index' %}">Home</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <span aria-current="page">Company Profile</span>
+      </nav>
+      <span class="eyebrow">Company profile</span>
+      <h1 class="page-head__title">Corporate profile &amp; institutional credentials</h1>
+      <p class="page-head__lead">
+        Official corporate overview, registration details, technical competencies, and portfolio summary for
+        prospective clients, partners, and procurement teams.
+      </p>
+      <div class="doc-actions">
+        <a href="{% static 'docs/IKPixels-Investment-Company-Profile.html' %}" target="_blank" rel="noopener" class="btn btn--primary">
+          <svg aria-hidden="true"><use href="#i-download"></use></svg> Download company profile
+        </a>
+        <button type="button" class="btn btn--outline-light" data-print>
+          <svg aria-hidden="true"><use href="#i-printer"></use></svg> Print / Save as PDF
+        </button>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section">
-      <div class="container">
-        <!-- Action Bar -->
-        <div class="card no-print" style="background: var(--light-grey); border: 1px solid var(--border-color); flex-direction: row; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem;">
+  <!-- ======================================================================
+       CORPORATE PROFILE DOCUMENT
+       ====================================================================== -->
+  <section class="section">
+    <div class="container">
+      <article class="doc">
+        <header class="doc__head">
+          <div class="doc__brand">
+            <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+              <rect x="3" y="3" width="15" height="15" rx="3.5" fill="currentColor"/>
+              <rect x="22" y="3" width="15" height="15" rx="3.5" fill="currentColor" opacity=".35"/>
+              <rect x="3" y="22" width="15" height="15" rx="3.5" fill="currentColor" opacity=".35"/>
+              <rect x="22" y="22" width="15" height="15" rx="3.5" fill="#f26606"/>
+            </svg>
+            <div>
+              <span class="doc__brand-name">IKPixels Investment</span>
+              <span class="doc__brand-meta">Mangochi, Malawi &bull; ikpixels.py@gmail.com</span>
+            </div>
+          </div>
           <div>
-            <h3 style="margin-bottom: 0.2rem;">Download or Print Corporate Profile</h3>
-            <p style="margin: 0; font-size: 0.9rem;">Suitable for vendor registration, tender submissions, and institutional due diligence.</p>
+            <span class="doc__label">Official corporate profile</span>
+            <div class="doc__number">2024 &mdash; Present</div>
           </div>
-          <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
-            <a href="{% static 'docs/IKPixels-Investment-Company-Profile.html' %}" download="IKPixels-Investment-Company-Profile.html" class="btn btn-primary">Download Company Profile</a>
-            <button onclick="window.print()" class="btn btn-outline-navy">Print / Save as PDF</button>
-          </div>
-        </div>
+        </header>
 
-        <!-- 1. Business Registration Information -->
-        <div style="margin-bottom: 3rem;">
-          <h2 style="font-size: 1.55rem; margin-bottom: 1rem;">1. Business Registration &amp; Corporate Details</h2>
-          <div class="table-wrap">
-            <table class="corporate-table">
-              <tr>
-                <th>Registered Business Name</th>
-                <td>IKPixels Investment</td>
-              </tr>
-              <tr>
-                <th>Year Established</th>
-                <td>2024</td>
-              </tr>
-              <tr>
-                <th>Jurisdiction</th>
-                <td>Mangochi, Republic of Malawi</td>
-              </tr>
-              <tr>
-                <th>Core Positioning</th>
-                <td>Software Development and Technology Solutions Company</td>
-              </tr>
-              <tr>
-                <th>Client Segments Served</th>
-                <td>Corporate Enterprises, NGOs, Government Institutions, SMEs &amp; Faith-Based Organisations</td>
-              </tr>
-              <tr>
-                <th>Official Contact Email</th>
-                <td>ikpixels.py@gmail.com</td>
-              </tr>
-              <tr>
-                <th>Website</th>
-                <td>www.ikpixels.mw</td>
-              </tr>
-            </table>
-          </div>
-        </div>
+        <!-- 1 · Registration -->
+        <section class="doc-section">
+          <h2 class="doc-section__title"><span class="doc-section__num">01</span> Business registration &amp; corporate details</h2>
+          <dl class="fact-list">
+            <div class="fact-list__row">
+              <dt class="fact-list__label">Registered business name</dt>
+              <dd class="fact-list__value">IKPixels Investment</dd>
+            </div>
+            <div class="fact-list__row">
+              <dt class="fact-list__label">Year established</dt>
+              <dd class="fact-list__value">2024</dd>
+            </div>
+            <div class="fact-list__row">
+              <dt class="fact-list__label">Jurisdiction</dt>
+              <dd class="fact-list__value">Mangochi, Republic of Malawi</dd>
+            </div>
+            <div class="fact-list__row">
+              <dt class="fact-list__label">Core positioning</dt>
+              <dd class="fact-list__value">Software development and technology solutions company</dd>
+            </div>
+            <div class="fact-list__row">
+              <dt class="fact-list__label">Client segments served</dt>
+              <dd class="fact-list__value">Corporate enterprises, NGOs, government institutions, SMEs &amp; faith-based organisations</dd>
+            </div>
+            <div class="fact-list__row">
+              <dt class="fact-list__label">Official contact email</dt>
+              <dd class="fact-list__value"><a href="mailto:ikpixels.py@gmail.com">ikpixels.py@gmail.com</a></dd>
+            </div>
+            <div class="fact-list__row">
+              <dt class="fact-list__label">Website</dt>
+              <dd class="fact-list__value">www.ikpixels.mw</dd>
+            </div>
+          </dl>
+        </section>
 
-        <!-- 2. Company Overview -->
-        <div style="margin-bottom: 3rem;">
-          <h2 style="font-size: 1.55rem; margin-bottom: 1rem;">2. Company Overview</h2>
-          <div class="card">
-            <p><strong>IKPixels Investment</strong> is a registered Malawian software development and technology solutions provider established in 2024 in Mangochi, Malawi. We specialize in designing, developing, integrating, and maintaining custom software systems, education management hubs, web applications, mobile apps, and database architectures.</p>
-            <p style="margin-bottom: 0;">Our mandate is to equip businesses, private schools, NGOs, and government institutions with dependable, scalable, and user-friendly digital solutions that streamline operations, improve reporting accuracy, and support institutional growth.</p>
-          </div>
-        </div>
+        <!-- 2 · Overview -->
+        <section class="doc-section">
+          <h2 class="doc-section__title"><span class="doc-section__num">02</span> Company overview</h2>
+          <p>
+            IKPixels Investment is a registered Malawian software development and technology solutions provider
+            established in 2024 in Mangochi, Malawi. We specialise in designing, developing, integrating, and
+            maintaining custom software systems, education management hubs, web applications, mobile apps, and database
+            architectures.
+          </p>
+          <p>
+            Our mandate is to equip businesses, private schools, NGOs, and government institutions with dependable,
+            scalable, and user-friendly digital solutions that streamline operations, improve reporting accuracy, and
+            support institutional growth.
+          </p>
+        </section>
 
-        <!-- 3. Services & Technical Capabilities -->
-        <div style="margin-bottom: 3rem;">
-          <h2 style="font-size: 1.55rem; margin-bottom: 1rem;">3. Services &amp; Technical Capabilities</h2>
-          <div class="grid-2">
-            <div class="card">
-              <h3>Core Service Lines</h3>
-              <ul class="card-list" style="border-top: none; padding-top: 0;">
-                <li>Custom Software Development (MIS, workflow automation, enterprise tools)</li>
-                <li>Hospitality & Tourism Management Solutions (accommodation reservations, guest management, restaurant and bar operations, conference facilities, event bookings, inventory management)</li>
-                <li>Web Development (corporate platforms, e-commerce, web applications)</li>
-                <li>Mobile Application Development (Android &amp; cross-platform Flutter apps)</li>
-                <li>Database &amp; Data Solutions (PostgreSQL, MySQL, reporting systems)</li>
-                <li>Payment &amp; System Integration (payment gateways, REST APIs)</li>
-                <li>Digital Design &amp; Branding (UI/UX design, brand identity)</li>
+        <!-- 3 · Services & stack -->
+        <section class="doc-section">
+          <h2 class="doc-section__title"><span class="doc-section__num">03</span> Services &amp; technical capabilities</h2>
+
+          <div class="grid grid--2">
+            <div>
+              <h3 class="card__title">Core service lines</h3>
+              <ul class="feature-list">
+                <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Custom software development (MIS, workflow automation, enterprise tools)</li>
+                <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Hospitality &amp; tourism management solutions (accommodation reservations, guest management, restaurant and bar operations, conference facilities, event bookings, inventory management)</li>
+                <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Web development (corporate platforms, e-commerce, web applications)</li>
+                <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Mobile application development (Android &amp; cross-platform Flutter apps)</li>
+                <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Database &amp; data solutions (PostgreSQL, MySQL, reporting systems)</li>
+                <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Payment &amp; system integration (payment gateways, REST APIs)</li>
+                <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Digital design &amp; branding (UI/UX design, brand identity)</li>
               </ul>
             </div>
-            <div class="card">
-              <h3>Verified Technical Stack</h3>
-              <ul class="card-list" style="border-top: none; padding-top: 0;">
-                <li><strong>Backend &amp; Systems:</strong> Python, Django, REST API Architecture</li>
-                <li><strong>Frontend Web:</strong> HTML5, CSS3, JavaScript</li>
-                <li><strong>Mobile Engineering:</strong> Flutter, Dart</li>
-                <li><strong>Databases:</strong> PostgreSQL, MySQL</li>
-                <li><strong>Integrations:</strong> Payment Gateways, Third-Party APIs</li>
-                <li><strong>Design &amp; Media:</strong> Adobe Photoshop, Canva</li>
-              </ul>
+
+            <div>
+              <h3 class="card__title">Verified technical stack</h3>
+              <dl class="fact-list">
+                <div class="fact-list__row">
+                  <dt class="fact-list__label">Backend &amp; systems</dt>
+                  <dd class="fact-list__value">Python, Django, REST API architecture</dd>
+                </div>
+                <div class="fact-list__row">
+                  <dt class="fact-list__label">Frontend web</dt>
+                  <dd class="fact-list__value">HTML5, CSS3, JavaScript</dd>
+                </div>
+                <div class="fact-list__row">
+                  <dt class="fact-list__label">Mobile engineering</dt>
+                  <dd class="fact-list__value">Flutter, Dart</dd>
+                </div>
+                <div class="fact-list__row">
+                  <dt class="fact-list__label">Databases</dt>
+                  <dd class="fact-list__value">PostgreSQL, MySQL</dd>
+                </div>
+                <div class="fact-list__row">
+                  <dt class="fact-list__label">Integrations</dt>
+                  <dd class="fact-list__value">Payment gateways, third-party APIs</dd>
+                </div>
+                <div class="fact-list__row">
+                  <dt class="fact-list__label">Design &amp; media</dt>
+                  <dd class="fact-list__value">Adobe Photoshop, Canva</dd>
+                </div>
+              </dl>
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- 4. Project Portfolio Summary -->
-        <div style="margin-bottom: 3rem;">
-          <h2 style="font-size: 1.55rem; margin-bottom: 1rem;">4. Selected Project Experience</h2>
+        <!-- 4 · Project experience -->
+        <section class="doc-section">
+          <h2 class="doc-section__title"><span class="doc-section__num">04</span> Selected project experience</h2>
           <div class="table-wrap">
-            <table class="corporate-table">
+            <table class="table">
               <thead>
                 <tr>
-                  <th style="width: 24%;">Project Name</th>
-                  <th style="width: 22%;">Domain</th>
-                  <th style="width: 36%;">Scope &amp; Capabilities</th>
-                  <th style="width: 18%;">Technologies</th>
+                  <th scope="col">Project name</th>
+                  <th scope="col">Domain</th>
+                  <th scope="col">Scope &amp; capabilities</th>
+                  <th scope="col">Technologies</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><strong>aret&eacute;EDU</strong></td>
-                  <td>Education Management Hub</td>
-                  <td>Centralized Private School Admissions, Examinations, Payment &amp; Gradebook Hub developed for the Malawian private education ecosystem.</td>
+                  <td>Education management hub</td>
+                  <td>Centralised private school admissions, examinations, payment &amp; gradebook hub developed for the Malawian private education ecosystem.</td>
                   <td>Python/Django, PostgreSQL, JS</td>
                 </tr>
                 <tr>
                   <td><strong>MalaTrade</strong></td>
-                  <td>E-Commerce &amp; Marketplace</td>
+                  <td>E-commerce &amp; marketplace</td>
                   <td>Digital marketplace platform supporting vendor product listings, buyer discovery, and payment workflow integration.</td>
                   <td>Python/Django, PostgreSQL, JS</td>
                 </tr>
                 <tr>
                   <td><strong>MalaTrade SMS Gateway App</strong></td>
-                  <td>Messaging &amp; Mobile Utility</td>
+                  <td>Messaging &amp; mobile utility</td>
                   <td>Android SMS gateway and automated notification app enabling real-time order alerts, OTP verification, and bulk SMS dispatch.</td>
                   <td>Flutter/Dart, Android SMS, REST API</td>
                 </tr>
                 <tr>
                   <td><strong>Nyimbo Za Kuunika</strong></td>
-                  <td>Mobile Application</td>
+                  <td>Mobile application</td>
                   <td>Offline-first church hymnal mobile app with rapid search, favourites, and clean mobile typography.</td>
                   <td>Flutter, Dart</td>
                 </tr>
                 <tr>
                   <td><strong>IKPixels Digital Platform</strong></td>
-                  <td>Corporate Web Platform</td>
+                  <td>Corporate web platform</td>
                   <td>Institutional web platform presenting capabilities, portfolio case studies, and client onboarding workflows.</td>
                   <td>HTML/CSS/JS, Django, REST API</td>
                 </tr>
               </tbody>
             </table>
           </div>
-        </div>
+        </section>
 
-        <!-- 5. Key Personnel & Contact -->
-        <div>
-          <h2 style="font-size: 1.55rem; margin-bottom: 1rem;">5. Key Personnel &amp; Engagement Desk</h2>
-          <div class="grid-2">
-            <div class="card">
-              <h3>Leadership &amp; Delivery Team</h3>
+        <!-- 5 · Personnel & contact -->
+        <section class="doc-section">
+          <h2 class="doc-section__title"><span class="doc-section__num">05</span> Key personnel &amp; engagement desk</h2>
+
+          <div class="grid grid--2">
+            <div>
+              <h3 class="card__title">Leadership &amp; delivery team</h3>
               <p>IKPixels Investment is operated by a multidisciplinary technical team covering:</p>
-              <ul class="card-list" style="border-top: none; padding-top: 0;">
-                <li><strong>Managing Director / Lead Systems Architect:</strong> Project governance, institutional partnerships, and system architecture.</li>
-                <li><strong>Full-Stack &amp; Backend Engineers:</strong> Python/Django development, database design, and API integrations.</li>
-                <li><strong>Mobile &amp; Frontend Engineers:</strong> Flutter mobile apps, responsive web interfaces, and UI/UX implementation.</li>
+              <ul class="feature-list">
+                <li><svg aria-hidden="true"><use href="#i-check"></use></svg> <span><strong>Managing Director / Lead Systems Architect:</strong> project governance, institutional partnerships, and system architecture.</span></li>
+                <li><svg aria-hidden="true"><use href="#i-check"></use></svg> <span><strong>Full-stack &amp; backend engineers:</strong> Python/Django development, database design, and API integrations.</span></li>
+                <li><svg aria-hidden="true"><use href="#i-check"></use></svg> <span><strong>Mobile &amp; frontend engineers:</strong> Flutter mobile apps, responsive web interfaces, and UI/UX implementation.</span></li>
               </ul>
             </div>
-            <div class="card">
-              <h3>Procurement &amp; Partnership Contact</h3>
+
+            <div>
+              <h3 class="card__title">Procurement &amp; partnership contact</h3>
               <p>For tender invitations, Terms of Reference (ToR), vendor registration, or software development enquiries:</p>
-              <ul class="card-list" style="border-top: none; padding-top: 0;">
-                <li><strong>Organisation:</strong> IKPixels Investment</li>
-                <li><strong>Location:</strong> Mangochi, Malawi</li>
-                <li><strong>Phone:</strong> 0993 344 416</li>
-                <li><strong>WhatsApp:</strong> 0882 935 706</li>
-                <li><strong>Email:</strong> ikpixels.py@gmail.com</li>
-                <li><strong>Direct Enquiry:</strong> <a href="{% url 'contact' %}" style="color: var(--green); font-weight: 600;">Online Project Enquiry Form &rarr;</a></li>
-              </ul>
+              <dl class="fact-list">
+                <div class="fact-list__row">
+                  <dt class="fact-list__label">Organisation</dt>
+                  <dd class="fact-list__value">IKPixels Investment</dd>
+                </div>
+                <div class="fact-list__row">
+                  <dt class="fact-list__label">Location</dt>
+                  <dd class="fact-list__value">Mangochi, Malawi</dd>
+                </div>
+                <div class="fact-list__row">
+                  <dt class="fact-list__label">Phone</dt>
+                  <dd class="fact-list__value"><a href="tel:+265993344416">0993 344 416</a></dd>
+                </div>
+                <div class="fact-list__row">
+                  <dt class="fact-list__label">WhatsApp</dt>
+                  <dd class="fact-list__value"><a href="https://wa.me/265882935706" target="_blank" rel="noopener">0882 935 706</a></dd>
+                </div>
+                <div class="fact-list__row">
+                  <dt class="fact-list__label">Email</dt>
+                  <dd class="fact-list__value"><a href="mailto:ikpixels.py@gmail.com">ikpixels.py@gmail.com</a></dd>
+                </div>
+              </dl>
+              <div class="btn-row mt-lg">
+                <a href="{% url 'contact' %}" class="btn btn--dark btn--sm">Online project enquiry form <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
+      </article>
+
+      <p class="text-center text-muted mt-lg">
+        This page is print-ready. Use <strong>Print / Save as PDF</strong> above to archive a copy for tender
+        submissions or vendor registration.
+      </p>
+    </div>
+  </section>
 {% endblock %}

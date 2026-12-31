@@ -2,90 +2,120 @@
 {% load static %}
 
 {% block page_title %}Create Account{% endblock %}
+
 {% block meta_desc %}Create an IKPixels Investment customer account to order and manage web hosting in Malawi.{% endblock %}
+
 {% block active_page %}hosting{% endblock %}
 
 {% block content %}
-  <section class="page-header">
-    <div class="container">
-      <div class="breadcrumb">
-        <a href="{% url 'index' %}">Home</a> <span>/</span>
-        <span>Register</span>
+  <!-- ======================================================================
+       AUTH LAYOUT — brand side panel + registration card
+       ====================================================================== -->
+  <div class="auth">
+    <aside class="auth__aside">
+      <div>
+        <span class="pill pill--on-dark">Customer portal</span>
+        <h2 class="auth__aside-title mt-md">Create your IKPixels account</h2>
+        <p class="auth__aside-text">
+          Sign up to order web hosting, pay invoices online via PayChangu, and manage your domains.
+        </p>
       </div>
-      <h1>Create Customer Account</h1>
-      <p>Sign up to order web hosting, pay invoices online via PayChangu, and manage your domains.</p>
-    </div>
-  </section>
 
-  <section class="section">
-    <div class="container" style="max-width: 520px;">
-      <div class="card" style="padding: 2.25rem; border-top: 4px solid var(--green);">
-        <h2 style="font-size: 1.45rem; margin-bottom: 0.4rem;">Get Started</h2>
-        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Fill in your details below to create your account.</p>
+      <ul class="auth__points">
+        <li><svg aria-hidden="true"><use href="#i-globe"></use></svg> Order domains and hosting in minutes</li>
+        <li><svg aria-hidden="true"><use href="#i-file"></use></svg> Track invoices and payments in one place</li>
+        <li><svg aria-hidden="true"><use href="#i-server"></use></svg> Self-service DNS and email forwarding tools</li>
+        <li><svg aria-hidden="true"><use href="#i-refresh"></use></svg> Automatic renewal reminders before expiry</li>
+      </ul>
+    </aside>
+
+    <div class="auth__main">
+      <div class="auth__card">
+        <span class="eyebrow">Create account</span>
+        <h1 class="auth__title">Get started</h1>
+        <p class="auth__lead">Fill in your details below to create your account.</p>
 
         {% if form.errors %}
-          <div style="background: #FEF2F2; border: 1px solid #EF4444; color: #991B1B; padding: 0.85rem 1rem; border-radius: var(--radius-sm); margin-bottom: 1.25rem; font-size: 0.9rem;">
-            Please correct the errors below and try again.
-            <ul style="margin: 0.4rem 0 0 1.2rem;">
-              {% for field in form %}
-                {% for error in field.errors %}
-                  <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+          <div class="alert alert--error mb-md" role="alert">
+            <svg aria-hidden="true"><use href="#i-alert"></use></svg>
+            <div>
+              <p><strong>Please correct the errors below and try again.</strong></p>
+              <ul class="alert-list">
+                {% for field in form %}
+                  {% for error in field.errors %}
+                    <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+                  {% endfor %}
                 {% endfor %}
-              {% endfor %}
-              {% for error in form.non_field_errors %}
-                <li>{{ error }}</li>
-              {% endfor %}
-            </ul>
+                {% for error in form.non_field_errors %}
+                  <li>{{ error }}</li>
+                {% endfor %}
+              </ul>
+            </div>
           </div>
         {% endif %}
 
-        <form method="post" action="{% url 'accounts:register' %}">
+        <form method="post" action="{% url 'accounts:register' %}" class="form">
           {% csrf_token %}
           {% if next %}
             <input type="hidden" name="next" value="{{ next }}" />
           {% endif %}
 
-          <div class="grid-2" style="gap: 1rem;">
-            <div class="form-group">
-              <label class="form-label" for="id_first_name">First Name *</label>
-              <input type="text" id="id_first_name" name="first_name" class="form-control" value="{{ form.first_name.value|default:'' }}" required />
+          <div class="form-grid">
+            <div class="field">
+              <label class="field__label" for="id_first_name">First name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="id_first_name" name="first_name" class="input" value="{{ form.first_name.value|default:'' }}" autocomplete="given-name" required />
             </div>
-            <div class="form-group">
-              <label class="form-label" for="id_last_name">Last Name *</label>
-              <input type="text" id="id_last_name" name="last_name" class="form-control" value="{{ form.last_name.value|default:'' }}" required />
+
+            <div class="field">
+              <label class="field__label" for="id_last_name">Last name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="id_last_name" name="last_name" class="input" value="{{ form.last_name.value|default:'' }}" autocomplete="family-name" required />
             </div>
           </div>
 
-          <div class="form-group">
-            <label class="form-label" for="id_username">Username *</label>
-            <input type="text" id="id_username" name="username" class="form-control" value="{{ form.username.value|default:'' }}" required />
+          <div class="field">
+            <label class="field__label" for="id_username">Username <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="id_username" name="username" class="input" value="{{ form.username.value|default:'' }}" autocomplete="username" autocapitalize="none" spellcheck="false" required />
           </div>
 
-          <div class="form-group">
-            <label class="form-label" for="id_email">Email Address *</label>
-            <input type="email" id="id_email" name="email" class="form-control" value="{{ form.email.value|default:'' }}" required />
+          <div class="field">
+            <label class="field__label" for="id_email">Email address <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="id_email" name="email" class="input" value="{{ form.email.value|default:'' }}" autocomplete="email" required />
           </div>
 
-          <div class="form-group">
-            <label class="form-label" for="id_password1">Password *</label>
-            <input type="password" id="id_password1" name="password1" class="form-control" required />
+          <div class="form-grid">
+            <div class="field">
+              <label class="field__label" for="id_password1">Password <span class="req" aria-hidden="true">*</span></label>
+              <div class="password-field">
+                <input type="password" id="id_password1" name="password1" class="input" autocomplete="new-password" required />
+                <button type="button" class="password-toggle" data-password-toggle="#id_password1" aria-controls="id_password1" aria-label="Show password" aria-pressed="false">
+                  <svg class="icon-eye" aria-hidden="true"><use href="#i-eye"></use></svg>
+                  <svg class="icon-eye-off" aria-hidden="true"><use href="#i-eye-off"></use></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="id_password2">Confirm password <span class="req" aria-hidden="true">*</span></label>
+              <div class="password-field">
+                <input type="password" id="id_password2" name="password2" class="input" autocomplete="new-password" required />
+                <button type="button" class="password-toggle" data-password-toggle="#id_password2" aria-controls="id_password2" aria-label="Show password" aria-pressed="false">
+                  <svg class="icon-eye" aria-hidden="true"><use href="#i-eye"></use></svg>
+                  <svg class="icon-eye-off" aria-hidden="true"><use href="#i-eye-off"></use></svg>
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div class="form-group">
-            <label class="form-label" for="id_password2">Confirm Password *</label>
-            <input type="password" id="id_password2" name="password2" class="form-control" required />
-          </div>
-
-          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
-            Create Account &amp; Continue &rarr;
+          <button type="submit" class="btn btn--primary btn--block btn--lg">
+            Create account &amp; continue <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
           </button>
         </form>
 
-        <p style="text-align: center; margin-top: 1.25rem; font-size: 0.9rem; color: var(--text-muted);">
+        <p class="form-foot">
           Already have an account?
-          <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}" style="color: var(--green); font-weight: 700;">Log in here</a>
+          <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Log in here</a>
         </p>
       </div>
     </div>
-  </section>
+  </div>
 {% endblock %}

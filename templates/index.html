@@ -1,316 +1,388 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block page_title %}Home — Web Hosting, Domains & Software Development{% endblock %}
+{% block page_title %}Home — Web Hosting, Domains &amp; Software Development{% endblock %}
 
 {% block meta_desc %}IKPixels Investment is a registered Malawian technology company offering reliable web hosting, domain registration, domain transfers, SSL certificates, and custom software development.{% endblock %}
 
 {% block active_page %}home{% endblock %}
 
 {% block content %}
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div>
-            <span class="badge badge-dark">Web Hosting, Domains &amp; Software Solutions</span>
-            <h1>Reliable <span>Web Hosting, Domains</span> &amp; Digital Systems for Modern Organisations</h1>
-            <p>IKPixels Investment is a registered Malawian technology company delivering fast web hosting, instant domain registration, SSL security certificates, domain transfers, and custom software solutions for businesses, schools, NGOs, and institutions.</p>
-            <div class="hero-actions">
-              <a href="{% url 'hosting:domain_search' %}" class="btn btn-primary">Search a Domain &rarr;</a>
-              <a href="{% url 'hosting:packages' %}" class="btn btn-outline-light">View Hosting Plans</a>
+  <!-- ======================================================================
+       HERO — headline, domain search form and an illustration of the
+       customer dashboard. Dark ink canvas with the blueprint grid.
+       ====================================================================== -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div>
+        <span class="pill pill--on-dark">Registered in Malawi &middot; Est. 2024</span>
+        <h1 class="hero__title">
+          Reliable <span class="hero__hl">web hosting, domains</span> &amp; digital systems for modern organisations
+        </h1>
+        <p class="hero__lead">
+          IKPixels Investment is a registered Malawian technology company delivering fast web hosting, instant domain
+          registration, SSL security certificates, domain transfers, and custom software solutions for businesses,
+          schools, NGOs, and institutions.
+        </p>
+
+        <!-- Domain search — submits a plain GET request to the domain search page -->
+        <form class="dsearch" action="{% url 'hosting:domain_search' %}" method="get" role="search" aria-label="Search for a domain name">
+          <label class="dsearch__label" for="heroDomain">Find your domain</label>
+          <div class="dsearch__control">
+            <div class="dsearch__field">
+              <svg aria-hidden="true"><use href="#i-search"></use></svg>
+              <input
+                class="dsearch__input"
+                type="text"
+                id="heroDomain"
+                name="q"
+                placeholder="yourbusiness.com"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                required
+              />
             </div>
-            <div class="hero-metrics">
-              <div class="metric-item">
-                <strong>Est. 2024</strong>
-                <span>Registered in Malawi</span>
-              </div>
-              <div class="metric-item">
-                <strong>All-in-One</strong>
-                <span>Domains, Hosting &amp; SSL</span>
-              </div>
-              <div class="metric-item">
-                <strong>MWK Billing</strong>
-                <span>Easy Local Payments</span>
-              </div>
+            <button type="submit" class="btn btn--primary">Search</button>
+          </div>
+          <p class="dsearch__hint">
+            Popular endings:
+            <span class="tld">.com</span>
+            <span class="tld">.net</span>
+            <span class="tld">.org</span>
+            <span class="tld">.co</span>
+            <span class="tld">.xyz</span>
+          </p>
+        </form>
+
+        <div class="btn-row hero__actions">
+          <a href="{% url 'hosting:packages' %}" class="btn btn--outline-light">View hosting plans</a>
+        </div>
+
+        <ul class="hero__proof">
+          <li class="proof"><svg aria-hidden="true"><use href="#i-shield"></use></svg> Registered in Malawi</li>
+          <li class="proof"><svg aria-hidden="true"><use href="#i-card"></use></svg> MWK billing via PayChangu</li>
+          <li class="proof"><svg aria-hidden="true"><use href="#i-server"></use></svg> Daily backups &amp; 99.9% uptime</li>
+          <li class="proof"><svg aria-hidden="true"><use href="#i-users"></use></svg> Local Malawian support</li>
+        </ul>
+      </div>
+
+      <!-- Illustrative mock of the customer dashboard (purely decorative for screen readers) -->
+      <div class="portal" role="img" aria-label="Illustration of the IKPixels customer dashboard showing active domains, a hosting account and an SSL certificate with a next invoice of MK 25,000.">
+        <div class="portal__bar">
+          <span class="portal__dots"><span></span><span></span><span></span></span>
+          <span class="portal__url">portal.ikpixels.mw/dashboard</span>
+        </div>
+        <div class="portal__body">
+          <div class="portal__group">
+            <div class="portal__group-head"><span>Domains</span><strong>2 active</strong></div>
+            <div class="portal__row">
+              <span class="portal__row-name">yourbrand.mw</span>
+              <span class="portal__row-meta">Renews Nov 2026</span>
+              <span class="status">Active</span>
+            </div>
+            <div class="portal__row">
+              <span class="portal__row-name">yourbrand.shop</span>
+              <span class="portal__row-meta">Renews Mar 2027</span>
+              <span class="status">Active</span>
             </div>
           </div>
 
-          <div class="hero-card">
-            <div class="hero-media-wrap">
-              <img src="{% static 'img/ik.png' %}" alt="IKPixels Investment Web Hosting and Software Development Showcase" />
+          <div class="portal__group">
+            <div class="portal__group-head"><span>Hosting</span><strong>1 active</strong></div>
+            <div class="portal__row">
+              <span class="portal__row-name">Business Hosting</span>
+              <span class="portal__row-meta">cPanel ready</span>
+              <span class="status">Active</span>
             </div>
-            <div class="code-header">
-              <span class="dot dot-red"></span>
-              <span class="dot dot-yellow"></span>
-              <span class="dot dot-green"></span>
-              <span class="code-title">ikpixels_capabilities.system</span>
+          </div>
+
+          <div class="portal__group">
+            <div class="portal__group-head"><span>SSL</span><strong>1 active</strong></div>
+            <div class="portal__row">
+              <span class="portal__row-name">yourbrand.mw</span>
+              <span class="portal__row-meta">Expires Nov 2026</span>
+              <span class="status">Active</span>
             </div>
-            <ul class="hero-feature-list">
-              <li>
-                <div class="check-icon">&#10003;</div>
-                <div>
-                  <h4>Domain Registration &amp; Transfers</h4>
-                  <p>Search, register, renew, and transfer .com, .net, .org, .co &amp; .xyz domains with live MWK pricing.</p>
-                </div>
-              </li>
-              <li>
-                <div class="check-icon">&#10003;</div>
-                <div>
-                  <h4>Web Hosting &amp; DNS Management</h4>
-                  <p>Reliable hosting packages paired with self-service DNS record editing and renewal alerts.</p>
-                </div>
-              </li>
-              <li>
-                <div class="check-icon">&#10003;</div>
-                <div>
-                  <h4>SSL Security Certificates</h4>
-                  <p>Protect your site and customer data with Standard, Wildcard, and Multi-Domain SSL certificates.</p>
-                </div>
-              </li>
-              <li>
-                <div class="check-icon">&#10003;</div>
-                <div>
-                  <h4>Custom Software &amp; API Integrations</h4>
-                  <p>Enterprise MIS, web/mobile apps, and seamless local payment gateway integrations.</p>
-                </div>
-              </li>
-            </ul>
+          </div>
+
+          <div class="portal__foot">
+            <span>Next invoice <strong>MK 25,000</strong> &middot; due 12 Feb</span>
+            <a href="{% url 'hosting:dashboard' %}" class="btn btn--primary btn--sm">Pay now</a>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Core Services Overview -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="badge">What We Do</span>
-          <h2>Hosting, Domains &amp; Software Capabilities</h2>
-          <p>From securing your domain name and launching fast web hosting to building custom software, we power your entire digital presence.</p>
-        </div>
-
-        <div class="grid-3">
-          <div class="card">
-            <div class="card-icon">01</div>
-            <h3>Web Hosting &amp; Domains</h3>
-            <p>End-to-end hosting and domain management with transparent MWK pricing, automated expiration reminders, and simple self-service tools.</p>
-            <ul class="card-list">
-              <li>Domain Registration &amp; Renewals</li>
-              <li>Domain Transfers &amp; Live DNS Editing</li>
-              <li>SSL Certificates &amp; Managed Hosting</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <div class="card-icon">02</div>
-            <h3>Custom Software Development</h3>
-            <p>Bespoke Management Information Systems (MIS), enterprise applications, and automated workflows built around your institutional processes.</p>
-            <ul class="card-list">
-              <li>Management Information Systems</li>
-              <li>Business Process Automation</li>
-              <li>Internal Portals &amp; Dashboards</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <div class="card-icon">03</div>
-            <h3>Web Development</h3>
-            <p>High-performance corporate websites, multi-vendor e-commerce platforms, and cloud-hosted web applications designed for reliability.</p>
-            <ul class="card-list">
-              <li>Corporate &amp; Institutional Websites</li>
-              <li>E-Commerce &amp; Marketplaces</li>
-              <li>Custom Web Applications</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <div class="card-icon">04</div>
-            <h3>Mobile Application Development</h3>
-            <p>Intuitive Android and cross-platform mobile applications engineered for offline resilience, speed, and accessibility.</p>
-            <ul class="card-list">
-              <li>Android &amp; Cross-Platform (Flutter)</li>
-              <li>Content &amp; Utility Mobile Apps</li>
-              <li>API-Connected Mobile Clients</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <div class="card-icon">05</div>
-            <h3>Payment &amp; System Integration</h3>
-            <p>Connecting software platforms with mobile money, card payment gateways, SMS services, and external enterprise APIs.</p>
-            <ul class="card-list">
-              <li>Payment Gateway Integration</li>
-              <li>RESTful API Development</li>
-              <li>Third-Party System Connectors</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <div class="card-icon">06</div>
-            <h3>Database &amp; Data Solutions</h3>
-            <p>Structured relational database architecture, data migration, reporting pipelines, and secure records management.</p>
-            <ul class="card-list">
-              <li>PostgreSQL &amp; MySQL Architecture</li>
-              <li>Automated Reporting &amp; Analytics</li>
-              <li>Data Integrity &amp; Security</li>
-            </ul>
-          </div>
-        </div>
-
-        <div style="text-align: center; margin-top: 2.75rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-          <a href="{% url 'hosting:packages' %}" class="btn btn-primary">Explore Hosting Packages &rarr;</a>
-          <a href="{% url 'services' %}" class="btn btn-navy">View Detailed Service Specifications &rarr;</a>
-        </div>
+  <!-- ======================================================================
+       CORE CAPABILITIES — six service cards
+       ====================================================================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">What we do</span>
+        <h2 class="section-head__title">Hosting, domains &amp; software capabilities</h2>
+        <p class="section-head__lead">
+          From securing your domain name and launching fast web hosting to building custom software, we power your
+          entire digital presence.
+        </p>
       </div>
-    </section>
 
-    <!-- Featured Projects -->
-    <section class="section section-grey" style="
-      background:
-        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
-        url('{% static 'img/hero-showcase2.png' %}');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-      padding: 100px 0;
-      color: #fff;
-    ">
-      <div class="container">
-        <div class="section-header">
-          <span class="badge">Our Track Record</span>
-          <h2 style="color:white;">Featured Software &amp; Digital Platforms</h2>
-          <p style="color:white;">Real-world applications designed, engineered, and maintained by the IKPixels Investment development team.</p>
-        </div>
+      <div class="grid grid--3">
+        <article class="card card--hover" data-reveal>
+          <div class="icon-tile"><svg aria-hidden="true"><use href="#i-globe"></use></svg></div>
+          <h3 class="card__title">Web Hosting &amp; Domains</h3>
+          <p class="card__text">End-to-end hosting and domain management with transparent MWK pricing, automated expiration reminders, and simple self-service tools.</p>
+          <ul class="feature-list mt-md">
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Domain registration &amp; renewals</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Domain transfers &amp; live DNS editing</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> SSL certificates &amp; managed hosting</li>
+          </ul>
+        </article>
 
-        <div class="grid-2">
-          {% for project in featured_projects %}
-          <article class="project-card">
-            <img src="{{ project.get_image_url }}" alt="{{ project.title }}" class="project-thumb" />
-            <div class="project-banner {{ project.banner_class }}" style="height: auto; padding: 1.25rem 1.5rem;">
-              <span class="project-status">{{ project.status }}</span>
-              <div>
-                <small style="opacity:0.8;">{{ project.subtitle }}</small>
-                <h3 style="color:#fff; margin:0;">{{ project.title }}</h3>
-              </div>
+        <article class="card card--hover" data-reveal>
+          <div class="icon-tile"><svg aria-hidden="true"><use href="#i-code"></use></svg></div>
+          <h3 class="card__title">Custom Software Development</h3>
+          <p class="card__text">Bespoke Management Information Systems (MIS), enterprise applications, and automated workflows built around your institutional processes.</p>
+          <ul class="feature-list mt-md">
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Management Information Systems</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Business process automation</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Internal portals &amp; dashboards</li>
+          </ul>
+        </article>
+
+        <article class="card card--hover" data-reveal>
+          <div class="icon-tile"><svg aria-hidden="true"><use href="#i-monitor"></use></svg></div>
+          <h3 class="card__title">Web Development</h3>
+          <p class="card__text">High-performance corporate websites, multi-vendor e-commerce platforms, and cloud-hosted web applications designed for reliability.</p>
+          <ul class="feature-list mt-md">
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Corporate &amp; institutional websites</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> E-commerce &amp; marketplaces</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Custom web applications</li>
+          </ul>
+        </article>
+
+        <article class="card card--hover" data-reveal>
+          <div class="icon-tile"><svg aria-hidden="true"><use href="#i-mobile"></use></svg></div>
+          <h3 class="card__title">Mobile Application Development</h3>
+          <p class="card__text">Intuitive Android and cross-platform mobile applications engineered for offline resilience, speed, and accessibility.</p>
+          <ul class="feature-list mt-md">
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Android &amp; cross-platform (Flutter)</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Content &amp; utility mobile apps</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> API-connected mobile clients</li>
+          </ul>
+        </article>
+
+        <article class="card card--hover" data-reveal>
+          <div class="icon-tile"><svg aria-hidden="true"><use href="#i-card"></use></svg></div>
+          <h3 class="card__title">Payment &amp; System Integration</h3>
+          <p class="card__text">Connecting software platforms with mobile money, card payment gateways, SMS services, and external enterprise APIs.</p>
+          <ul class="feature-list mt-md">
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Payment gateway integration</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> RESTful API development</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Third-party system connectors</li>
+          </ul>
+        </article>
+
+        <article class="card card--hover" data-reveal>
+          <div class="icon-tile"><svg aria-hidden="true"><use href="#i-database"></use></svg></div>
+          <h3 class="card__title">Database &amp; Data Solutions</h3>
+          <p class="card__text">Structured relational database architecture, data migration, reporting pipelines, and secure records management.</p>
+          <ul class="feature-list mt-md">
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> PostgreSQL &amp; MySQL architecture</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Automated reporting &amp; analytics</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Data integrity &amp; security</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="btn-row btn-row--center mt-lg">
+        <a href="{% url 'hosting:packages' %}" class="btn btn--primary">Explore hosting packages <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        <a href="{% url 'services' %}" class="btn btn--outline">View detailed service specifications</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FEATURED PLATFORMS — populated from the Project model
+       (context variable: featured_projects)
+       ====================================================================== -->
+  <section class="section section--ink">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Our track record</span>
+        <h2 class="section-head__title">Featured software &amp; digital platforms</h2>
+        <p class="section-head__lead">
+          Real-world applications designed, engineered, and maintained by the IKPixels Investment development team.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+        {% for project in featured_projects %}
+          <article class="project-card" data-reveal>
+            <div class="project-card__media">
+              <img src="{{ project.get_image_url }}" alt="{{ project.title }} project cover" loading="lazy" />
+              <span class="status status--ok project-card__status">{{ project.status }}</span>
             </div>
-            <div class="project-body">
-              <p>{{ project.description }}</p>
-              <div class="tech-tags">
+            <div class="project-card__body">
+              <span class="project-card__eyebrow">{{ project.subtitle }}</span>
+              <h3 class="project-card__title">{{ project.title }}</h3>
+              <p class="project-card__text">{{ project.description }}</p>
+              <div class="project-card__tags">
                 {% for tag in project.tech_list %}
-                <span class="tech-tag">{{ tag }}</span>
+                  <span class="tag">{{ tag }}</span>
                 {% endfor %}
               </div>
-
               {% if project.live_url %}
-              <div style="margin-top: 1.15rem;">
-                <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-navy" style="padding: 0.5rem 1rem; font-size: 0.84rem;">
-                  Open Live Site &nearr;
-                </a>
-              </div>
+                <div class="project-card__link">
+                  <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                    Open live site <svg aria-hidden="true"><use href="#i-external"></use></svg>
+                  </a>
+                </div>
               {% endif %}
             </div>
           </article>
-          {% empty %}
-          <p style="grid-column: 1 / -1; text-align: center; color: #D4D4D8;">No featured projects configured yet. Mark projects as featured in Django Admin.</p>
-          {% endfor %}
+        {% empty %}
+          <p class="filter-empty">No featured projects configured yet. Mark projects as featured in Django Admin.</p>
+        {% endfor %}
+      </div>
+
+      <div class="btn-row btn-row--center mt-xl">
+        <a href="{% url 'projects' %}" class="btn btn--outline-light">
+          Inspect full project case studies <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       TECHNOLOGY STACK — official brand marks in ink tiles
+       ====================================================================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Technology stack</span>
+        <h2 class="section-head__title">Proven tools &amp; modern engineering standards</h2>
+        <p class="section-head__lead">
+          We build on battle-tested, maintainable technologies trusted across enterprise and institutional environments.
+        </p>
+      </div>
+
+      <div class="tech-grid">
+        <div class="tech-card">
+          <span class="logo-row">
+            <span class="tech-card__logo"><img src="{% static 'img/tech/python.svg' %}" alt="Python" /></span>
+            <span class="tech-card__logo"><img src="{% static 'img/tech/django.svg' %}" alt="Django" /></span>
+          </span>
+          <h3 class="tech-card__name mt-md">Python &amp; Django</h3>
+          <span class="tech-card__role">Secure backend &amp; MIS</span>
         </div>
 
-        <div style="text-align:center; margin-top: 2.75rem;">
-          <a style="color:#F26606; border-color:#F26606;" href="{% url 'projects' %}" class="btn btn-outline-navy">Inspect Full Project Case Studies &rarr;</a>
+        <div class="tech-card">
+          <span class="logo-row">
+            <span class="tech-card__logo"><img src="{% static 'img/tech/html5.svg' %}" alt="HTML5" /></span>
+            <span class="tech-card__logo"><img src="{% static 'img/tech/css3.svg' %}" alt="CSS3" /></span>
+            <span class="tech-card__logo"><img src="{% static 'img/tech/javascript.svg' %}" alt="JavaScript" /></span>
+          </span>
+          <h3 class="tech-card__name mt-md">HTML, CSS &amp; JavaScript</h3>
+          <span class="tech-card__role">Responsive web interfaces</span>
+        </div>
+
+        <div class="tech-card">
+          <span class="logo-row">
+            <span class="tech-card__logo"><img src="{% static 'img/tech/flutter.svg' %}" alt="Flutter" /></span>
+            <span class="tech-card__logo"><img src="{% static 'img/tech/dart.svg' %}" alt="Dart" /></span>
+          </span>
+          <h3 class="tech-card__name mt-md">Flutter &amp; Dart</h3>
+          <span class="tech-card__role">Cross-platform mobile apps</span>
+        </div>
+
+        <div class="tech-card">
+          <span class="logo-row">
+            <span class="tech-card__logo"><img src="{% static 'img/tech/postgresql.svg' %}" alt="PostgreSQL" /></span>
+            <span class="tech-card__logo"><img src="{% static 'img/tech/mysql.svg' %}" alt="MySQL" /></span>
+          </span>
+          <h3 class="tech-card__name mt-md">PostgreSQL &amp; MySQL</h3>
+          <span class="tech-card__role">Enterprise relational data</span>
         </div>
       </div>
-    </section>
 
-    <!-- Technologies Strip -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="badge">Technology Stack</span>
-          <h2>Proven Tools &amp; Modern Engineering Standards</h2>
-          <p>We build on battle-tested, maintainable technologies trusted across enterprise and institutional environments.</p>
-        </div>
+      <div class="btn-row btn-row--center mt-lg">
+        <a href="{% url 'technologies' %}" class="link-arrow">
+          Explore our full stack including REST APIs, payment gateways &amp; design tools
+          <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </a>
+      </div>
+    </div>
+  </section>
 
-        <div class="grid-4">
-          <div class="tech-box">
-            <div class="tool-logo-wrap">
-              <img src="{% static 'img/tool-python-django.png' %}" alt="Python and Django Logo" />
-            </div>
-            <h4>Python &amp; Django</h4>
-            <span>Secure Backend &amp; MIS</span>
-          </div>
-          <div class="tech-box">
-            <div class="tool-logo-wrap">
-              <img src="{% static 'img/tool-html-css-js.png' %}" alt="HTML5, CSS3 and JavaScript Logo" />
-            </div>
-            <h4>HTML, CSS &amp; JavaScript</h4>
-            <span>Responsive Web Interfaces</span>
-          </div>
-          <div class="tech-box">
-            <div class="tool-logo-wrap">
-              <img src="{% static 'img/tool-flutter-dart.png' %}" alt="Flutter and Dart Logo" />
-            </div>
-            <h4>Flutter &amp; Dart</h4>
-            <span>Cross-Platform Mobile Apps</span>
-          </div>
-          <div class="tech-box">
-            <div class="tool-logo-wrap">
-              <img src="{% static 'img/tool-postgres-mysql.png' %}" alt="PostgreSQL and MySQL Logo" />
-            </div>
-            <h4>PostgreSQL &amp; MySQL</h4>
-            <span>Enterprise Relational Data</span>
-          </div>
-        </div>
+  <!-- ======================================================================
+       WHY IKPIXELS — differentiators + corporate credentials card
+       ====================================================================== -->
+  <section class="section section--mist">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Why choose IKPixels</span>
+        <h2 class="section-head__title">Built for accountability, security, and institutional growth</h2>
+        <p class="lead">
+          Organisations choose IKPixels Investment because we combine reliable hosting and domain services with strong
+          software engineering discipline tailored to Malawi&rsquo;s commercial landscape.
+        </p>
 
-        <div style="text-align: center; margin-top: 2rem;">
-          <a href="{% url 'technologies' %}" style="color: var(--green); font-weight: 600;">Explore our full stack including REST APIs, Payment Gateways &amp; Design Tools &rarr;</a>
+        <ul class="feature-list mt-lg">
+          <li>
+            <svg aria-hidden="true"><use href="#i-check"></use></svg>
+            <span><strong>Local registration &amp; MWK billing:</strong> a registered Malawian company based in Mangochi with transparent local pricing and PayChangu payments.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true"><use href="#i-check"></use></svg>
+            <span><strong>All-in-one customer dashboard:</strong> register domains, transfer existing names, edit DNS records, order SSL certificates, and renew hosting in one place.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true"><use href="#i-check"></use></svg>
+            <span><strong>Automated renewal protection:</strong> timely email alerts before your domains or hosting expire so your site stays online.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true"><use href="#i-check"></use></svg>
+            <span><strong>In-house product engineering:</strong> proven proprietary systems including aret&eacute;EDU, MalaTrade, the MalaTrade SMS Gateway App, and Nyimbo Za Kuunika.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card card--ink">
+        <span class="pill pill--on-dark">Corporate credentials</span>
+        <h3 class="card__title card__title--lg mt-md">Evaluating vendors for a software project or tender?</h3>
+        <p>
+          Access our structured Company Profile containing business registration details, core technical competencies,
+          project portfolio summaries, and leadership overview.
+        </p>
+        <div class="btn-row mt-lg">
+          <a href="{% url 'company_profile' %}" class="btn btn--primary">View company profile</a>
+          <a href="{% url 'contact' %}" class="btn btn--outline-light">Schedule a consultation</a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Why Work With IKPixels -->
-    <section class="section section-grey">
-      <div class="container">
-        <div class="grid-2" style="align-items: center;">
-          <div>
-            <span class="badge">Why Choose IKPixels</span>
-            <h2 style="font-size: 2.15rem; margin: 0.75rem 0 1rem;">Built for Accountability, Security, and Institutional Growth</h2>
-            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Organisations choose IKPixels Investment because we combine reliable hosting and domain services with strong software engineering discipline tailored to Malawi's commercial landscape.</p>
-            <ul class="card-list" style="border-top: none; padding-top: 0;">
-              <li style="padding: 0.5rem 0; font-size: 0.98rem;"><strong>Local Registration &amp; MWK Billing:</strong> Registered Malawian company based in Mangochi with transparent local pricing and PayChangu payments.</li>
-              <li style="padding: 0.5rem 0; font-size: 0.98rem;"><strong>All-in-One Customer Dashboard:</strong> Register domains, transfer existing names, edit DNS records, order SSL certificates, and renew hosting in one place.</li>
-              <li style="padding: 0.5rem 0; font-size: 0.98rem;"><strong>Automated Renewal Protection:</strong> Receive timely email alerts before your domains or hosting expire so your site stays online.</li>
-              <li style="padding: 0.5rem 0; font-size: 0.98rem;"><strong>In-House Product Engineering:</strong> Proven proprietary systems including aret&eacute;EDU, MalaTrade, the MalaTrade SMS Gateway App, and Nyimbo Za Kuunika.</li>
-            </ul>
-          </div>
-
-          <div class="card" style="background: var(--navy); color: var(--white); border: none; padding: 2.5rem;">
-            <span class="badge badge-dark" style="align-self: flex-start;">Corporate Credentials</span>
-            <h3 style="color: var(--white); font-size: 1.6rem; margin: 1rem 0;">Evaluating Vendors for a Software Project or Tender?</h3>
-            <p style="color: #D4D4D8;">Access our structured Company Profile containing business registration details, core technical competencies, project portfolio summaries, and leadership overview.</p>
-            <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem;">
-              <a href="{% url 'company_profile' %}" class="btn btn-primary">View Company Profile</a>
-              <a href="{% url 'contact' %}" class="btn btn-outline-light">Schedule a Consultation</a>
-            </div>
-          </div>
+  <!-- ======================================================================
+       CLOSING CALL TO ACTION
+       ====================================================================== -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2 class="cta-band__title">Ready to launch your website or modernise your systems?</h2>
+          <p class="cta-band__text">
+            Partner with IKPixels Investment for domain registration, reliable web hosting, SSL security certificates,
+            and custom software development.
+          </p>
+        </div>
+        <div class="btn-row">
+          <a href="{% url 'hosting:domain_search' %}" class="btn btn--dark">Find a domain</a>
+          <a href="{% url 'contact' %}" class="btn btn--outline">Submit project enquiry</a>
         </div>
       </div>
-    </section>
-
-    <!-- Final CTA -->
-    <section class="section">
-      <div class="container">
-        <div class="cta-box">
-          <div>
-            <h2>Ready to Launch Your Website or Modernise Your Systems?</h2>
-            <p>Partner with IKPixels Investment for domain registration, reliable web hosting, SSL security certificates, and custom software development.</p>
-          </div>
-          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-            <a href="{% url 'hosting:domain_search' %}" class="btn btn-primary">Find a Domain</a>
-            <a href="{% url 'contact' %}" class="btn btn-outline-light">Submit Project Enquiry</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    </div>
+  </section>
 {% endblock %}

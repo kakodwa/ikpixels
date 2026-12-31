@@ -2,176 +2,132 @@
 {% load static %}
 
 {% block page_title %}Domain Search{% endblock %}
+
+{% block meta_desc %}Search real-time domain availability and instant pricing in Malawian Kwacha (MWK) from IKPixels Investment.{% endblock %}
+
 {% block active_page %}hosting{% endblock %}
 
 {% block content %}
-  <section class="page-header" style="
-    text-align: center;
-    background:
-        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
-        url('{% static 'img/header.png' %}');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    padding: 100px 0;
-    color: #fff;">
+  <!-- ======================================================================
+       PAGE HEADER
+       ====================================================================== -->
+  <section class="page-head">
     <div class="container">
-      <div class="breadcrumb" style="justify-content: center;">
-        <a href="{% url 'index' %}">Home</a> <span>/</span>
-        <span>Domain Search</span>
-      </div>
-      <h1>Domain Name Search</h1>
-      <p style="margin: 0 auto; max-width: 600px;">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{% url 'index' %}">Home</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <span aria-current="page">Domain Search</span>
+      </nav>
+      <span class="eyebrow">Domains</span>
+      <h1 class="page-head__title">Domain name search</h1>
+      <p class="page-head__lead">
         Check real-time domain availability and see instant pricing in Malawian Kwacha (MWK).
       </p>
-
-      <form
-        action="{% url 'hosting:domain_search' %}"
-        method="get"
-        class="domain-search-form"
-      >
-        <input
-          type="text"
-          name="q"
-          value="{{ query }}"
-          placeholder="Search a domain (e.g. ikpixels.com)"
-          required
-          class="domain-search-input"
-        />
-        <button type="submit" class="btn btn-primary domain-search-btn">Search</button>
-      </form>
     </div>
   </section>
 
-  <section class="section" id="domain-results">
-    <div class="container" style="max-width: 780px;">
+  <!-- ======================================================================
+       SEARCH + RESULTS
+       ====================================================================== -->
+  <section class="section">
+    <div class="container">
+      <!-- Search card -->
+      <div class="card">
+        <form action="{% url 'hosting:domain_search' %}" method="get" class="search-bar" role="search" aria-label="Domain name search">
+          <div class="search-bar__field">
+            <svg aria-hidden="true"><use href="#i-search"></use></svg>
+            <input
+              type="text"
+              name="q"
+              value="{{ query }}"
+              placeholder="Search a domain (e.g. ikpixels.com)"
+              aria-label="Domain name"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              required
+              class="search-bar__input"
+            />
+          </div>
+          <button type="submit" class="btn btn--primary btn--lg">Search</button>
+        </form>
+      </div>
+
       {% if error %}
-        <div class="card" style="padding: 1.25rem; border-left: 4px solid #EF4444; margin-bottom: 1.5rem;">
-          <strong>Domain lookup error:</strong> {{ error }}
+        <div class="alert alert--error mt-lg" role="alert">
+          <svg aria-hidden="true"><use href="#i-alert"></use></svg>
+          <div><strong>Domain lookup error:</strong> {{ error }}</div>
         </div>
       {% endif %}
 
       {% if results %}
-        <div class="card" style="padding: 1.5rem;">
-          <h3 style="margin-top: 0; margin-bottom: 1rem;">Results for &ldquo;{{ query }}&rdquo;</h3>
+        <h2 class="card__title card__title--lg mt-xl">Results for &ldquo;{{ query }}&rdquo;</h2>
+
+        <div class="domain-results mt-md">
           {% for item in results %}
-            <div style="
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
-              flex-wrap: wrap;
-              gap: 1rem;
-              padding: 1rem 0;
-              border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-            ">
-              <div>
-                <strong style="font-size: 1.05rem;">{{ item.domain }}</strong>
+            <div class="domain-row {% if not item.available %}domain-row--taken{% endif %}">
+              <div class="domain-row__name">
+                <strong>{{ item.domain }}</strong>
                 {% if item.premium %}
-                  <span style="margin-left: 0.5rem; font-size: 0.72rem; padding: 0.15rem 0.5rem; border-radius: 999px; background: #FEF3C7; color: #92400E; font-weight: 700;">PREMIUM</span>
+                  <span class="pill pill--soft">Premium</span>
                 {% endif %}
               </div>
-              <div style="display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap;">
+
+              <div class="domain-row__price">
                 {% if item.available %}
                   {% if item.price_mwk %}
-                    <div style="text-align: right;">
-                      <div style="font-weight: 800; font-size: 1.05rem; color: #111827;">
-                        MK {{ item.price_mwk|floatformat:0 }}<span style="font-weight: 400; font-size: 0.8rem; color: var(--text-muted);">/yr</span>
-                      </div>
-                    </div>
+                    <strong>MK {{ item.price_mwk|floatformat:0 }}</strong><span>/yr</span>
+                  {% else %}
+                    <span>Price on request</span>
                   {% endif %}
-                  <span style="color: #0F5E43; font-weight: 700; font-size: 0.9rem;">Available</span>
-                  <a href="{% url 'hosting:domain_order' %}?domain={{ item.domain|urlencode }}" class="btn btn-primary" style="padding: 0.45rem 1rem; font-size: 0.88rem;">
-                    Buy Domain
-                  </a>
+                {% endif %}
+              </div>
+
+              <div class="domain-row__action">
+                {% if item.available %}
+                  <a href="{% url 'hosting:domain_order' %}?domain={{ item.domain|urlencode }}" class="btn btn--primary btn--sm">Buy domain</a>
                 {% else %}
-                  <span style="color: #991B1B; font-weight: 600; font-size: 0.9rem;">Taken</span>
+                  <span class="status status--bad">Taken</span>
                 {% endif %}
               </div>
             </div>
           {% endfor %}
         </div>
+
       {% elif query and not error %}
-        <p style="color: var(--text-muted); text-align: center;">No domain results returned. Please try another name.</p>
-      {% else %}
-        <!-- Default state before searching -->
-        <div class="card" style="padding: 2.5rem 2rem; text-align: center;">
-          <span class="badge" style="margin-bottom: 0.75rem;">Instant Domain Search</span>
-          <h2 style="margin: 0.5rem 0 0.75rem;">Get Your Favourite Domain Today</h2>
-          <p style="color: var(--text-muted); max-width: 540px; margin: 0 auto 1.5rem;">
-            Type your business, organisation, or project name in the search box above to check real-time availability and transparent pricing in MWK.
-          </p>
-          <div style="display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
-            <span style="padding: 0.35rem 0.85rem; border-radius: 999px; background: rgba(0,0,0,0.05); font-weight: 700; font-size: 0.88rem;">.com</span>
-            <span style="padding: 0.35rem 0.85rem; border-radius: 999px; background: rgba(0,0,0,0.05); font-weight: 700; font-size: 0.88rem;">.net</span>
-            <span style="padding: 0.35rem 0.85rem; border-radius: 999px; background: rgba(0,0,0,0.05); font-weight: 700; font-size: 0.88rem;">.org</span>
-            <span style="padding: 0.35rem 0.85rem; border-radius: 999px; background: rgba(0,0,0,0.05); font-weight: 700; font-size: 0.88rem;">.co</span>
-            <span style="padding: 0.35rem 0.85rem; border-radius: 999px; background: rgba(0,0,0,0.05); font-weight: 700; font-size: 0.88rem;">.xyz</span>
-          </div>
-          <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">
-            Already own a domain? <a href="{% url 'hosting:dashboard' %}#transfer" style="color: var(--green); font-weight: 600;">Transfer it to IKPixels &rarr;</a>
-            &nbsp;|&nbsp;
-            <a href="{% url 'hosting:dashboard' %}#ssl" style="color: var(--green); font-weight: 600;">Add an SSL Certificate &rarr;</a>
-          </p>
+        <div class="alert alert--warning mt-lg" role="status">
+          <svg aria-hidden="true"><use href="#i-alert"></use></svg>
+          <div>No domain results returned for &ldquo;{{ query }}&rdquo;. Please try another name.</div>
         </div>
       {% endif %}
+
+      <!-- Guidance block: shown whenever no search has been run yet -->
+      {% if not results and not error and not query %}
+        <div class="card card--flat mt-lg">
+          <span class="eyebrow">Instant domain search</span>
+          <h2 class="card__title card__title--lg">Get your favourite domain today</h2>
+          <p class="card__text">
+            Type your business, organisation, or project name in the search box above to check real-time availability
+            and transparent pricing in MWK.
+          </p>
+          <div class="btn-row mt-md">
+            <span class="tld tld--light">.com</span>
+            <span class="tld tld--light">.net</span>
+            <span class="tld tld--light">.org</span>
+            <span class="tld tld--light">.co</span>
+            <span class="tld tld--light">.xyz</span>
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="btn-row mt-lg">
+        <a href="{% url 'hosting:dashboard' %}#transfer" class="link-arrow">
+          Already own a domain? Transfer it to IKPixels <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </a>
+        <a href="{% url 'hosting:dashboard' %}#ssl" class="link-arrow">
+          Add an SSL certificate <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </a>
+      </div>
     </div>
   </section>
-
-  <style>
-    .domain-search-form {
-      display: flex;
-      gap: 0.5rem;
-      max-width: 600px;
-      margin: 1.5rem auto 0;
-      background: #fff;
-      padding: 0.45rem;
-      border-radius: 10px;
-    }
-
-    .domain-search-input {
-      flex: 1;
-      min-width: 0;
-      border: none;
-      outline: none;
-      padding: 0.75rem 1rem;
-      font-size: 1rem;
-      color: #111827;
-      border-radius: 6px;
-    }
-
-    .domain-search-btn {
-      white-space: nowrap;
-      padding: 0.75rem 1.5rem;
-    }
-
-    @media (max-width: 600px) {
-      .domain-search-form {
-        flex-direction: column;
-        padding: 0.6rem;
-        gap: 0.6rem;
-      }
-
-      .domain-search-input {
-        width: 100%;
-        text-align: center;
-      }
-
-      .domain-search-btn {
-        width: 100%;
-        justify-content: center;
-      }
-    }
-  </style>
-
-  {% if results or error or query %}
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const resultsEl = document.getElementById("domain-results");
-        if (resultsEl) {
-          resultsEl.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      });
-    </script>
-  {% endif %}
 {% endblock %}

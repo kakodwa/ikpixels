@@ -8,160 +8,165 @@
 {% block active_page %}contact{% endblock %}
 
 {% block content %}
-    <section class="page-header" style="
-      background:
-        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
-        url('{% static 'img/header.png' %}');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-      padding: 100px 0;
-      color: #fff;
-    ">
-      <div class="container">
-        <div class="breadcrumb"><a href="{% url 'index' %}">Home</a> <span>/</span> <span>Contact Us</span></div>
-        <h1>Contact &amp; Project Enquiries</h1>
-        <p>Get in touch with IKPixels Investment to discuss custom software development, website redesigns, mobile applications, or institutional partnerships.</p>
+  <!-- ======================================================================
+       PAGE HEADER
+       ====================================================================== -->
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{% url 'index' %}">Home</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <span aria-current="page">Contact Us</span>
+      </nav>
+      <span class="eyebrow">Contact us</span>
+      <h1 class="page-head__title">Contact &amp; project enquiries</h1>
+      <p class="page-head__lead">
+        Get in touch with IKPixels Investment to discuss custom software development, website redesigns, mobile
+        applications, or institutional partnerships.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       CONTACT DETAILS + ENQUIRY FORM
+       ====================================================================== -->
+  <section class="section">
+    <div class="container split split--top">
+      <!-- Direct contact channels -->
+      <div>
+        <span class="eyebrow">Direct communication</span>
+        <h2 class="section-head__title">Let&rsquo;s discuss your technology requirements</h2>
+        <p class="lead">
+          Whether you are scoping a new Management Information System, planning a corporate web platform, or inviting
+          proposals for an institutional tender, our team responds promptly.
+        </p>
+
+        <div class="grid grid--2 mt-lg">
+          <article class="card">
+            <div class="icon-tile"><svg aria-hidden="true"><use href="#i-mail"></use></svg></div>
+            <h3 class="card__title">Email enquiries</h3>
+            <p class="card__text"><a href="mailto:ikpixels.py@gmail.com">ikpixels.py@gmail.com</a></p>
+          </article>
+
+          <article class="card">
+            <div class="icon-tile"><svg aria-hidden="true"><use href="#i-phone"></use></svg></div>
+            <h3 class="card__title">Direct phone call</h3>
+            <p class="card__text">
+              <a href="tel:+265993344416">0993 344 416</a><br />
+              (+265 993 344 416)
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-tile"><svg aria-hidden="true"><use href="#i-whatsapp"></use></svg></div>
+            <h3 class="card__title">WhatsApp business</h3>
+            <p class="card__text">
+              <a href="https://wa.me/265882935706" target="_blank" rel="noopener">0882 935 706</a> (+265 882 935 706)<br />
+              <a href="https://wa.me/265882935706" target="_blank" rel="noopener">Chat on WhatsApp &rarr;</a>
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-tile"><svg aria-hidden="true"><use href="#i-pin"></use></svg></div>
+            <h3 class="card__title">Office location</h3>
+            <p class="card__text">Mangochi, Malawi (available for on-site institutional meetings and remote consultations nationwide).</p>
+          </article>
+        </div>
+
+        <div class="card mt-lg">
+          <h3 class="card__title">Official channels</h3>
+          <p class="card__text">
+            <a href="#">LinkedIn</a> &bull; <a href="#">Facebook</a> &bull; <a href="#">GitHub</a>
+          </p>
+        </div>
       </div>
-    </section>
 
-    <section class="section" style="
-      background:
-        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
-        url('{% static 'img/hero-showcase.png' %}');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-      padding: 100px 0;
-      color: #fff;
-    ">
-      <div class="container">
-        <div class="grid-2" style="gap: 3rem; align-items: start;">
-          <!-- Contact Information -->
-          <div>
-            <span class="badge">Direct Communication</span>
-            <h2 style="font-size: 1.9rem; margin: 0.75rem 0 1rem; color: white;">Let's Discuss Your Technology Requirements</h2>
-            <p style="color: white; margin-bottom: 2rem;">Whether you are scoping a new Management Information System, planning a corporate web platform, or inviting proposals for an institutional tender, our team responds promptly.</p>
+      <!-- Project enquiry form -->
+      <div class="card" id="enquiry">
+        <span class="eyebrow">Project enquiry form</span>
+        <h2 class="card__title card__title--lg">Tell us about your project</h2>
+        <p class="card__text">
+          Complete the details below and our technical team will review your project scope.
+        </p>
 
-            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
-              <div class="card" style="padding: 1.35rem;">
-                <h4 style="margin-bottom: 0.25rem;">Email Enquiries</h4>
-                <p style="margin: 0;"><a href="mailto:ikpixels.py@gmail.com" style="color: var(--green); font-weight: 600;">ikpixels.py@gmail.com</a></p>
+        {% if messages %}
+          <div class="mt-md">
+            {% for message in messages %}
+              <div class="alert alert--{{ message.tags }}" role="status">
+                <svg aria-hidden="true"><use href="#i-info"></use></svg>
+                <div>{{ message }}</div>
               </div>
+            {% endfor %}
+          </div>
+        {% endif %}
 
-              <div class="card" style="padding: 1.35rem;">
-                <h4 style="margin-bottom: 0.25rem;">Direct Phone Call</h4>
-                <p style="margin: 0;"><a href="tel:+265993344416" style="color: var(--navy); font-weight: 600;">0993 344 416</a> (+265 993 344 416)</p>
-              </div>
+        <form class="form mt-md" id="enquiryForm" method="post">
+          {% csrf_token %}
 
-              <div class="card" style="padding: 1.35rem;">
-                <h4 style="margin-bottom: 0.25rem;">WhatsApp Business</h4>
-                <p style="margin: 0;">0882 935 706 (+265 882 935 706) &bull; <a href="https://wa.me/265882935706" target="_blank" rel="noopener" style="color: var(--green); font-weight: 600;">Chat on WhatsApp &rarr;</a></p>
-              </div>
+          <div class="form-grid">
+            <div class="field">
+              <label class="field__label" for="fullName">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="fullName" name="full_name" class="input" placeholder="e.g. Chimwemwe Banda" autocomplete="name" required />
+            </div>
 
-              <div class="card" style="padding: 1.35rem;">
-                <h4 style="margin-bottom: 0.25rem;">Office Location</h4>
-                <p style="margin: 0;">Mangochi, Malawi (Available for on-site institutional meetings and remote consultations nationwide)</p>
-              </div>
+            <div class="field">
+              <label class="field__label" for="organization">Organisation / company</label>
+              <input type="text" id="organization" name="organization" class="input" placeholder="e.g. Acme Malawi / NGO" autocomplete="organization" />
+            </div>
 
-              <div class="card" style="padding: 1.35rem;">
-                <h4 style="margin-bottom: 0.45rem;">Official Channels</h4>
-                <div style="display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.92rem; font-weight: 600;">
-                  <a href="#" style="color: var(--navy);">LinkedIn</a>
-                  <span>&bull;</span>
-                  <a href="#" style="color: var(--navy);">Facebook</a>
-                  <span>&bull;</span>
-                  <a href="#" style="color: var(--navy);">GitHub</a>
-                </div>
-              </div>
+            <div class="field">
+              <label class="field__label" for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" class="input" placeholder="name@organisation.com" autocomplete="email" required />
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="phone">Phone / WhatsApp <span class="req" aria-hidden="true">*</span></label>
+              <input type="tel" id="phone" name="phone" class="input" placeholder="+265 ..." autocomplete="tel" required />
+            </div>
+
+            <div class="field field--full">
+              <label class="field__label" for="id_subject">Project / enquiry subject <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="id_subject"
+                name="subject"
+                class="input"
+                value="{{ initial_subject }}"
+                placeholder="e.g. Custom Software System or Website"
+                required
+              />
+            </div>
+
+            <div class="field field--full">
+              <label class="field__label" for="serviceType">Service required <span class="req" aria-hidden="true">*</span></label>
+              <select id="serviceType" name="service_type" class="select" required>
+                <option value="Custom Software Development (MIS / Automation)">Custom Software Development (MIS / Automation)</option>
+                <option value="Web Development / E-Commerce">Web Development / E-Commerce</option>
+                <option value="Mobile Application Development">Mobile Application Development</option>
+                <option value="Database &amp; Data Solutions">Database &amp; Data Solutions</option>
+                <option value="Payment &amp; System Integration">Payment &amp; System Integration</option>
+                <option value="Digital Design &amp; Branding">Digital Design &amp; Branding</option>
+                <option value="Tender / Institutional Partnership">Tender / Institutional Partnership</option>
+              </select>
+            </div>
+
+            <div class="field field--full">
+              <label class="field__label" for="projectDetails">Project summary &amp; timeline <span class="req" aria-hidden="true">*</span></label>
+              <textarea
+                id="projectDetails"
+                name="project_details"
+                class="textarea"
+                placeholder="Briefly describe your project objectives, key features needed, and expected timeline..."
+                required
+              ></textarea>
             </div>
           </div>
 
-          <!-- Project Enquiry Form -->
-          <div class="card" style="padding: 2.25rem; border-top: 4px solid var(--green);">
-            <h3 style="font-size: 1.45rem; margin-bottom: 0.4rem;">Project Enquiry Form</h3>
-            <p style="margin-bottom: 1.5rem;">Complete the details below and our technical team will review your project scope.</p>
-
-            <form id="enquiryForm" method="post">
-              {% csrf_token %}
-              <div class="form-group">
-                <label class="form-label" for="fullName">Full Name *</label>
-                <input type="text" id="fullName" name="full_name" class="form-control" placeholder="e.g. Chimwemwe Banda" required />
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="organization">Organisation / Company</label>
-                <input type="text" id="organization" name="organization" class="form-control" placeholder="e.g. Acme Malawi / NGO / Institution" />
-              </div>
-
-              <div class="grid-2" style="gap: 1rem;">
-                <div class="form-group">
-                  <label class="form-label" for="email">Email Address *</label>
-                  <input type="email" id="email" name="email" class="form-control" placeholder="name@organisation.com" required />
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="phone">Phone / WhatsApp *</label>
-                  <input type="tel" id="phone" name="phone" class="form-control" placeholder="+265 ..." required />
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="id_subject">Project / Enquiry Subject *</label>
-                <input
-                  type="text"
-                  id="id_subject"
-                  name="subject"
-                  class="form-control"
-                  value="{{ initial_subject }}"
-                  placeholder="e.g. Custom Software System, Website Development, or Mobile App"
-                  required
-                />
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="serviceType">Service Required *</label>
-                <select id="serviceType" name="service_type" class="form-control" required>
-                  <option value="Custom Software Development (MIS / Automation)">Custom Software Development (MIS / Automation)</option>
-                  <option value="Web Development / E-Commerce">Web Development / E-Commerce</option>
-                  <option value="Mobile Application Development">Mobile Application Development</option>
-                  <option value="Database & Data Solutions">Database &amp; Data Solutions</option>
-                  <option value="Payment & System Integration">Payment &amp; System Integration</option>
-                  <option value="Digital Design & Branding">Digital Design &amp; Branding</option>
-                  <option value="Tender / Institutional Partnership">Tender / Institutional Partnership</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="projectDetails">Project Summary &amp; Timeline *</label>
-                <textarea id="projectDetails" name="project_details" class="form-control" placeholder="Briefly describe your project objectives, key features needed, and expected timeline..." required></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Project Enquiry</button>
-
-              <div id="formAlert" class="alert-success" role="status"></div>
-            </form>
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary btn--block">Submit project enquiry</button>
           </div>
-        </div>
+        </form>
       </div>
-    </section>
-
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const subjectInput = document.getElementById("id_subject");
-        const serviceSelect = document.getElementById("serviceType");
-        if (!subjectInput || !serviceSelect) return;
-
-        const subj = subjectInput.value.toLowerCase();
-        if (subj.includes("mobile")) {
-          serviceSelect.value = "Mobile Application Development";
-        } else if (subj.includes("starter website") || subj.includes("business website")) {
-          serviceSelect.value = "Web Development / E-Commerce";
-        } else if (subj.includes("management system") || subj.includes("mis")) {
-          serviceSelect.value = "Custom Software Development (MIS / Automation)";
-        }
-      });
-    </script>
+    </div>
+  </section>
 {% endblock %}

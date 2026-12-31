@@ -1,56 +1,67 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block page_title %}Buy Domain — {{ domain }}{% endblock %}
+{% block page_title %}Buy Domain &mdash; {{ domain }}{% endblock %}
+
+{% block meta_desc %}Confirm your domain registration order with IKPixels Investment — standalone 1-year registration priced in MWK.{% endblock %}
+
 {% block active_page %}hosting{% endblock %}
 
 {% block content %}
-  <section class="page-header" style="text-align: center;">
+  <!-- ======================================================================
+       PAGE HEADER
+       ====================================================================== -->
+  <section class="page-head">
     <div class="container">
-      <div class="breadcrumb" style="justify-content: center;">
-        <a href="{% url 'index' %}">Home</a> <span>/</span>
-        <a href="{% url 'hosting:domain_search' %}">Domain Search</a> <span>/</span>
-        <span>Confirm Order</span>
-      </div>
-      <h1>Confirm Domain Order</h1>
-      <p style="margin: 0 auto; max-width: 600px;">
-        Standalone 1-year domain registration — no hosting package required.
-      </p>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{% url 'index' %}">Home</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <a href="{% url 'hosting:domain_search' %}">Domain Search</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <span aria-current="page">Confirm Order</span>
+      </nav>
+      <span class="eyebrow">Confirm order</span>
+      <h1 class="page-head__title">Confirm domain order</h1>
+      <p class="page-head__lead">Standalone 1-year domain registration &mdash; no hosting package required.</p>
     </div>
   </section>
 
+  <!-- ======================================================================
+       ORDER SUMMARY
+       ====================================================================== -->
   <section class="section">
-    <div class="container" style="max-width: 600px;">
-      <div class="card" style="padding: 2rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 1.25rem; border-bottom: 1px solid rgba(0,0,0,0.08);">
-          <div>
-            <span style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Domain Name</span>
-            <h2 style="margin: 0.2rem 0 0; font-size: 1.4rem;">{{ domain }}</h2>
-          </div>
-          <span style="color: #0F5E43; font-weight: 700; font-size: 0.9rem;">1 Year</span>
-        </div>
+    <div class="container container--narrow">
+      <div class="card">
+        <span class="eyebrow">Domain name</span>
+        <h2 class="card__title card__title--lg">{{ domain }}</h2>
 
-        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0;">
-          <span style="font-weight: 600;">Total Due</span>
-          <div style="text-align: right;">
-            {% if price_mwk %}
-              <div style="font-size: 1.5rem; font-weight: 800; color: #111827;">MK {{ price_mwk|floatformat:0 }}</div>
-            {% else %}
-              <span style="color: #EF4444;">Pricing unavailable</span>
-            {% endif %}
+        <dl class="fact-list mt-md">
+          <div class="fact-list__row">
+            <dt class="fact-list__label">Registration term</dt>
+            <dd class="fact-list__value">1 Year</dd>
           </div>
-        </div>
+          <div class="fact-list__row">
+            <dt class="fact-list__label">Total due</dt>
+            <dd class="fact-list__value">
+              {% if price_mwk %}
+                <strong>MK {{ price_mwk|floatformat:0 }}</strong>
+              {% else %}
+                Pricing unavailable
+              {% endif %}
+            </dd>
+          </div>
+        </dl>
 
-        <form method="post">
+        <form method="post" class="form mt-lg">
           {% csrf_token %}
-          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.85rem;" {% if not price_mwk %}disabled{% endif %}>
-            Proceed to Invoice &amp; Pay &rarr;
+          <button type="submit" class="btn btn--primary btn--block btn--lg" {% if not price_mwk %}disabled{% endif %}>
+            Proceed to invoice &amp; pay <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
           </button>
         </form>
 
-        <div style="text-align: center; margin-top: 1rem;">
-          <a href="{% url 'hosting:domain_search' %}?q={{ domain|urlencode }}" style="color: var(--text-muted); font-size: 0.9rem;">
-            &larr; Back to domain search
+        <div class="btn-row mt-md">
+          <a href="{% url 'hosting:domain_search' %}?q={{ domain|urlencode }}" class="link-arrow">
+            <svg aria-hidden="true"><use href="#i-arrow-left"></use></svg> Back to domain search
           </a>
         </div>
       </div>

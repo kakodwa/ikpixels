@@ -3,67 +3,119 @@
 
 {% block page_title %}AI Video Credits{% endblock %}
 
+{% block meta_desc %}Buy AI video credits and review your credit activity on IKPixels Investment.{% endblock %}
+
 {% block content %}
-  <section class="section" style="padding: 3.5rem 0; background: #f8fafc;">
+  <!-- ======================================================================
+       PAGE HEADER
+       ====================================================================== -->
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{% url 'index' %}">Home</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <span aria-current="page">AI Video Credits</span>
+      </nav>
+      <span class="eyebrow">Wallet</span>
+      <h1 class="page-head__title">AI video credits</h1>
+      <p class="page-head__lead">
+        Top up your credit balance to generate AI videos. Credits are added to your wallet as soon as the PayChangu
+        payment is confirmed.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       BALANCE, BUNDLES & ACTIVITY
+       ====================================================================== -->
+  <section class="section">
     <div class="container">
       {% if messages %}
-        {% for message in messages %}
-          <div class="card" style="padding: 1rem 1.25rem; margin-bottom: 1rem; border-left: 4px solid #ff6b00;">
-            {{ message }}
-          </div>
-        {% endfor %}
+        <div class="stack-sm mb-lg">
+          {% for message in messages %}
+            <div class="alert {% if message.tags == 'error' %}alert--error{% elif message.tags == 'warning' %}alert--warning{% else %}alert--ok{% endif %}" role="status">
+              <svg aria-hidden="true"><use href="#i-info"></use></svg>
+              <div>{{ message }}</div>
+            </div>
+          {% endfor %}
+        </div>
       {% endif %}
 
-      <div class="card" style="padding: 1.75rem; margin-bottom: 2rem; background: #0b1120; color: #fff; border-left: 5px solid #ff6b00;">
-        <div style="font-size: 0.85rem; color: #cbd5e1; text-transform: uppercase; font-weight: 700;">Available Balance</div>
-        <div style="font-size: 2.25rem; font-weight: 800; margin-top: 0.25rem;">
-          {{ wallet.balance|intcomma }} <span style="font-size: 1rem; color: #ff8c3a;">Credits</span>
+      <!-- Available balance -->
+      <div class="balance-card">
+        <div>
+          <span class="balance-card__label">Available balance</span>
+          <strong class="balance-card__value">{{ wallet.balance|intcomma }} <span class="balance-card__unit">Credits</span></strong>
+        </div>
+        <div class="btn-row">
+          <a href="{% url 'hosting:dashboard' %}" class="btn btn--outline-light btn--sm">Back to dashboard</a>
         </div>
       </div>
 
-      <h2 style="margin-bottom: 1.25rem;">Buy AI Video Credits</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem;">
+      <!-- Credit bundles -->
+      <div class="section-head mt-xl">
+        <span class="eyebrow">Buy credits</span>
+        <h2 class="section-head__title">Choose a credit bundle</h2>
+        <p class="section-head__lead">
+          Pay securely with Airtel Money, TNM Mpamba, card or bank transfer through PayChangu.
+        </p>
+      </div>
+
+      <div class="grid grid--3">
         {% for pkg in packages %}
-          <div class="card" style="padding: 1.5rem; text-align: center;">
-            <h3 style="margin-top: 0;">{{ pkg.name }}</h3>
-            <div style="font-size: 1.75rem; font-weight: 800; color: #0f5e43; margin: 0.5rem 0;">
-              MK {{ pkg.price_mwk|floatformat:0|intcomma }}
-            </div>
-            <p style="color: #64748b; margin-bottom: 1.25rem;"><strong>{{ pkg.credits }}</strong> Credits</p>
+          <article class="bundle">
+            <h3 class="bundle__name">{{ pkg.name }}</h3>
+            <div class="bundle__price">MK {{ pkg.price_mwk|floatformat:0|intcomma }}</div>
+            <p class="bundle__credits"><strong>{{ pkg.credits }}</strong> credits</p>
             <form method="post" action="{% url 'wallet:buy_credits' pkg.slug %}">
               {% csrf_token %}
-              <button type="submit" class="btn btn-primary" style="width: 100%;">Buy with PayChangu</button>
+              <button type="submit" class="btn btn--primary btn--block">Buy with PayChangu</button>
             </form>
-          </div>
+          </article>
+        {% empty %}
+          <p class="filter-empty">No credit bundles are available right now.</p>
         {% endfor %}
       </div>
 
-      <h3>Recent Credit Activity</h3>
-      <div class="card" style="overflow-x: auto;">
-        <table style="width: 100%; border-collapse: collapse;">
-          <thead>
-            <tr style="background: #f1f5f9; text-align: left;">
-              <th style="padding: 0.75rem 1rem;">Date</th>
-              <th style="padding: 0.75rem 1rem;">Description</th>
-              <th style="padding: 0.75rem 1rem;">Credits</th>
-              <th style="padding: 0.75rem 1rem;">Balance After</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for tx in transactions %}
-              <tr style="border-top: 1px solid #e2e8f0;">
-                <td style="padding: 0.75rem 1rem;">{{ tx.created_at|date:"d M Y, H:i" }}</td>
-                <td style="padding: 0.75rem 1rem;">{{ tx.description }}</td>
-                <td style="padding: 0.75rem 1rem; font-weight: 700; color: {% if tx.amount > 0 %}#0f5e43{% else %}#b91c1c{% endif %};">
-                  {% if tx.amount > 0 %}+{% endif %}{{ tx.amount }}
-                </td>
-                <td style="padding: 0.75rem 1rem;">{{ tx.balance_after }}</td>
+      <!-- Recent activity -->
+      <div class="panel mt-xl">
+        <div class="panel__head">
+          <h2 class="panel__title">Recent credit activity</h2>
+          <p class="panel__head-note">Newest transactions first</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Description</th>
+                <th scope="col" class="num">Credits</th>
+                <th scope="col" class="num">Balance after</th>
               </tr>
-            {% empty %}
-              <tr><td colspan="4" style="padding: 1rem; color: #64748b;">No credit transactions yet.</td></tr>
-            {% endfor %}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {% for tx in transactions %}
+                <tr>
+                  <td>{{ tx.created_at|date:"d M Y, H:i" }}</td>
+                  <td>{{ tx.description }}</td>
+                  <td class="num">
+                    {% if tx.amount > 0 %}
+                      <span class="status status--ok">+{{ tx.amount }}</span>
+                    {% else %}
+                      <span class="status status--bad">{{ tx.amount }}</span>
+                    {% endif %}
+                  </td>
+                  <td class="num">{{ tx.balance_after }}</td>
+                </tr>
+              {% empty %}
+                <tr>
+                  <td colspan="4" class="empty-cell">No credit transactions yet.</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>

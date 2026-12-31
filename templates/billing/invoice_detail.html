@@ -2,117 +2,140 @@
 {% load static %}
 
 {% block page_title %}Invoice {{ invoice.invoice_number }}{% endblock %}
-{% block meta_desc %}Invoice {{ invoice.invoice_number }} for {{ invoice.description }} from IKPixels Investment.{% endblock %}
+
+{% block meta_desc %}Invoice {{ invoice.invoice_number }} for {{ invoice.customer.get_full_name|default:invoice.customer.username }} from IKPixels Investment.{% endblock %}
+
 {% block active_page %}hosting{% endblock %}
 
 {% block content %}
-  <section class="page-header">
+  <!-- ======================================================================
+       PAGE HEADER
+       ====================================================================== -->
+  <section class="page-head">
     <div class="container">
-      <div class="breadcrumb">
-        <a href="{% url 'index' %}">Home</a> <span>/</span>
-        <a href="{% url 'hosting:dashboard' %}">Dashboard</a> <span>/</span>
-        <span>{{ invoice.invoice_number }}</span>
-      </div>
-      <h1>Invoice {{ invoice.invoice_number }}</h1>
-      <p>Review your hosting invoice details and complete payment securely in Malawi Kwacha (MWK).</p>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{% url 'index' %}">Home</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <a href="{% url 'hosting:dashboard' %}">Dashboard</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <span aria-current="page">Invoice {{ invoice.invoice_number }}</span>
+      </nav>
+      <span class="eyebrow">Invoice</span>
+      <h1 class="page-head__title">Invoice {{ invoice.invoice_number }}</h1>
+      <p class="page-head__lead">
+        Review your hosting invoice details and complete payment securely in Malawi Kwacha (MWK).
+      </p>
     </div>
   </section>
 
+  <!-- ======================================================================
+       INVOICE DOCUMENT
+       ====================================================================== -->
   <section class="section">
-    <div class="container" style="max-width: 820px;">
+    <div class="container container--narrow">
       {% if messages %}
-        {% for message in messages %}
-          <div class="card" style="padding: 1rem 1.25rem; margin-bottom: 1.5rem; border-left: 4px solid {% if message.tags == 'error' %}#EF4444{% else %}var(--green){% endif %};">
-            {{ message }}
-          </div>
-        {% endfor %}
+        <div class="stack-sm mb-lg">
+          {% for message in messages %}
+            <div class="alert {% if message.tags == 'error' %}alert--error{% elif message.tags == 'warning' %}alert--warning{% else %}alert--ok{% endif %}" role="status">
+              <svg aria-hidden="true"><use href="#i-info"></use></svg>
+              <div>{{ message }}</div>
+            </div>
+          {% endfor %}
+        </div>
       {% endif %}
 
-      <div class="card" style="padding: 2.25rem; border-top: 4px solid {% if invoice.status == 'paid' %}#19A879{% else %}var(--green){% endif %};">
-        <!-- Header Row -->
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid #E5E7EB;">
-          <div>
-            <h2 style="font-size: 1.45rem; margin: 0 0 0.25rem;">IKPixels Investment</h2>
-            <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;">Mangochi, Malawi &bull; ikpixels.py@gmail.com</p>
+      <article class="doc">
+        <header class="doc__head">
+          <div class="doc__brand">
+            <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+              <rect x="3" y="3" width="15" height="15" rx="3.5" fill="currentColor"/>
+              <rect x="22" y="3" width="15" height="15" rx="3.5" fill="currentColor" opacity=".35"/>
+              <rect x="3" y="22" width="15" height="15" rx="3.5" fill="currentColor" opacity=".35"/>
+              <rect x="22" y="22" width="15" height="15" rx="3.5" fill="#f26606"/>
+            </svg>
+            <div>
+              <span class="doc__brand-name">IKPixels Investment</span>
+              <span class="doc__brand-meta">Mangochi, Malawi &bull; ikpixels.py@gmail.com</span>
+            </div>
           </div>
-          <div style="text-align: right;">
-            <span style="display: inline-block; padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+          <div>
+            <span class="doc__label">Invoice</span>
+            <div class="doc__number">{{ invoice.invoice_number }}</div>
+            <p class="mt-sm">
               {% if invoice.status == 'paid' %}
-                background: #E8F8F2; color: #0F5E43;
+                <span class="status status--ok">{{ invoice.get_status_display }}</span>
               {% elif invoice.status == 'overdue' or invoice.status == 'failed' %}
-                background: #FEF2F2; color: #991B1B;
+                <span class="status status--bad">{{ invoice.get_status_display }}</span>
               {% else %}
-                background: #FFF4ED; color: #9A3412;
-              {% endif %}">
-              {{ invoice.get_status_display }}
-            </span>
-            <p style="margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--text-muted);">
-              Invoice #: <strong>{{ invoice.invoice_number }}</strong>
+                <span class="status status--warn">{{ invoice.get_status_display }}</span>
+              {% endif %}
             </p>
           </div>
-        </div>
+        </header>
 
-        <!-- Invoice Meta -->
-        <div class="grid-2" style="gap: 1.5rem; margin-bottom: 2rem;">
+        <div class="doc__meta">
           <div>
-            <span style="display: block; font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Billed To</span>
-            <strong style="display: block; margin-top: 0.2rem;">{{ invoice.customer.get_full_name|default:invoice.customer.username }}</strong>
-            <span style="font-size: 0.9rem; color: var(--text-muted);">{{ invoice.customer.email }}</span>
+            <h2 class="doc__meta-title">Billed to</h2>
+            <p><strong>{{ invoice.customer.get_full_name|default:invoice.customer.username }}</strong></p>
+            <span>{{ invoice.customer.email }}</span>
           </div>
-          <div style="text-align: right;">
-            <span style="display: block; font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Dates &amp; Reference</span>
-            <p style="margin: 0.2rem 0 0; font-size: 0.9rem;">Issued: <strong>{{ invoice.created_at|date:"d M Y" }}</strong></p>
-            <p style="margin: 0.15rem 0 0; font-size: 0.9rem;">Due: <strong>{{ invoice.due_date|date:"d M Y" }}</strong></p>
-            <p style="margin: 0.15rem 0 0; font-size: 0.9rem;">Order: <strong>{{ invoice.order.order_number }}</strong></p>
+          <div>
+            <h2 class="doc__meta-title">Dates &amp; reference</h2>
+            <p>Issued: {{ invoice.created_at|date:"d M Y" }}</p>
+            <p>Due: {{ invoice.due_date|date:"d M Y" }}</p>
+            <span>Order: {{ invoice.order.order_number }}</span>
+          </div>
+          <div>
+            <h2 class="doc__meta-title">Amount due</h2>
+            <p><strong>MK {{ invoice.amount_mwk|floatformat:0 }}</strong></p>
+            <span>Payable in Malawi Kwacha</span>
           </div>
         </div>
 
-        <!-- Line Items Table -->
-        <div class="table-wrap" style="margin-bottom: 2rem;">
-          <table class="corporate-table">
+        <div class="table-wrap">
+          <table class="doc__table">
             <thead>
               <tr>
-                <th style="width: 70%;">Description</th>
-                <th style="width: 30%; text-align: right;">Amount (MWK)</th>
+                <th scope="col">Description</th>
+                <th scope="col" class="num">Amount (MWK)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>
-                  <strong>{{ invoice.description }}</strong>
-                  <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem;">
-                    Package: {{ invoice.order.package.name }} &bull; Cycle: {{ invoice.order.get_billing_cycle_display }} &bull; Domain: {{ invoice.order.domain_name }}
-                  </div>
+                  <strong>{{ invoice.description }}</strong><br />
+                  <span class="text-muted small">Package: {{ invoice.order.package.name }} &bull; Cycle: {{ invoice.order.get_billing_cycle_display }} &bull; Domain: {{ invoice.order.domain_name }}</span>
                 </td>
-                <td style="text-align: right; font-weight: 700;">
-                  MK {{ invoice.amount_mwk|floatformat:0 }}
-                </td>
-              </tr>
-              <tr>
-                <td style="text-align: right; font-weight: 700;">Total Due</td>
-                <td style="text-align: right; font-size: 1.25rem; font-weight: 800; color: var(--green);">
-                  MK {{ invoice.amount_mwk|floatformat:0 }}
-                </td>
+                <td class="num"><strong>MK {{ invoice.amount_mwk|floatformat:0 }}</strong></td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <!-- Actions -->
-        <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center;">
-          <a href="{% url 'hosting:dashboard' %}" class="btn btn-outline-navy">&larr; Back to Dashboard</a>
+        <div class="doc__total">
+          <span>Total due</span>
+          <strong>MK {{ invoice.amount_mwk|floatformat:0 }}</strong>
+        </div>
+
+        {% if invoice.status == 'paid' %}
+          <div class="alert alert--ok mt-lg" role="status">
+            <svg aria-hidden="true"><use href="#i-check"></use></svg>
+            <div>Paid on {{ invoice.paid_at|date:"d M Y, H:i" }}. Thank you &mdash; this invoice is settled.</div>
+          </div>
+        {% endif %}
+
+        <div class="doc__actions">
+          <a href="{% url 'hosting:dashboard' %}" class="btn btn--outline">
+            <svg aria-hidden="true"><use href="#i-arrow-left"></use></svg> Back to Dashboard
+          </a>
 
           {% if invoice.status != 'paid' %}
-            <a href="{% url 'payments:initiate' invoice.invoice_number %}" class="btn btn-primary">
-              Pay Now with PayChangu (MK {{ invoice.amount_mwk|floatformat:0 }}) &rarr;
+            <a href="{% url 'payments:initiate' invoice.invoice_number %}" class="btn btn--primary">
+              Pay now with PayChangu (MK {{ invoice.amount_mwk|floatformat:0 }}) <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
             </a>
-          {% else %}
-            <span style="color: #0F5E43; font-weight: 700; font-size: 0.95rem;">
-              Paid on {{ invoice.paid_at|date:"d M Y, H:i" }}
-            </span>
           {% endif %}
         </div>
-      </div>
+      </article>
     </div>
   </section>
 {% endblock %}

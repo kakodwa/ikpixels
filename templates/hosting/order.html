@@ -1,118 +1,144 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static humanize %}
 
 {% block page_title %}Order {{ package.name }}{% endblock %}
+
 {% block meta_desc %}Configure your {{ package.name }} web hosting order with IKPixels Investment.{% endblock %}
+
 {% block active_page %}hosting{% endblock %}
 
 {% block content %}
-  <section class="page-header">
+  <!-- ======================================================================
+       PAGE HEADER
+       ====================================================================== -->
+  <section class="page-head">
     <div class="container">
-      <div class="breadcrumb">
-        <a href="{% url 'index' %}">Home</a> <span>/</span>
-        <a href="{% url 'hosting:packages' %}">Hosting</a> <span>/</span>
-        <span>Order {{ package.name }}</span>
-      </div>
-      <h1>Configure Your Hosting Order</h1>
-      <p>Select your billing cycle and enter your domain name to generate an instant MWK invoice.</p>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{% url 'index' %}">Home</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <a href="{% url 'hosting:packages' %}">Hosting</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <span aria-current="page">Order {{ package.name }}</span>
+      </nav>
+      <span class="eyebrow">Hosting order</span>
+      <h1 class="page-head__title">Configure your hosting order</h1>
+      <p class="page-head__lead">
+        Select your billing cycle and enter your domain name to generate an instant MWK invoice.
+      </p>
     </div>
   </section>
 
+  <!-- ======================================================================
+       ORDER FORM + PLAN SUMMARY
+       ====================================================================== -->
   <section class="section">
     <div class="container">
       {% if messages %}
-        {% for message in messages %}
-          <div class="card" style="padding: 1rem 1.25rem; margin-bottom: 1.5rem; border-left: 4px solid {% if message.tags == 'error' %}#EF4444{% else %}var(--green){% endif %};">
-            {{ message }}
-          </div>
-        {% endfor %}
+        <div class="stack-sm">
+          {% for message in messages %}
+            <div class="alert {% if message.tags == 'error' %}alert--error{% else %}alert--ok{% endif %}" role="status">
+              <svg aria-hidden="true"><use href="#i-info"></use></svg>
+              <div>{{ message }}</div>
+            </div>
+          {% endfor %}
+        </div>
       {% endif %}
 
-      <div class="grid-2" style="gap: 2.5rem; align-items: start;">
-        <!-- Order Form -->
-        <div class="card" style="padding: 2rem;">
-          <h2 style="font-size: 1.45rem; margin-bottom: 1.25rem;">Domain &amp; Billing Options</h2>
+      <div class="split split--top mt-md">
+        <!-- Order form -->
+        <div class="card">
+          <h2 class="card__title card__title--lg">Domain &amp; billing options</h2>
 
-          <form method="post">
+          <form method="post" class="form mt-md"
+                data-order-form
+                data-monthly="{{ package.monthly_price_mwk|floatformat:0|intcomma }}"
+                data-annual="{{ package.annual_price_mwk|floatformat:0|intcomma }}">
             {% csrf_token %}
 
-            <div class="form-group">
-              <label class="form-label" for="billing_cycle">Billing Cycle *</label>
-              <select id="billing_cycle" name="billing_cycle" class="form-control" required>
-                <option value="monthly">
-                  Monthly &mdash; MK {{ package.monthly_price_mwk|floatformat:0 }} / month
-                </option>
-                <option value="annual">
-                  Annual &mdash; MK {{ package.annual_price_mwk|floatformat:0 }} / year
-                </option>
-              </select>
-            </div>
+            <fieldset class="field fieldset-reset">
+              <legend class="field__label">Billing cycle <span class="req" aria-hidden="true">*</span></legend>
+              <div class="radio-cards">
+                <label class="radio-card">
+                  <input type="radio" name="billing_cycle" value="monthly" checked required />
+                  <span>
+                    <span class="radio-card__title">Monthly</span>
+                    <span class="radio-card__meta">MK {{ package.monthly_price_mwk|floatformat:0|intcomma }} / month</span>
+                  </span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="billing_cycle" value="annual" required />
+                  <span>
+                    <span class="radio-card__title">Annual</span>
+                    <span class="radio-card__meta">MK {{ package.annual_price_mwk|floatformat:0|intcomma }} / year &mdash; 12 months of hosting</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
 
-            <div class="form-group">
-              <label class="form-label" for="domain_option">Domain Option *</label>
-              <select id="domain_option" name="domain_option" class="form-control" required>
-                <option value="existing">I already own a domain</option>
-                <option value="register">Register a new domain for me (separate annual fee)</option>
-              </select>
-            </div>
+            <fieldset class="field fieldset-reset">
+              <legend class="field__label">Domain option <span class="req" aria-hidden="true">*</span></legend>
+              <div class="radio-cards">
+                <label class="radio-card">
+                  <input type="radio" name="domain_option" value="existing" checked required />
+                  <span>
+                    <span class="radio-card__title">I already own a domain</span>
+                    <span class="radio-card__meta">We will connect your existing domain name</span>
+                  </span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="domain_option" value="register" required />
+                  <span>
+                    <span class="radio-card__title">Register a new domain for me</span>
+                    <span class="radio-card__meta">Separate annual registration fee applies</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
 
-            <div class="form-group">
-              <label class="form-label" for="domain_name">Domain Name *</label>
+            <div class="field">
+              <label class="field__label" for="domain_name">Domain name <span class="req" aria-hidden="true">*</span></label>
               <input
                 type="text"
                 id="domain_name"
                 name="domain_name"
-                class="form-control"
+                class="input"
                 placeholder="e.g. mybusiness.mw or mybusiness.com"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
                 required
               />
-              <small style="color: var(--text-muted); display: block; margin-top: 0.35rem;">
-                Enter without <code>http://</code> or <code>www.</code>
-              </small>
+              <p class="field__hint">Enter without <code>http://</code> or <code>www.</code></p>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
-              Confirm Order &amp; Generate Invoice &rarr;
-            </button>
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary btn--block btn--lg">
+                Confirm order &amp; generate invoice <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+              </button>
+            </div>
           </form>
         </div>
 
-        <!-- Package Summary -->
-        <div class="card" style="background: var(--navy); color: var(--white); border: none; padding: 2rem;">
-          <span class="badge badge-dark" style="align-self: flex-start;">Selected Plan</span>
-          <h3 style="color: var(--white); font-size: 1.5rem; margin: 0.75rem 0 0.35rem;">{{ package.name }}</h3>
-          <p style="color: #D4D4D8; font-size: 0.92rem; margin-bottom: 1.25rem;">{{ package.description }}</p>
+        <!-- Plan summary -->
+        <div class="card card--ink">
+          <span class="pill pill--on-dark">Selected plan</span>
+          <h2 class="card__title card__title--lg mt-md">{{ package.name }}</h2>
+          <p>{{ package.description }}</p>
 
-          <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-sm); padding: 1rem 1.25rem; margin-bottom: 1.25rem;">
-            <span style="display: block; font-size: 0.8rem; color: #A1A1AA; text-transform: uppercase;">Estimated Total</span>
-            <strong id="orderTotal" style="font-size: 1.85rem; color: var(--green); display: block; margin-top: 0.2rem;">
-              MK {{ package.monthly_price_mwk|floatformat:0 }}
-            </strong>
+          <div class="plan__price mt-md">
+            <span class="estimate__label">Estimated total</span>
+            <strong id="orderTotal" class="estimate__value">MK {{ package.monthly_price_mwk|floatformat:0|intcomma }}</strong>
           </div>
 
-          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.92rem; color: #E4E4E7;">
-            <li>&bull; {{ package.storage_allowance }} Storage</li>
-            <li>&bull; {{ package.website_allowance }}</li>
-            <li>&bull; {{ package.email_allowance }}</li>
-            <li>&bull; {{ package.database_allowance }}</li>
-            <li>&bull; {{ package.bandwidth_policy }}</li>
+          <ul class="feature-list">
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> <span>{{ package.storage_allowance }} storage</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> <span>{{ package.website_allowance }}</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> <span>{{ package.email_allowance }}</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> <span>{{ package.database_allowance }}</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> <span>{{ package.bandwidth_policy }}</span></li>
           </ul>
         </div>
       </div>
     </div>
   </section>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const cycleEl = document.getElementById("billing_cycle");
-      const totalEl = document.getElementById("orderTotal");
-      const prices = {
-        monthly: "MK {{ package.monthly_price_mwk|floatformat:0 }}",
-        annual: "MK {{ package.annual_price_mwk|floatformat:0 }}"
-      };
-      cycleEl.addEventListener("change", () => {
-        totalEl.textContent = prices[cycleEl.value];
-      });
-    });
-  </script>
 {% endblock %}

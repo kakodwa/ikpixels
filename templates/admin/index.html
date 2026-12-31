@@ -1,427 +1,104 @@
 {% extends "admin/base_site.html" %}
 {% load static humanize %}
 
+{% comment %}
+  Custom admin index for Django's admin site.
+  It extends admin/base_site.html (so the standard admin chrome stays intact)
+  and adds the IKPixels operations dashboard on top. Styling lives in the
+  single shared stylesheet (adm-* classes) and charts are drawn by
+  static/js/main.js, which lazy-loads Chart.js only on this page.
+{% endcomment %}
+
 {% block extrahead %}
   {{ block.super }}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 {% endblock %}
 
 {% block extrastyle %}
   {{ block.super }}
-  <style>
-    :root {
-      --ik-navy: #0b1120;
-      --ik-navy-mid: #162032;
-      --ik-navy-surface: #111827;
-      --ik-orange: #ff6b00;
-      --ik-orange-light: #ff8c3a;
-      --ik-green: #0f5e43;
-      --ik-green-bg: #e8f8f2;
-      --ik-bg: #f8fafc;
-      --ik-card: #ffffff;
-      --ik-border: #e2e8f0;
-      --ik-text: #0f172a;
-      --ik-muted: #64748b;
-    }
-
-    body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif !important;
-      background: var(--ik-bg) !important;
-      color: var(--ik-text);
-    }
-
-    /* Top Admin Header matching base.html navbar */
-    #header {
-      background: linear-gradient(90deg, var(--ik-navy) 0%, var(--ik-navy-mid) 50%, var(--ik-navy) 100%) !important;
-      border-bottom: 2px solid var(--ik-orange) !important;
-      padding: 12px 24px !important;
-      color: #f8fafc !important;
-    }
-    #branding h1,
-    #branding h1 a:link,
-    #branding h1 a:visited {
-      font-family: "Plus Jakarta Sans", sans-serif !important;
-      font-weight: 800 !important;
-      letter-spacing: -0.01em;
-      color: #ffffff !important;
-    }
-    #user-tools a {
-      color: var(--ik-orange-light) !important;
-      font-weight: 600;
-    }
-    #user-tools a:hover {
-      color: #ffffff !important;
-    }
-
-    /* Content container spacing */
-    #content {
-      padding: 20px 24px 40px !important;
-    }
-    .dashboard #content {
-      width: auto !important;
-    }
-
-    .ik-admin-wrap {
-      width: 100%;
-      margin-bottom: 2rem;
-    }
-
-    /* Hero Banner matching base.html promo-banner gradient */
-    .ik-admin-hero {
-      background: linear-gradient(90deg, var(--ik-navy) 0%, var(--ik-navy-mid) 55%, var(--ik-navy) 100%);
-      color: #f8fafc;
-      padding: 1.5rem 1.75rem;
-      border-radius: 12px;
-      border-bottom: 3px solid var(--ik-orange);
-      margin-bottom: 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      box-shadow: 0 10px 25px rgba(11, 17, 32, 0.14);
-    }
-    .ik-admin-hero h2 {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      margin: 0 0 0.25rem;
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-    .ik-admin-hero p {
-      margin: 0;
-      color: #cbd5e1;
-      font-size: 0.9rem;
-    }
-    .ik-badge {
-      background: var(--ik-orange);
-      color: #ffffff;
-      padding: 0.3rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      white-space: nowrap;
-    }
-
-    /* KPI Grid */
-    .ik-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-    .ik-kpi-card {
-      background: var(--ik-card);
-      border: 1px solid var(--ik-border);
-      border-top: 4px solid var(--ik-orange);
-      border-radius: 12px;
-      padding: 1.15rem 1.25rem;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .ik-kpi-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
-    }
-    .ik-kpi-card.green { border-top-color: var(--ik-green); }
-    .ik-kpi-card.navy { border-top-color: var(--ik-navy); }
-    .ik-kpi-card.blue { border-top-color: #2563eb; }
-    .ik-kpi-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--ik-muted);
-      letter-spacing: 0.04em;
-      margin-bottom: 0.35rem;
-    }
-    .ik-kpi-value {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--ik-text);
-      line-height: 1.15;
-      word-break: break-word;
-    }
-    .ik-kpi-sub {
-      font-size: 0.8rem;
-      color: var(--ik-muted);
-      margin-top: 0.35rem;
-    }
-
-    /* Charts Grid */
-    .ik-charts-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
-      margin-bottom: 1.5rem;
-    }
-    .ik-chart-card {
-      background: var(--ik-card);
-      border: 1px solid var(--ik-border);
-      border-radius: 12px;
-      padding: 1.25rem;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-      min-width: 0;
-    }
-    .ik-chart-card h3 {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      margin: 0 0 1rem;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--ik-navy);
-      padding-bottom: 0.6rem;
-      border-bottom: 1px solid #f1f5f9;
-    }
-    .ik-chart-wrap {
-      position: relative;
-      height: 250px;
-      width: 100%;
-    }
-
-    /* Activity Tables */
-    .ik-tables-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
-      margin-bottom: 1.75rem;
-    }
-    .ik-table-card {
-      background: var(--ik-card);
-      border: 1px solid var(--ik-border);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-      min-width: 0;
-    }
-    .ik-table-card h3 {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      margin: 0;
-      padding: 0.9rem 1.25rem;
-      background: var(--ik-navy-mid);
-      color: #ffffff;
-      font-size: 0.92rem;
-      font-weight: 700;
-      border-bottom: 2px solid var(--ik-orange);
-    }
-    .ik-table-scroll {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-    .ik-table-card table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 340px;
-    }
-    .ik-table-card th {
-      background: #f8fafc;
-      color: var(--ik-muted);
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 0.65rem 1rem;
-      text-align: left;
-      border-bottom: 1px solid var(--ik-border);
-    }
-    .ik-table-card td {
-      padding: 0.7rem 1rem;
-      text-align: left;
-      font-size: 0.85rem;
-      border-bottom: 1px solid #f1f5f9;
-      white-space: nowrap;
-    }
-    .ik-pill {
-      display: inline-block;
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-    .ik-pill-green { background: var(--ik-green-bg); color: var(--ik-green); }
-    .ik-pill-orange { background: #fff4ed; color: #9a3412; }
-    .ik-pill-blue { background: #eff6ff; color: #1d4ed8; }
-
-    /* Restyle Default Django Admin App List */
-    #content-main {
-      float: none !important;
-      width: 100% !important;
-    }
-    #content-related {
-      float: none !important;
-      width: 100% !important;
-      margin: 1.5rem 0 0 !important;
-    }
-    .module {
-      background: var(--ik-card) !important;
-      border: 1px solid var(--ik-border) !important;
-      border-radius: 10px !important;
-      overflow: hidden !important;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
-      margin-bottom: 1.25rem !important;
-    }
-    .module h2,
-    .module caption,
-    .inline-group h2 {
-      background: var(--ik-navy-mid) !important;
-      color: #ffffff !important;
-      font-family: "Plus Jakarta Sans", sans-serif !important;
-      font-weight: 700 !important;
-      padding: 0.7rem 1rem !important;
-      font-size: 0.88rem !important;
-    }
-    .module a {
-      color: var(--ik-navy) !important;
-      font-weight: 500;
-    }
-    .module a:hover {
-      color: var(--ik-orange) !important;
-    }
-    .addlink, .changelink, .viewlink {
-      color: var(--ik-orange) !important;
-      font-weight: 600 !important;
-    }
-
-    /* Responsive Breakpoints */
-    @media (max-width: 1024px) {
-      .ik-kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 960px) {
-      .ik-charts-grid,
-      .ik-tables-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 640px) {
-      #header {
-        padding: 12px 16px !important;
-      }
-      #content {
-        padding: 14px 12px 32px !important;
-      }
-      .ik-admin-hero {
-        padding: 1.15rem 1.25rem;
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .ik-admin-hero h2 {
-        font-size: 1.15rem;
-      }
-      .ik-kpi-grid {
-        grid-template-columns: 1fr;
-        gap: 0.75rem;
-      }
-      .ik-kpi-value {
-        font-size: 1.35rem;
-      }
-      .ik-chart-wrap {
-        height: 220px;
-      }
-      .ik-chart-card {
-        padding: 1rem;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
 {% endblock %}
 
 {% block content %}
   {% if ik_stats %}
-    <div class="ik-admin-wrap">
-      <div class="ik-admin-hero">
+    <div class="adm">
+      <!-- Heading -->
+      <div class="adm-head">
         <div>
-          <h2>IKPixels Investment &mdash; Admin Dashboard</h2>
-          <p>Live overview of revenue, hosting accounts, domains, SSL orders, and client enquiries.</p>
+          <h1 class="adm-head__title">IKPixels Investment &mdash; Admin Dashboard</h1>
+          <p class="adm-head__lead">Live overview of revenue, hosting accounts, domains, SSL orders, and client enquiries.</p>
         </div>
-        <span class="ik-badge">Live Analytics</span>
+        <span class="adm-badge">Live analytics</span>
       </div>
 
-      <!-- KPI Cards -->
-      <div class="ik-kpi-grid">
-        <div class="ik-kpi-card green">
-          <div class="ik-kpi-label">Total Revenue (Paid)</div>
-          <div class="ik-kpi-value">MK {{ ik_stats.total_revenue|floatformat:0|intcomma }}</div>
-          <div class="ik-kpi-sub">{{ ik_stats.paid_invoices_count }} paid invoices</div>
+      <!-- Key performance indicators -->
+      <div class="adm-kpis">
+        <div class="adm-kpi adm-kpi--accent">
+          <span class="adm-kpi__label">Total revenue (paid)</span>
+          <span class="adm-kpi__value">MK {{ ik_stats.total_revenue|floatformat:0|intcomma }}</span>
+          <span class="adm-kpi__sub">{{ ik_stats.paid_invoices_count }} paid invoices</span>
         </div>
-        <div class="ik-kpi-card">
-          <div class="ik-kpi-label">Unpaid Invoices</div>
-          <div class="ik-kpi-value">MK {{ ik_stats.unpaid_amount|floatformat:0|intcomma }}</div>
-          <div class="ik-kpi-sub">{{ ik_stats.unpaid_invoices_count }} awaiting payment</div>
+        <div class="adm-kpi">
+          <span class="adm-kpi__label">Unpaid invoices</span>
+          <span class="adm-kpi__value">MK {{ ik_stats.unpaid_amount|floatformat:0|intcomma }}</span>
+          <span class="adm-kpi__sub">{{ ik_stats.unpaid_invoices_count }} awaiting payment</span>
         </div>
-        <div class="ik-kpi-card blue">
-          <div class="ik-kpi-label">Hosting Accounts</div>
-          <div class="ik-kpi-value">{{ ik_stats.active_hosting }}</div>
-          <div class="ik-kpi-sub">{{ ik_stats.pending_hosting }} pending activation</div>
+        <div class="adm-kpi">
+          <span class="adm-kpi__label">Hosting accounts</span>
+          <span class="adm-kpi__value">{{ ik_stats.active_hosting }}</span>
+          <span class="adm-kpi__sub">{{ ik_stats.pending_hosting }} pending activation</span>
         </div>
-        <div class="ik-kpi-card navy">
-          <div class="ik-kpi-label">Active Domains</div>
-          <div class="ik-kpi-value">{{ ik_stats.active_domains }}</div>
-          <div class="ik-kpi-sub">{{ ik_stats.total_domains }} total orders</div>
+        <div class="adm-kpi">
+          <span class="adm-kpi__label">Active domains</span>
+          <span class="adm-kpi__value">{{ ik_stats.active_domains }}</span>
+          <span class="adm-kpi__sub">{{ ik_stats.total_domains }} total orders</span>
         </div>
-        <div class="ik-kpi-card">
-          <div class="ik-kpi-label">Project Enquiries</div>
-          <div class="ik-kpi-value">{{ ik_stats.new_enquiries }}</div>
-          <div class="ik-kpi-sub">{{ ik_stats.total_enquiries }} total enquiries</div>
+        <div class="adm-kpi">
+          <span class="adm-kpi__label">Project enquiries</span>
+          <span class="adm-kpi__value">{{ ik_stats.new_enquiries }}</span>
+          <span class="adm-kpi__sub">{{ ik_stats.total_enquiries }} total enquiries</span>
         </div>
-        <div class="ik-kpi-card green">
-          <div class="ik-kpi-label">Customers</div>
-          <div class="ik-kpi-value">{{ ik_stats.total_customers }}</div>
-          <div class="ik-kpi-sub">{{ ik_stats.total_projects }} portfolio projects</div>
-        </div>
-      </div>
-
-      <!-- Charts -->
-      <div class="ik-charts-grid">
-        <div class="ik-chart-card">
-          <h3>Monthly Revenue (MWK)</h3>
-          <div class="ik-chart-wrap">
-            <canvas id="revenueChart"></canvas>
-          </div>
-        </div>
-
-        <div class="ik-chart-card">
-          <h3>Invoice Status Breakdown</h3>
-          <div class="ik-chart-wrap">
-            <canvas id="invoiceStatusChart"></canvas>
-          </div>
-        </div>
-
-        <div class="ik-chart-card">
-          <h3>Hosting Accounts by Status</h3>
-          <div class="ik-chart-wrap">
-            <canvas id="hostingStatusChart"></canvas>
-          </div>
-        </div>
-
-        <div class="ik-chart-card">
-          <h3>Project Enquiries Pipeline</h3>
-          <div class="ik-chart-wrap">
-            <canvas id="enquiryStatusChart"></canvas>
-          </div>
+        <div class="adm-kpi">
+          <span class="adm-kpi__label">Customers</span>
+          <span class="adm-kpi__value">{{ ik_stats.total_customers }}</span>
+          <span class="adm-kpi__sub">{{ ik_stats.total_projects }} portfolio projects</span>
         </div>
       </div>
 
-      <!-- Recent Activity Tables -->
-      <div class="ik-tables-grid">
-        <div class="ik-table-card">
-          <h3>Recent Invoices</h3>
-          <div class="ik-table-scroll">
-            <table>
+      <!-- Charts (rendered by main.js from the JSON block below) -->
+      <div class="adm-charts">
+        <div class="adm-chart">
+          <h2>Monthly revenue (MWK)</h2>
+          <div class="adm-chart__canvas"><canvas id="revenueChart" aria-label="Monthly revenue bar chart" role="img"></canvas></div>
+        </div>
+        <div class="adm-chart">
+          <h2>Invoice status breakdown</h2>
+          <div class="adm-chart__canvas"><canvas id="invoiceStatusChart" aria-label="Invoice status doughnut chart" role="img"></canvas></div>
+        </div>
+        <div class="adm-chart">
+          <h2>Hosting accounts by status</h2>
+          <div class="adm-chart__canvas"><canvas id="hostingStatusChart" aria-label="Hosting accounts doughnut chart" role="img"></canvas></div>
+        </div>
+        <div class="adm-chart">
+          <h2>Project enquiries pipeline</h2>
+          <div class="adm-chart__canvas"><canvas id="enquiryStatusChart" aria-label="Enquiries pipeline bar chart" role="img"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Recent activity -->
+      <div class="adm-tables">
+        <div class="adm-table-card">
+          <h2>Recent invoices</h2>
+          <div class="adm-table-scroll">
+            <table class="adm-table">
               <thead>
                 <tr>
-                  <th>Invoice #</th>
-                  <th>Customer</th>
-                  <th>Amount</th>
-                  <th>Status</th>
+                  <th scope="col">Invoice #</th>
+                  <th scope="col">Customer</th>
+                  <th scope="col">Amount</th>
+                  <th scope="col">Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -431,28 +108,30 @@
                     <td>{{ inv.customer.username }}</td>
                     <td>MK {{ inv.amount_mwk|floatformat:0|intcomma }}</td>
                     <td>
-                      <span class="ik-pill {% if inv.status == 'paid' %}ik-pill-green{% else %}ik-pill-orange{% endif %}">
-                        {{ inv.get_status_display }}
-                      </span>
+                      {% if inv.status == 'paid' %}
+                        <span class="adm-pill adm-pill--ok">{{ inv.get_status_display }}</span>
+                      {% else %}
+                        <span class="adm-pill adm-pill--warn">{{ inv.get_status_display }}</span>
+                      {% endif %}
                     </td>
                   </tr>
                 {% empty %}
-                  <tr><td colspan="4" style="color: #64748b;">No invoices yet.</td></tr>
+                  <tr><td colspan="4" class="empty-cell">No invoices yet.</td></tr>
                 {% endfor %}
               </tbody>
             </table>
           </div>
         </div>
 
-        <div class="ik-table-card">
-          <h3>Latest Project Enquiries</h3>
-          <div class="ik-table-scroll">
-            <table>
+        <div class="adm-table-card">
+          <h2>Latest project enquiries</h2>
+          <div class="adm-table-scroll">
+            <table class="adm-table">
               <thead>
                 <tr>
-                  <th>Client</th>
-                  <th>Service</th>
-                  <th>Status</th>
+                  <th scope="col">Client</th>
+                  <th scope="col">Service</th>
+                  <th scope="col">Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -461,13 +140,15 @@
                     <td><strong>{{ enq.full_name }}</strong></td>
                     <td>{{ enq.service_type }}</td>
                     <td>
-                      <span class="ik-pill {% if enq.status == 'new' %}ik-pill-blue{% else %}ik-pill-green{% endif %}">
-                        {{ enq.get_status_display }}
-                      </span>
+                      {% if enq.status == 'new' %}
+                        <span class="adm-pill adm-pill--info">{{ enq.get_status_display }}</span>
+                      {% else %}
+                        <span class="adm-pill adm-pill--ok">{{ enq.get_status_display }}</span>
+                      {% endif %}
                     </td>
                   </tr>
                 {% empty %}
-                  <tr><td colspan="3" style="color: #64748b;">No enquiries yet.</td></tr>
+                  <tr><td colspan="3" class="empty-cell">No enquiries yet.</td></tr>
                 {% endfor %}
               </tbody>
             </table>
@@ -476,105 +157,12 @@
       </div>
     </div>
 
+    <!-- Chart data for static/js/main.js (initAdminCharts) -->
     {{ ik_charts|json_script:"ik-charts-data" }}
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-    <script>
-      (function () {
-        const raw = document.getElementById("ik-charts-data");
-        if (!raw) return;
-        const data = JSON.parse(raw.textContent);
-
-        Chart.defaults.font.family = '"Inter", -apple-system, BlinkMacSystemFont, sans-serif';
-        Chart.defaults.color = "#475569";
-
-        // 1. Monthly Revenue Chart
-        new Chart(document.getElementById("revenueChart"), {
-          type: "bar",
-          data: {
-            labels: data.revenue.labels,
-            datasets: [{
-              label: "Revenue (MWK)",
-              data: data.revenue.values,
-              backgroundColor: "#ff6b00",
-              hoverBackgroundColor: "#ff8c3a",
-              borderRadius: 6,
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: {
-              y: { beginAtZero: true }
-            }
-          }
-        });
-
-        // 2. Invoice Status Doughnut
-        new Chart(document.getElementById("invoiceStatusChart"), {
-          type: "doughnut",
-          data: {
-            labels: data.invoices.labels,
-            datasets: [{
-              data: data.invoices.values,
-              backgroundColor: ["#0f5e43", "#ff6b00", "#ef4444", "#64748b"],
-              borderWidth: 2,
-              borderColor: "#ffffff"
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { position: "bottom" } }
-          }
-        });
-
-        // 3. Hosting Accounts Doughnut
-        new Chart(document.getElementById("hostingStatusChart"), {
-          type: "doughnut",
-          data: {
-            labels: data.hosting.labels,
-            datasets: [{
-              data: data.hosting.values,
-              backgroundColor: ["#0f5e43", "#ff8c3a", "#ef4444", "#94a3b8", "#162032"],
-              borderWidth: 2,
-              borderColor: "#ffffff"
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { position: "bottom" } }
-          }
-        });
-
-        // 4. Enquiries Horizontal Bar
-        new Chart(document.getElementById("enquiryStatusChart"), {
-          type: "bar",
-          data: {
-            labels: data.enquiries.labels,
-            datasets: [{
-              label: "Enquiries",
-              data: data.enquiries.values,
-              backgroundColor: "#162032",
-              hoverBackgroundColor: "#ff6b00",
-              borderRadius: 6,
-            }]
-          },
-          options: {
-            indexAxis: "y",
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: {
-              x: { beginAtZero: true, ticks: { precision: 0 } }
-            }
-          }
-        });
-      })();
-    </script>
   {% endif %}
 
-  <!-- Default Django Admin App List -->
+  <!-- Default Django Admin app list -->
   {{ block.super }}
+
+  <script src="{% static 'js/main.js' %}" defer></script>
 {% endblock %}
