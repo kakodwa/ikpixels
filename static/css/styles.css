@@ -1148,6 +1148,10 @@ button.menu__item {
 
   .menu__item { padding: 0.55rem 0.5rem; }
 
+  /* With the nav hidden, the actions must claim the free space themselves so
+     the menu button pins to the right edge of the header. */
+  .site-header__actions { margin-left: auto; }
+
   /* In-page "Log in / Start a project" pair moves into the drawer */
   .site-header__actions .btn { display: none; }
   .site-header__actions .user-menu { display: none; }
@@ -1796,15 +1800,13 @@ button.menu__item {
 .project-card__media {
   position: relative;
   overflow: hidden;
-  background: var(--mist-2);
+  background: var(--ink-900);
 }
 
-/* contain (not cover) so the full screenshot is visible whatever its ratio */
 .project-card__media img {
-  display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: contain;
+  object-fit: cover;
   transition: transform 0.5s ease;
 }
 
@@ -1875,21 +1877,9 @@ button.menu__item {
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
 }
 
-/* Media keeps its own 16:10 ratio and centres beside the taller text column
-   instead of stretching to the row height (which cropped the screenshot). */
-.project-card--wide .project-card__media {
-  align-self: center;
-  height: auto;
-  min-height: 0;
-}
+.project-card--wide .project-card__media { height: 100%; min-height: 260px; }
 
-.project-card--wide .project-card__media img {
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: contain;
-}
-
-.project-card--wide:hover .project-card__media img { transform: none; }
+.project-card--wide .project-card__media img { height: 100%; aspect-ratio: auto; }
 
 .project-card--wide .project-card__body { padding: clamp(1.5rem, 2.5vw, 2.25rem); }
 
